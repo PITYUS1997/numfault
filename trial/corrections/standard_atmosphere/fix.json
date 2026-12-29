@@ -1,0 +1,9 @@
+{
+ "decision": {
+  "verdict": "intended",
+  "evidence": "The check fails only because src/metpy/calc/basic.py sets t0 = 288 K (540.00 hPa at 5000 m), while US Standard Atmosphere 1976 uses 288.15 K (about 540.20 hPa). 288 K looks deliberate: the altimeter_to_station_pressure docstring, which uses the same t0, states 'standard sea-level temperature 288 K', and pressure_to_height_std says it follows the formula in Hobbs 1977 pp. 60-61. The existing test_pressure_to_heights_units expects 262.8498 m for 29 inHg to 3 decimals, which matches 288 K; 288.15 K would give about 262.99 m. Caveat: height_to_pressure_std cites NOAA1976, so its results differ slightly from that table, and no comment explains why 288 was preferred over 288.15.",
+  "source": "src/metpy/calc/basic.py (constants t0/p0/gamma; docstrings of pressure_to_height_std and altimeter_to_station_pressure); tests/calc/test_basic.py::test_pressure_to_heights_units; US Standard Atmosphere 1976 value as quoted in the check, T0 = 288.15 K from background knowledge"
+ },
+ "changed": [],
+ "check": null
+}

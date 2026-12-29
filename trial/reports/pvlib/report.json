@@ -1,0 +1,6370 @@
+{
+ "tool": "numfault",
+ "project": "pvlib",
+ "package": "pvlib",
+ "tests": "tests",
+ "pytest_args": [
+  "--ignore=tests/iotools"
+ ],
+ "files": {
+  "pvlib/albedo.py": "32aae40f3b6717a55668ced6dbc006184802c802ba5f5ddb0ef3e4f5811a8a65",
+  "pvlib/atmosphere.py": "c275478b8f09bcc055d6c86f0db775f9161933a89e526cffeb162f2af6033287",
+  "pvlib/clearsky.py": "5d8b34ed1a483633ade066c2e5abeaca5a84d159a548678af47bc2d2e4ac5fc9",
+  "pvlib/iam.py": "d6513dc14ebf9f6af051f3c2fc046e01fb0a1a73a1abbe5f3cd9c746dbab69d3",
+  "pvlib/irradiance.py": "0f277c35db36acf5b360d7ed0a146ad63e8a912e4b1ee93600d1f4dcf635be08",
+  "pvlib/shading.py": "50553289a6a75e00112a5d8d0b649c267659a8dff46af322dd5db37b9ee87926",
+  "pvlib/singlediode.py": "2986179976cbab4387dd56a814b646f4b4bc7d39fbfa40c949b3a43fd70ea1c0",
+  "pvlib/snow.py": "baab97a925cfb0f69140a74b1ca904ff4c144ce56df479e0946923e3fd0ee087",
+  "pvlib/soiling.py": "3da9cf0c751977beb70b613fd7024d2f7480aace8d4308615c60c5ddb3f29be4",
+  "pvlib/solarposition.py": "023d67fb3c1fbd88549b1ba00d3decb9254fbd407afab036011abd9d81e2a136",
+  "pvlib/spectrum/irradiance.py": "dc8ee5518e0fd4180208b05f0b7f004308875d74f350f38bbf5e34c0f5c470db",
+  "pvlib/temperature.py": "1adbf05db8b71de9acc3a2ba49ec1f9bd00adbe8fd673022ac8c1efa33cf7148",
+  "pvlib/tracking.py": "23f89151c94a29d60d9bc9fd767b7b5fa562d617833c9c29c013f524b2c4d51c"
+ },
+ "faults": [
+  {
+   "kind": "special-case-removed",
+   "line": 159,
+   "span": [
+    5866,
+    5955
+   ],
+   "old": "np.where(solar_elevation < 0, 0,\n                                        solar_elevation)",
+   "new": "(0)",
+   "function": "inland_water_dvoracek",
+   "first": 48,
+   "file": "pvlib/albedo.py",
+   "id": "F-2541180a",
+   "status": "caught"
+  },
+  {
+   "kind": "degrees-as-radians",
+   "line": 163,
+   "span": [
+    6038,
+    6068
+   ],
+   "old": "sind(solar_elevation_positive)",
+   "new": "np.sin(solar_elevation_positive)",
+   "function": "inland_water_dvoracek",
+   "first": 48,
+   "file": "pvlib/albedo.py",
+   "id": "F-e56b6912",
+   "status": "caught"
+  },
+  {
+   "kind": "sign-flipped",
+   "line": 163,
+   "span": [
+    6038,
+    6068
+   ],
+   "old": "sind(solar_elevation_positive)",
+   "new": "(-sind(solar_elevation_positive))",
+   "function": "inland_water_dvoracek",
+   "first": 48,
+   "file": "pvlib/albedo.py",
+   "id": "F-a239bcbc",
+   "status": "caught"
+  },
+  {
+   "kind": "special-case-removed",
+   "line": 224,
+   "span": [
+    7323,
+    7360
+   ],
+   "old": "np.where(zenith > 90, np.nan, zenith)",
+   "new": "(np.nan)",
+   "function": "get_relative_airmass",
+   "first": 134,
+   "file": "pvlib/atmosphere.py",
+   "id": "F-139453c7",
+   "status": "caught"
+  },
+  {
+   "kind": "missing-becomes-zero",
+   "line": 224,
+   "span": [
+    7345,
+    7351
+   ],
+   "old": "np.nan",
+   "new": "0.0",
+   "function": "get_relative_airmass",
+   "first": 134,
+   "file": "pvlib/atmosphere.py",
+   "id": "F-a578bf20",
+   "status": "caught"
+  },
+  {
+   "kind": "unit-conversion-dropped",
+   "line": 225,
+   "span": [
+    7378,
+    7391
+   ],
+   "old": "np.radians(z)",
+   "new": "(z)",
+   "function": "get_relative_airmass",
+   "first": 134,
+   "file": "pvlib/atmosphere.py",
+   "id": "F-2488044a",
+   "status": "caught"
+  },
+  {
+   "kind": "sign-flipped",
+   "line": 237,
+   "span": [
+    7783,
+    7864
+   ],
+   "old": "np.sin(np.radians(90 - z +\n              244.0 / (165 + 47.0 * (90 - z) ** 1.1)))",
+   "new": "(-np.sin(np.radians(90 - z +\n              244.0 / (165 + 47.0 * (90 - z) ** 1.1))))",
+   "function": "get_relative_airmass",
+   "first": 134,
+   "file": "pvlib/atmosphere.py",
+   "id": "F-2f201c29",
+   "status": "caught"
+  },
+  {
+   "kind": "unit-conversion-dropped",
+   "line": 237,
+   "span": [
+    7790,
+    7863
+   ],
+   "old": "np.radians(90 - z +\n              244.0 / (165 + 47.0 * (90 - z) ** 1.1))",
+   "new": "(90 - z +\n              244.0 / (165 + 47.0 * (90 - z) ** 1.1))",
+   "function": "get_relative_airmass",
+   "first": 134,
+   "file": "pvlib/atmosphere.py",
+   "id": "F-55c6e022",
+   "status": "caught"
+  },
+  {
+   "kind": "kelvin-offset-dropped",
+   "line": 329,
+   "span": [
+    10991,
+    10997
+   ],
+   "old": "273.15",
+   "new": "0.0",
+   "function": "gueymard94_pw",
+   "first": 263,
+   "file": "pvlib/atmosphere.py",
+   "id": "F-71f7db15",
+   "status": "caught"
+  },
+  {
+   "kind": "kelvin-offset-dropped",
+   "line": 332,
+   "span": [
+    11143,
+    11149
+   ],
+   "old": "273.15",
+   "new": "0.0",
+   "function": "gueymard94_pw",
+   "first": 263,
+   "file": "pvlib/atmosphere.py",
+   "id": "F-2e6f597a",
+   "status": "caught"
+  },
+  {
+   "kind": "limit-removed",
+   "line": 341,
+   "span": [
+    11405,
+    11424
+   ],
+   "old": "np.maximum(pw, 0.1)",
+   "new": "(pw)",
+   "function": "gueymard94_pw",
+   "first": 263,
+   "file": "pvlib/atmosphere.py",
+   "id": "F-53b1f439",
+   "status": "caught"
+  },
+  {
+   "kind": "special-case-removed",
+   "line": 776,
+   "span": [
+    27566,
+    27665
+   ],
+   "old": "np.where(np.iscomplex(wind_speed) | (wind_speed < 0),\n                          np.nan, wind_speed)",
+   "new": "(np.nan)",
+   "function": "windspeed_powerlaw",
+   "first": 644,
+   "file": "pvlib/atmosphere.py",
+   "id": "F-a8d8fcee",
+   "status": "caught"
+  },
+  {
+   "kind": "missing-becomes-zero",
+   "line": 777,
+   "span": [
+    27646,
+    27652
+   ],
+   "old": "np.nan",
+   "new": "0.0",
+   "function": "windspeed_powerlaw",
+   "first": 644,
+   "file": "pvlib/atmosphere.py",
+   "id": "F-907ab6e6",
+   "status": "caught"
+  },
+  {
+   "kind": "limit-removed",
+   "line": 105,
+   "span": [
+    3673,
+    3715
+   ],
+   "old": "np.maximum(tools.cosd(apparent_zenith), 0)",
+   "new": "(tools.cosd(apparent_zenith))",
+   "function": "ineichen",
+   "first": 18,
+   "file": "pvlib/clearsky.py",
+   "id": "F-19b16166",
+   "status": "missed",
+   "effect": {
+    "status": "changes the result",
+    "differs": 10,
+    "tried": 400,
+    "example": {
+     "input": "'apparent_zenith' multiplied by 2",
+     "group": "changed",
+     "arguments": [
+      "apparent_zenith=2014-06-24 00:00:00-07:00 248.078173 2014-06-24 03:00:00-07:00 226.775599 2014-06-24 06:00:00-07:00 165.709141 2014-06-24 09:00:00-07:00 92.093520 2014-06-24...",
+      "airmass_absolute=2014-06-24 00:00:00-07:00 NaN 2014-06-24 03:00:00-07:00 NaN 2014-06-24 06:00:00-07:00 6.979355 2014-06-24 09:00:00-07:00 1.323555 2014-06-24 12:00:00-07:00 0...",
+      "linke_turbidity=3",
+      "altitude=0",
+      "dni_extra=1364.0",
+      "perez_enhancement=True"
+     ],
+     "symptom": "results that are never negative become negative",
+     "correct": "... 0, 0, 0, 0, 0, 0 ...",
+     "faulty": "... -0, -709.915, -0, -709.915, -37.7094, -0 ...",
+     "series": [
+      [
+       0.0,
+       0.0,
+       0.0,
+       0.0,
+       0.0,
+       0.0,
+       0.0,
+       0.0,
+       0.0,
+       0.0,
+       0.0,
+       0.0,
+       999.547,
+       953.249,
+       110.379,
+       364.748,
+       922.061,
+       45.1762,
+       0.0,
+       0.0,
+       0.0,
+       0.0,
+       0.0,
+       0.0,
+       0.0,
+       0.0,
+       0.0
+      ],
+      [
+       -0.0,
+       -0.0,
+       -0.0,
+       -0.0,
+       -0.0,
+       -0.0,
+       -709.915,
+       -0.0,
+       -709.915,
+       -37.7094,
+       -0.0,
+       -37.7094,
+       999.547,
+       953.249,
+       110.379,
+       364.748,
+       922.061,
+       45.1762,
+       -733.526,
+       -0.0,
+       -733.526,
+       -0.0,
+       -0.0,
+       -0.0,
+       -0.0,
+       -0.0,
+       -0.0
+      ]
+     ]
+    }
+   }
+  },
+  {
+   "kind": "degrees-as-radians",
+   "line": 105,
+   "span": [
+    3684,
+    3711
+   ],
+   "old": "tools.cosd(apparent_zenith)",
+   "new": "np.cos(apparent_zenith)",
+   "function": "ineichen",
+   "first": 18,
+   "file": "pvlib/clearsky.py",
+   "id": "F-410984d0",
+   "status": "caught"
+  },
+  {
+   "kind": "limit-removed",
+   "line": 136,
+   "span": [
+    4745,
+    4769
+   ],
+   "old": "np.minimum(bnci, bnci_2)",
+   "new": "(bnci)",
+   "function": "ineichen",
+   "first": 18,
+   "file": "pvlib/clearsky.py",
+   "id": "F-9fa2f1bf",
+   "status": "caught"
+  },
+  {
+   "kind": "special-case-removed",
+   "line": 256,
+   "span": [
+    8823,
+    8860
+   ],
+   "old": "np.where(isleap, lt_leap, lt_no_leap)",
+   "new": "(lt_leap)",
+   "function": "_interpolate_turbidity",
+   "first": 222,
+   "file": "pvlib/clearsky.py",
+   "id": "F-dad84f61",
+   "status": "caught"
+  },
+  {
+   "kind": "degrees-as-radians",
+   "line": 318,
+   "span": [
+    10820,
+    10838
+   ],
+   "old": "tools.cosd(zenith)",
+   "new": "np.cos(zenith)",
+   "function": "haurwitz",
+   "first": 281,
+   "file": "pvlib/clearsky.py",
+   "id": "F-4ea5f160",
+   "status": "caught"
+  },
+  {
+   "kind": "missing-becomes-zero",
+   "line": 320,
+   "span": [
+    10924,
+    10930
+   ],
+   "old": "np.nan",
+   "new": "0.0",
+   "function": "haurwitz",
+   "first": 281,
+   "file": "pvlib/clearsky.py",
+   "id": "F-5ba833dd",
+   "status": "caught"
+  },
+  {
+   "kind": "limit-removed",
+   "line": 386,
+   "span": [
+    13139,
+    13157
+   ],
+   "old": "np.maximum(w, 0.2)",
+   "new": "(w)",
+   "function": "simplified_solis",
+   "first": 332,
+   "file": "pvlib/clearsky.py",
+   "id": "F-e68c20e5",
+   "status": "caught"
+  },
+  {
+   "kind": "limit-removed",
+   "line": 406,
+   "span": [
+    13760,
+    13818
+   ],
+   "old": "np.maximum(1.e-30, np.sin(np.radians(apparent_elevation)))",
+   "new": "(1.e-30)",
+   "function": "simplified_solis",
+   "first": 332,
+   "file": "pvlib/clearsky.py",
+   "id": "F-b8e08f88",
+   "status": "caught"
+  },
+  {
+   "kind": "sign-flipped",
+   "line": 406,
+   "span": [
+    13779,
+    13817
+   ],
+   "old": "np.sin(np.radians(apparent_elevation))",
+   "new": "(-np.sin(np.radians(apparent_elevation)))",
+   "function": "simplified_solis",
+   "first": 332,
+   "file": "pvlib/clearsky.py",
+   "id": "F-0e273767",
+   "status": "caught"
+  },
+  {
+   "kind": "unit-conversion-dropped",
+   "line": 406,
+   "span": [
+    13786,
+    13816
+   ],
+   "old": "np.radians(apparent_elevation)",
+   "new": "(apparent_elevation)",
+   "function": "simplified_solis",
+   "first": 332,
+   "file": "pvlib/clearsky.py",
+   "id": "F-99f3c29a",
+   "status": "caught"
+  },
+  {
+   "kind": "missing-becomes-zero",
+   "line": 608,
+   "span": [
+    20398,
+    20404
+   ],
+   "old": "np.nan",
+   "new": "0.0",
+   "function": "_to_centered_series",
+   "first": 606,
+   "file": "pvlib/clearsky.py",
+   "id": "F-31c146d7",
+   "status": "caught"
+  },
+  {
+   "kind": "unit-conversion-dropped",
+   "line": 1003,
+   "span": [
+    36489,
+    36507
+   ],
+   "old": "np.deg2rad(zenith)",
+   "new": "(zenith)",
+   "function": "bird",
+   "first": 929,
+   "file": "pvlib/clearsky.py",
+   "id": "F-de74a1ee",
+   "status": "caught"
+  },
+  {
+   "kind": "special-case-removed",
+   "line": 1032,
+   "span": [
+    37634,
+    37676
+   ],
+   "old": "np.where(zenith < 90, np.cos(ze_rad), 0.0)",
+   "new": "(np.cos(ze_rad))",
+   "function": "bird",
+   "first": 929,
+   "file": "pvlib/clearsky.py",
+   "id": "F-3ba6022a",
+   "status": "missed",
+   "effect": {
+    "status": "changes the result",
+    "differs": 2,
+    "tried": 51,
+    "example": {
+     "input": "'zenith' multiplied by 2",
+     "group": "changed",
+     "arguments": [
+      "zenith=127.04839784803741",
+      "airmass_relative=2.2326257538725094",
+      "aod380=0.15",
+      "aod500=0.1",
+      "precipitable_water=1.5",
+      "ozone=0.3",
+      "pressure=101325.0",
+      "dni_extra=1413.981805",
+      "asymmetry=0.85",
+      "albedo=0.2"
+     ],
+     "symptom": "results that are never negative become negative",
+     "correct": "0; 0; 784.682; 0",
+     "faulty": "-472.762; -601.31; 784.682; -128.548",
+     "series": null
+    }
+   }
+  },
+  {
+   "kind": "unit-conversion-dropped",
+   "line": 85,
+   "span": [
+    2730,
+    2745
+   ],
+   "old": "np.radians(aoi)",
+   "new": "(aoi)",
+   "function": "ashrae",
+   "first": 30,
+   "file": "pvlib/iam.py",
+   "id": "F-2bdd1bb2",
+   "status": "caught"
+  },
+  {
+   "kind": "special-case-removed",
+   "line": 88,
+   "span": [
+    2894,
+    2922
+   ],
+   "old": "np.where(aoi_gte_90, 0, iam)",
+   "new": "(0)",
+   "function": "ashrae",
+   "first": 30,
+   "file": "pvlib/iam.py",
+   "id": "F-228c2681",
+   "status": "caught"
+  },
+  {
+   "kind": "limit-removed",
+   "line": 89,
+   "span": [
+    2933,
+    2951
+   ],
+   "old": "np.maximum(0, iam)",
+   "new": "(0)",
+   "function": "ashrae",
+   "first": 30,
+   "file": "pvlib/iam.py",
+   "id": "F-96a00289",
+   "status": "caught"
+  },
+  {
+   "kind": "limit-removed",
+   "line": 169,
+   "span": [
+    5597,
+    5621
+   ],
+   "old": "np.maximum(0, cosd(aoi))",
+   "new": "(0)",
+   "function": "physical",
+   "first": 97,
+   "file": "pvlib/iam.py",
+   "id": "F-a11586f0",
+   "status": "caught"
+  },
+  {
+   "kind": "degrees-as-radians",
+   "line": 169,
+   "span": [
+    5611,
+    5620
+   ],
+   "old": "cosd(aoi)",
+   "new": "np.cos(aoi)",
+   "function": "physical",
+   "first": 97,
+   "file": "pvlib/iam.py",
+   "id": "F-cb450bf6",
+   "status": "caught"
+  },
+  {
+   "kind": "special-case-removed",
+   "line": 230,
+   "span": [
+    7801,
+    7828
+   ],
+   "old": "np.where(aoi >= 90, 0, iam)",
+   "new": "(0)",
+   "function": "physical",
+   "first": 97,
+   "file": "pvlib/iam.py",
+   "id": "F-725fc4f4",
+   "status": "caught"
+  },
+  {
+   "kind": "degrees-as-radians",
+   "line": 308,
+   "span": [
+    10341,
+    10350
+   ],
+   "old": "cosd(aoi)",
+   "new": "np.cos(aoi)",
+   "function": "martin_ruiz",
+   "first": 237,
+   "file": "pvlib/iam.py",
+   "id": "F-c6cdd4ab",
+   "status": "caught"
+  },
+  {
+   "kind": "special-case-removed",
+   "line": 309,
+   "span": [
+    10398,
+    10437
+   ],
+   "old": "np.where(np.abs(aoi) >= 90.0, 0.0, iam)",
+   "new": "(0.0)",
+   "function": "martin_ruiz",
+   "first": 237,
+   "file": "pvlib/iam.py",
+   "id": "F-19fe0e1d",
+   "status": "caught"
+  },
+  {
+   "kind": "special-case-removed",
+   "line": 399,
+   "span": [
+    13604,
+    13654
+   ],
+   "old": "np.where(surface_tilt == 0, zeroang, surface_tilt)",
+   "new": "(zeroang)",
+   "function": "martin_ruiz_diffuse",
+   "first": 317,
+   "file": "pvlib/iam.py",
+   "id": "F-6f6ba7b7",
+   "status": "caught"
+  },
+  {
+   "kind": "special-case-removed",
+   "line": 400,
+   "span": [
+    13674,
+    13732
+   ],
+   "old": "np.where(surface_tilt == 180, 180 - zeroang, surface_tilt)",
+   "new": "(180 - zeroang)",
+   "function": "martin_ruiz_diffuse",
+   "first": 317,
+   "file": "pvlib/iam.py",
+   "id": "F-aaa481f9",
+   "status": "caught"
+  },
+  {
+   "kind": "unit-conversion-dropped",
+   "line": 406,
+   "span": [
+    13842,
+    13866
+   ],
+   "old": "np.radians(surface_tilt)",
+   "new": "(surface_tilt)",
+   "function": "martin_ruiz_diffuse",
+   "first": 317,
+   "file": "pvlib/iam.py",
+   "id": "F-4c45e5ef",
+   "status": "caught"
+  },
+  {
+   "kind": "special-case-removed",
+   "line": 414,
+   "span": [
+    14078,
+    14132
+   ],
+   "old": "np.where(surface_tilt < 90, sin(beta), sin(pi - beta))",
+   "new": "(sin(beta))",
+   "function": "martin_ruiz_diffuse",
+   "first": 317,
+   "file": "pvlib/iam.py",
+   "id": "F-2dc8f152",
+   "status": "caught"
+  },
+  {
+   "kind": "sign-flipped",
+   "line": 414,
+   "span": [
+    14106,
+    14115
+   ],
+   "old": "sin(beta)",
+   "new": "(-sin(beta))",
+   "function": "martin_ruiz_diffuse",
+   "first": 317,
+   "file": "pvlib/iam.py",
+   "id": "F-bd027599",
+   "status": "caught"
+  },
+  {
+   "kind": "sign-flipped",
+   "line": 414,
+   "span": [
+    14117,
+    14131
+   ],
+   "old": "sin(pi - beta)",
+   "new": "(-sin(pi - beta))",
+   "function": "martin_ruiz_diffuse",
+   "first": 317,
+   "file": "pvlib/iam.py",
+   "id": "F-29b99c25",
+   "status": "caught"
+  },
+  {
+   "kind": "limit-removed",
+   "line": 512,
+   "span": [
+    17550,
+    17571
+   ],
+   "old": "np.clip(iam, 0, None)",
+   "new": "(iam)",
+   "function": "interp",
+   "first": 431,
+   "file": "pvlib/iam.py",
+   "id": "F-364ee604",
+   "status": "caught"
+  },
+  {
+   "kind": "limit-removed",
+   "line": 578,
+   "span": [
+    19437,
+    19459
+   ],
+   "old": "np.clip(iam, 0, upper)",
+   "new": "(iam)",
+   "function": "sapm",
+   "first": 523,
+   "file": "pvlib/iam.py",
+   "id": "F-ff2eb5a8",
+   "status": "caught"
+  },
+  {
+   "kind": "special-case-removed",
+   "line": 582,
+   "span": [
+    19607,
+    19633
+   ],
+   "old": "np.where(aoi_lt_0, 0, iam)",
+   "new": "(0)",
+   "function": "sapm",
+   "first": 523,
+   "file": "pvlib/iam.py",
+   "id": "F-68170f02",
+   "status": "caught"
+  },
+  {
+   "kind": "unit-conversion-dropped",
+   "line": 739,
+   "span": [
+    24367,
+    24391
+   ],
+   "old": "np.radians(surface_tilt)",
+   "new": "(surface_tilt)",
+   "function": "marion_integrate",
+   "first": 667,
+   "file": "pvlib/iam.py",
+   "id": "F-5168ad6a",
+   "status": "caught"
+  },
+  {
+   "kind": "sign-flipped",
+   "line": 781,
+   "span": [
+    26198,
+    26210
+   ],
+   "old": "np.sin(beta)",
+   "new": "(-np.sin(beta))",
+   "function": "marion_integrate",
+   "first": 667,
+   "file": "pvlib/iam.py",
+   "id": "F-ca2651c2",
+   "status": "missed",
+   "effect": {
+    "status": "no change found",
+    "tried": 87
+   }
+  },
+  {
+   "kind": "sign-flipped",
+   "line": 781,
+   "span": [
+    26213,
+    26228
+   ],
+   "old": "np.sin(phi_avg)",
+   "new": "(-np.sin(phi_avg))",
+   "function": "marion_integrate",
+   "first": 667,
+   "file": "pvlib/iam.py",
+   "id": "F-583e6eda",
+   "status": "missed",
+   "effect": {
+    "status": "no change found",
+    "tried": 87
+   }
+  },
+  {
+   "kind": "special-case-removed",
+   "line": 789,
+   "span": [
+    26537,
+    26566
+   ],
+   "old": "np.where(mask, cosaoi_dAs, 0)",
+   "new": "(cosaoi_dAs)",
+   "function": "marion_integrate",
+   "first": 667,
+   "file": "pvlib/iam.py",
+   "id": "F-a928a323",
+   "status": "caught"
+  },
+  {
+   "kind": "unit-conversion-dropped",
+   "line": 790,
+   "span": [
+    26599,
+    26614
+   ],
+   "old": "np.degrees(aoi)",
+   "new": "(aoi)",
+   "function": "marion_integrate",
+   "first": 667,
+   "file": "pvlib/iam.py",
+   "id": "F-3f3eec70",
+   "status": "caught"
+  },
+  {
+   "kind": "special-case-removed",
+   "line": 797,
+   "span": [
+    26929,
+    27050
+   ],
+   "old": "np.where((denominator != 0) | ~np.isfinite(beta),\n                      numerator / denominator,\n                      0)",
+   "new": "(numerator / denominator)",
+   "function": "marion_integrate",
+   "first": 667,
+   "file": "pvlib/iam.py",
+   "id": "F-2df031fb",
+   "status": "caught"
+  },
+  {
+   "kind": "degrees-as-radians",
+   "line": 855,
+   "span": [
+    28999,
+    29008
+   ],
+   "old": "cosd(aoi)",
+   "new": "np.cos(aoi)",
+   "function": "schlick",
+   "first": 810,
+   "file": "pvlib/iam.py",
+   "id": "F-e5cebe33",
+   "status": "caught"
+  },
+  {
+   "kind": "special-case-removed",
+   "line": 856,
+   "span": [
+    29025,
+    29064
+   ],
+   "old": "np.where(np.abs(aoi) >= 90.0, 0.0, iam)",
+   "new": "(0.0)",
+   "function": "schlick",
+   "first": 810,
+   "file": "pvlib/iam.py",
+   "id": "F-c737c4e3",
+   "status": "caught"
+  },
+  {
+   "kind": "degrees-as-radians",
+   "line": 869,
+   "span": [
+    29325,
+    29343
+   ],
+   "old": "cosd(surface_tilt)",
+   "new": "np.cos(surface_tilt)",
+   "function": "_schlick_diffuse_sky",
+   "first": 867,
+   "file": "pvlib/iam.py",
+   "id": "F-cfdc0d91",
+   "status": "caught"
+  },
+  {
+   "kind": "degrees-as-radians",
+   "line": 870,
+   "span": [
+    29355,
+    29373
+   ],
+   "old": "sind(surface_tilt)",
+   "new": "np.sin(surface_tilt)",
+   "function": "_schlick_diffuse_sky",
+   "first": 867,
+   "file": "pvlib/iam.py",
+   "id": "F-cf8bb520",
+   "status": "caught"
+  },
+  {
+   "kind": "sign-flipped",
+   "line": 870,
+   "span": [
+    29355,
+    29373
+   ],
+   "old": "sind(surface_tilt)",
+   "new": "(-sind(surface_tilt))",
+   "function": "_schlick_diffuse_sky",
+   "first": 867,
+   "file": "pvlib/iam.py",
+   "id": "F-cd4ebefb",
+   "status": "caught"
+  },
+  {
+   "kind": "unit-conversion-dropped",
+   "line": 873,
+   "span": [
+    29512,
+    29536
+   ],
+   "old": "np.radians(surface_tilt)",
+   "new": "(surface_tilt)",
+   "function": "_schlick_diffuse_sky",
+   "first": 867,
+   "file": "pvlib/iam.py",
+   "id": "F-4cbdc857",
+   "status": "caught"
+  },
+  {
+   "kind": "unit-conversion-dropped",
+   "line": 882,
+   "span": [
+    30001,
+    30031
+   ],
+   "old": "np.radians(180 - surface_tilt)",
+   "new": "(180 - surface_tilt)",
+   "function": "_schlick_diffuse_sky",
+   "first": 867,
+   "file": "pvlib/iam.py",
+   "id": "F-da3c6b68",
+   "status": "caught"
+  },
+  {
+   "kind": "special-case-removed",
+   "line": 884,
+   "span": [
+    30108,
+    30163
+   ],
+   "old": "np.where(np.abs(180 - surface_tilt) < 0.3, series, cuk)",
+   "new": "(series)",
+   "function": "_schlick_diffuse_sky",
+   "first": 867,
+   "file": "pvlib/iam.py",
+   "id": "F-2c154192",
+   "status": "caught"
+  },
+  {
+   "kind": "degrees-as-radians",
+   "line": 1016,
+   "span": [
+    35003,
+    35012
+   ],
+   "old": "sind(aoi)",
+   "new": "np.sin(aoi)",
+   "function": "_sin_weight",
+   "first": 1015,
+   "file": "pvlib/iam.py",
+   "id": "F-9c950937",
+   "status": "caught"
+  },
+  {
+   "kind": "sign-flipped",
+   "line": 1016,
+   "span": [
+    35003,
+    35012
+   ],
+   "old": "sind(aoi)",
+   "new": "(-sind(aoi))",
+   "function": "_sin_weight",
+   "first": 1015,
+   "file": "pvlib/iam.py",
+   "id": "F-b2aababe",
+   "status": "caught"
+  },
+  {
+   "kind": "degrees-as-radians",
+   "line": 1048,
+   "span": [
+    36178,
+    36193
+   ],
+   "old": "sind(intercept)",
+   "new": "np.sin(intercept)",
+   "function": "_ashrae_to_physical",
+   "first": 1042,
+   "file": "pvlib/iam.py",
+   "id": "F-c54da615",
+   "status": "caught"
+  },
+  {
+   "kind": "sign-flipped",
+   "line": 1048,
+   "span": [
+    36178,
+    36193
+   ],
+   "old": "sind(intercept)",
+   "new": "(-sind(intercept))",
+   "function": "_ashrae_to_physical",
+   "first": 1042,
+   "file": "pvlib/iam.py",
+   "id": "F-12cf8bdf",
+   "status": "caught"
+  },
+  {
+   "kind": "sign-flipped",
+   "line": 106,
+   "span": [
+    4128,
+    4137
+   ],
+   "old": "np.sin(B)",
+   "new": "(-np.sin(B))",
+   "function": "get_extra_radiation",
+   "first": 32,
+   "file": "pvlib/irradiance.py",
+   "id": "F-94b6e085",
+   "status": "caught"
+  },
+  {
+   "kind": "sign-flipped",
+   "line": 107,
+   "span": [
+    4200,
+    4213
+   ],
+   "old": "np.sin(2 * B)",
+   "new": "(-np.sin(2 * B))",
+   "function": "get_extra_radiation",
+   "first": 32,
+   "file": "pvlib/irradiance.py",
+   "id": "F-b1410831",
+   "status": "caught"
+  },
+  {
+   "kind": "degrees-as-radians",
+   "line": 197,
+   "span": [
+    7580,
+    7604
+   ],
+   "old": "tools.cosd(surface_tilt)",
+   "new": "np.cos(surface_tilt)",
+   "function": "aoi_projection",
+   "first": 165,
+   "file": "pvlib/irradiance.py",
+   "id": "F-06e2a185",
+   "status": "caught"
+  },
+  {
+   "kind": "degrees-as-radians",
+   "line": 197,
+   "span": [
+    7607,
+    7631
+   ],
+   "old": "tools.cosd(solar_zenith)",
+   "new": "np.cos(solar_zenith)",
+   "function": "aoi_projection",
+   "first": 165,
+   "file": "pvlib/irradiance.py",
+   "id": "F-ac98fda4",
+   "status": "caught"
+  },
+  {
+   "kind": "degrees-as-radians",
+   "line": 198,
+   "span": [
+    7642,
+    7666
+   ],
+   "old": "tools.sind(surface_tilt)",
+   "new": "np.sin(surface_tilt)",
+   "function": "aoi_projection",
+   "first": 165,
+   "file": "pvlib/irradiance.py",
+   "id": "F-f37bcca8",
+   "status": "caught"
+  },
+  {
+   "kind": "sign-flipped",
+   "line": 198,
+   "span": [
+    7642,
+    7666
+   ],
+   "old": "tools.sind(surface_tilt)",
+   "new": "(-tools.sind(surface_tilt))",
+   "function": "aoi_projection",
+   "first": 165,
+   "file": "pvlib/irradiance.py",
+   "id": "F-50e7485e",
+   "status": "caught"
+  },
+  {
+   "kind": "degrees-as-radians",
+   "line": 198,
+   "span": [
+    7669,
+    7693
+   ],
+   "old": "tools.sind(solar_zenith)",
+   "new": "np.sin(solar_zenith)",
+   "function": "aoi_projection",
+   "first": 165,
+   "file": "pvlib/irradiance.py",
+   "id": "F-fe0f9ef9",
+   "status": "caught"
+  },
+  {
+   "kind": "sign-flipped",
+   "line": 198,
+   "span": [
+    7669,
+    7693
+   ],
+   "old": "tools.sind(solar_zenith)",
+   "new": "(-tools.sind(solar_zenith))",
+   "function": "aoi_projection",
+   "first": 165,
+   "file": "pvlib/irradiance.py",
+   "id": "F-1f47e8e8",
+   "status": "caught"
+  },
+  {
+   "kind": "degrees-as-radians",
+   "line": 199,
+   "span": [
+    7704,
+    7747
+   ],
+   "old": "tools.cosd(solar_azimuth - surface_azimuth)",
+   "new": "np.cos(solar_azimuth - surface_azimuth)",
+   "function": "aoi_projection",
+   "first": 165,
+   "file": "pvlib/irradiance.py",
+   "id": "F-c8be3c90",
+   "status": "caught"
+  },
+  {
+   "kind": "limit-removed",
+   "line": 202,
+   "span": [
+    7781,
+    7807
+   ],
+   "old": "np.clip(projection, -1, 1)",
+   "new": "(projection)",
+   "function": "aoi_projection",
+   "first": 165,
+   "file": "pvlib/irradiance.py",
+   "id": "F-86575d41",
+   "status": "caught"
+  },
+  {
+   "kind": "unit-conversion-dropped",
+   "line": 238,
+   "span": [
+    8809,
+    8842
+   ],
+   "old": "np.rad2deg(np.arccos(projection))",
+   "new": "(np.arccos(projection))",
+   "function": "aoi",
+   "first": 212,
+   "file": "pvlib/irradiance.py",
+   "id": "F-17adbdc4",
+   "status": "caught"
+  },
+  {
+   "kind": "limit-removed",
+   "line": 273,
+   "span": [
+    9815,
+    9834
+   ],
+   "old": "np.maximum(beam, 0)",
+   "new": "(beam)",
+   "function": "beam_component",
+   "first": 248,
+   "file": "pvlib/irradiance.py",
+   "id": "F-426011cc",
+   "status": "caught"
+  },
+  {
+   "kind": "limit-removed",
+   "line": 561,
+   "span": [
+    21583,
+    21627
+   ],
+   "old": "np.maximum(dni * np.cos(np.radians(aoi)), 0)",
+   "new": "(dni * np.cos(np.radians(aoi)))",
+   "function": "poa_components",
+   "first": 503,
+   "file": "pvlib/irradiance.py",
+   "id": "F-4c171bf9",
+   "status": "caught"
+  },
+  {
+   "kind": "unit-conversion-dropped",
+   "line": 561,
+   "span": [
+    21607,
+    21622
+   ],
+   "old": "np.radians(aoi)",
+   "new": "(aoi)",
+   "function": "poa_components",
+   "first": 503,
+   "file": "pvlib/irradiance.py",
+   "id": "F-4d9ca441",
+   "status": "caught"
+  },
+  {
+   "kind": "unit-conversion-dropped",
+   "line": 640,
+   "span": [
+    24268,
+    24292
+   ],
+   "old": "np.radians(surface_tilt)",
+   "new": "(surface_tilt)",
+   "function": "get_ground_diffuse",
+   "first": 580,
+   "file": "pvlib/irradiance.py",
+   "id": "F-c8453c5e",
+   "status": "caught"
+  },
+  {
+   "kind": "degrees-as-radians",
+   "line": 711,
+   "span": [
+    26858,
+    26882
+   ],
+   "old": "tools.cosd(surface_tilt)",
+   "new": "np.cos(surface_tilt)",
+   "function": "isotropic",
+   "first": 651,
+   "file": "pvlib/irradiance.py",
+   "id": "F-358905e6",
+   "status": "caught"
+  },
+  {
+   "kind": "limit-removed",
+   "line": 797,
+   "span": [
+    29802,
+    29823
+   ],
+   "old": "np.maximum(cos_tt, 0)",
+   "new": "(cos_tt)",
+   "function": "klucher",
+   "first": 727,
+   "file": "pvlib/irradiance.py",
+   "id": "F-67d03695",
+   "status": "caught"
+  },
+  {
+   "kind": "special-case-removed",
+   "line": 807,
+   "span": [
+    30110,
+    30137
+   ],
+   "old": "np.where(np.isnan(F), 0, F)",
+   "new": "(0)",
+   "function": "klucher",
+   "first": 727,
+   "file": "pvlib/irradiance.py",
+   "id": "F-60b91ade",
+   "status": "caught"
+  },
+  {
+   "kind": "degrees-as-radians",
+   "line": 809,
+   "span": [
+    30162,
+    30186
+   ],
+   "old": "tools.cosd(surface_tilt)",
+   "new": "np.cos(surface_tilt)",
+   "function": "klucher",
+   "first": 727,
+   "file": "pvlib/irradiance.py",
+   "id": "F-8a0200fb",
+   "status": "caught"
+  },
+  {
+   "kind": "degrees-as-radians",
+   "line": 810,
+   "span": [
+    30209,
+    30239
+   ],
+   "old": "tools.sind(0.5 * surface_tilt)",
+   "new": "np.sin(0.5 * surface_tilt)",
+   "function": "klucher",
+   "first": 727,
+   "file": "pvlib/irradiance.py",
+   "id": "F-4fb7f4a8",
+   "status": "caught"
+  },
+  {
+   "kind": "sign-flipped",
+   "line": 810,
+   "span": [
+    30209,
+    30239
+   ],
+   "old": "tools.sind(0.5 * surface_tilt)",
+   "new": "(-tools.sind(0.5 * surface_tilt))",
+   "function": "klucher",
+   "first": 727,
+   "file": "pvlib/irradiance.py",
+   "id": "F-60c6741d",
+   "status": "caught"
+  },
+  {
+   "kind": "degrees-as-radians",
+   "line": 811,
+   "span": [
+    30283,
+    30307
+   ],
+   "old": "tools.sind(solar_zenith)",
+   "new": "np.sin(solar_zenith)",
+   "function": "klucher",
+   "first": 727,
+   "file": "pvlib/irradiance.py",
+   "id": "F-853cd39f",
+   "status": "caught"
+  },
+  {
+   "kind": "sign-flipped",
+   "line": 811,
+   "span": [
+    30283,
+    30307
+   ],
+   "old": "tools.sind(solar_zenith)",
+   "new": "(-tools.sind(solar_zenith))",
+   "function": "klucher",
+   "first": 727,
+   "file": "pvlib/irradiance.py",
+   "id": "F-b0b8699a",
+   "status": "caught"
+  },
+  {
+   "kind": "limit-removed",
+   "line": 925,
+   "span": [
+    34920,
+    34941
+   ],
+   "old": "np.maximum(cos_tt, 0)",
+   "new": "(cos_tt)",
+   "function": "haydavies",
+   "first": 818,
+   "file": "pvlib/irradiance.py",
+   "id": "F-215e33e9",
+   "status": "missed",
+   "effect": {
+    "status": "changes the result",
+    "differs": 16,
+    "tried": 292,
+    "example": {
+     "input": "'dni_extra' set to zero",
+     "group": "zero",
+     "arguments": [
+      "surface_tilt=40",
+      "surface_azimuth=180",
+      "dhi=[ 0. 40.461498 118.458319 62.033763]",
+      "dni=[ 0. 316.194906 939.954699 646.22886 ]",
+      "dni_extra=[0. 0. 0. 0.]",
+      "solar_zenith=[124.039086 82.85457 10.564136 72.416871]",
+      "solar_azimuth=[352.695507 66.714103 144.765678 287.041041]",
+      "projection_ratio=None",
+      "return_components=True"
+     ],
+     "symptom": "a missing result is reported as a number",
+     "correct": "missing, missing, inf, inf; missing, 0, 0, 0; missing, missing, inf, inf",
+     "faulty": "missing, 0, inf, inf; missing, 0, 0, 0; missing, 0, inf, inf",
+     "series": [
+      [
+       null,
+       null,
+       null,
+       null
+      ],
+      [
+       null,
+       0.0,
+       null,
+       null
+      ]
+     ]
+    }
+   }
+  },
+  {
+   "kind": "degrees-as-radians",
+   "line": 926,
+   "span": [
+    34979,
+    35003
+   ],
+   "old": "tools.cosd(solar_zenith)",
+   "new": "np.cos(solar_zenith)",
+   "function": "haydavies",
+   "first": 818,
+   "file": "pvlib/irradiance.py",
+   "id": "F-3653c0c0",
+   "status": "caught"
+  },
+  {
+   "kind": "limit-removed",
+   "line": 927,
+   "span": [
+    35026,
+    35063
+   ],
+   "old": "np.maximum(cos_solar_zenith, 0.01745)",
+   "new": "(cos_solar_zenith)",
+   "function": "haydavies",
+   "first": 818,
+   "file": "pvlib/irradiance.py",
+   "id": "F-644b46d3",
+   "status": "caught"
+  },
+  {
+   "kind": "degrees-as-radians",
+   "line": 936,
+   "span": [
+    35274,
+    35298
+   ],
+   "old": "tools.cosd(surface_tilt)",
+   "new": "np.cos(surface_tilt)",
+   "function": "haydavies",
+   "first": 818,
+   "file": "pvlib/irradiance.py",
+   "id": "F-305011d6",
+   "status": "caught"
+  },
+  {
+   "kind": "limit-removed",
+   "line": 938,
+   "span": [
+    35321,
+    35355
+   ],
+   "old": "np.maximum(dhi * term1 * term2, 0)",
+   "new": "(dhi * term1 * term2)",
+   "function": "haydavies",
+   "first": 818,
+   "file": "pvlib/irradiance.py",
+   "id": "F-bfe53c19",
+   "status": "missed",
+   "effect": {
+    "status": "changes the result",
+    "differs": 22,
+    "tried": 292,
+    "example": {
+     "input": "'dni_extra' multiplied by 0.5",
+     "group": "changed",
+     "arguments": [
+      "surface_tilt=40",
+      "surface_azimuth=180",
+      "dhi=[ 0. 40.461498 118.458319 62.033763]",
+      "dni=[ 0. 316.194906 939.954699 646.22886 ]",
+      "dni_extra=[660.582792 660.582792 660.582792 660.582792]",
+      "solar_zenith=[124.039086 82.85457 10.564136 72.416871]",
+      "solar_azimuth=[352.695507 66.714103 144.765678 287.041041]",
+      "projection_ratio=None",
+      "return_components=True"
+     ],
+     "symptom": "results that are never negative become negative",
+     "correct": "0, 18.6266, 145.626, 11.6045; 0, 18.6266, 0, 1.19026; 0, 0, 145.626, 10.4143",
+     "faulty": "0, 18.6266, 101.388, 11.6045; 0, 18.6266, -44.2377, 1.19026; 0, 0, 145.626, 10.4143",
+     "series": [
+      [
+       0.0,
+       18.6266,
+       145.626,
+       11.6045
+      ],
+      [
+       0.0,
+       18.6266,
+       101.388,
+       11.6045
+      ]
+     ]
+    }
+   }
+  },
+  {
+   "kind": "limit-removed",
+   "line": 939,
+   "span": [
+    35378,
+    35408
+   ],
+   "old": "np.maximum(dhi * (AI * Rb), 0)",
+   "new": "(dhi * (AI * Rb))",
+   "function": "haydavies",
+   "first": 818,
+   "file": "pvlib/irradiance.py",
+   "id": "F-d0006590",
+   "status": "missed",
+   "effect": {
+    "status": "changes the result",
+    "differs": 21,
+    "tried": 292,
+    "example": {
+     "input": "'dhi' multiplied by -1",
+     "group": "negative",
+     "arguments": [
+      "surface_tilt=32",
+      "surface_azimuth=180",
+      "dhi=-100.0",
+      "dni=1000",
+      "dni_extra=1400",
+      "solar_zenith=10",
+      "solar_azimuth=180",
+      "projection_ratio=None",
+      "return_components=False"
+     ],
+     "symptom": "results that are never negative become negative",
+     "correct": "0",
+     "faulty": "-67.2491",
+     "series": null
+    }
+   }
+  },
+  {
+   "kind": "limit-removed",
+   "line": 1069,
+   "span": [
+    40778,
+    40799
+   ],
+   "old": "np.maximum(cos_tt, 0)",
+   "new": "(cos_tt)",
+   "function": "reindl",
+   "first": 956,
+   "file": "pvlib/irradiance.py",
+   "id": "F-64d2f9ec",
+   "status": "caught"
+  },
+  {
+   "kind": "degrees-as-radians",
+   "line": 1072,
+   "span": [
+    40895,
+    40919
+   ],
+   "old": "tools.cosd(solar_zenith)",
+   "new": "np.cos(solar_zenith)",
+   "function": "reindl",
+   "first": 956,
+   "file": "pvlib/irradiance.py",
+   "id": "F-9dc3ff4d",
+   "status": "caught"
+  },
+  {
+   "kind": "limit-removed",
+   "line": 1075,
+   "span": [
+    40992,
+    41029
+   ],
+   "old": "np.maximum(cos_solar_zenith, 0.01745)",
+   "new": "(cos_solar_zenith)",
+   "function": "reindl",
+   "first": 956,
+   "file": "pvlib/irradiance.py",
+   "id": "F-e5ad4f71",
+   "status": "caught"
+  },
+  {
+   "kind": "limit-removed",
+   "line": 1082,
+   "span": [
+    41167,
+    41184
+   ],
+   "old": "np.maximum(HB, 0)",
+   "new": "(HB)",
+   "function": "reindl",
+   "first": 956,
+   "file": "pvlib/irradiance.py",
+   "id": "F-9aebb2f7",
+   "status": "missed",
+   "effect": {
+    "status": "changes the result",
+    "differs": 16,
+    "tried": 400,
+    "example": {
+     "input": "'solar_zenith' multiplied by 2",
+     "group": "changed",
+     "arguments": [
+      "surface_tilt=30",
+      "surface_azimuth=180",
+      "dhi=50",
+      "dni=10",
+      "ghi=51",
+      "dni_extra=1360",
+      "solar_zenith=179.998",
+      "solar_azimuth=230",
+      "return_components=False"
+     ],
+     "symptom": "a valid result becomes missing",
+     "correct": "46.3076",
+     "faulty": "missing",
+     "series": null
+    }
+   }
+  },
+  {
+   "kind": "degrees-as-radians",
+   "line": 1084,
+   "span": [
+    41201,
+    41225
+   ],
+   "old": "tools.cosd(surface_tilt)",
+   "new": "np.cos(surface_tilt)",
+   "function": "reindl",
+   "first": 956,
+   "file": "pvlib/irradiance.py",
+   "id": "F-98f56de9",
+   "status": "caught"
+  },
+  {
+   "kind": "special-case-removed",
+   "line": 1087,
+   "span": [
+    41309,
+    41350
+   ],
+   "old": "np.where(ghi == 0, 0, np.divide(HB, ghi))",
+   "new": "(0)",
+   "function": "reindl",
+   "first": 956,
+   "file": "pvlib/irradiance.py",
+   "id": "F-313535fd",
+   "status": "caught"
+  },
+  {
+   "kind": "degrees-as-radians",
+   "line": 1088,
+   "span": [
+    41381,
+    41409
+   ],
+   "old": "tools.sind(surface_tilt / 2)",
+   "new": "np.sin(surface_tilt / 2)",
+   "function": "reindl",
+   "first": 956,
+   "file": "pvlib/irradiance.py",
+   "id": "F-7b8e4ce7",
+   "status": "caught"
+  },
+  {
+   "kind": "sign-flipped",
+   "line": 1088,
+   "span": [
+    41381,
+    41409
+   ],
+   "old": "tools.sind(surface_tilt / 2)",
+   "new": "(-tools.sind(surface_tilt / 2))",
+   "function": "reindl",
+   "first": 956,
+   "file": "pvlib/irradiance.py",
+   "id": "F-1c9cf0a8",
+   "status": "caught"
+  },
+  {
+   "kind": "degrees-as-radians",
+   "line": 1150,
+   "span": [
+    43255,
+    43279
+   ],
+   "old": "tools.cosd(surface_tilt)",
+   "new": "np.cos(surface_tilt)",
+   "function": "king",
+   "first": 1111,
+   "file": "pvlib/irradiance.py",
+   "id": "F-7a9d29fd",
+   "status": "caught"
+  },
+  {
+   "kind": "degrees-as-radians",
+   "line": 1152,
+   "span": [
+    43346,
+    43370
+   ],
+   "old": "tools.cosd(surface_tilt)",
+   "new": "np.cos(surface_tilt)",
+   "function": "king",
+   "first": 1111,
+   "file": "pvlib/irradiance.py",
+   "id": "F-8ef9025a",
+   "status": "caught"
+  },
+  {
+   "kind": "limit-removed",
+   "line": 1154,
+   "span": [
+    43404,
+    43434
+   ],
+   "old": "np.maximum(poa_sky_diffuse, 0)",
+   "new": "(poa_sky_diffuse)",
+   "function": "king",
+   "first": 1111,
+   "file": "pvlib/irradiance.py",
+   "id": "F-27691362",
+   "status": "missed",
+   "effect": {
+    "status": "changes the result",
+    "differs": 1,
+    "tried": 27,
+    "example": {
+     "input": "'dhi' multiplied by -1",
+     "group": "negative",
+     "arguments": [
+      "surface_tilt=40",
+      "dhi=2014-06-24 00:00:00-07:00 -0.000000 2014-06-24 06:00:00-07:00 -40.461498 2014-06-24 12:00:00-07:00 -118.458319 2014-06-24 18:00:00-07:00 -62.033763 Freq: 6h,...",
+      "ghi=2014-06-24 00:00:00-07:00 0.000000 2014-06-24 06:00:00-07:00 79.738604 2014-06-24 12:00:00-07:00 1042.480315 2014-06-24 18:00:00-07:00 257.207511 Freq: 6h, N...",
+      "solar_zenith=2014-06-24 00:00:00-07:00 124.039086 2014-06-24 06:00:00-07:00 82.854570 2014-06-24 12:00:00-07:00 10.564136 2014-06-24 18:00:00-07:00 72.416871 Freq: 6h, Na..."
+     ],
+     "symptom": "results that are never negative become negative",
+     "correct": "0, 0, 0, 0",
+     "faulty": "0, -26.8275, -94.02, -29.8345",
+     "series": [
+      [
+       0.0,
+       0.0,
+       0.0,
+       0.0
+      ],
+      [
+       0.0,
+       -26.8275,
+       -94.02,
+       -29.8345
+      ]
+     ]
+    }
+   }
+  },
+  {
+   "kind": "unit-conversion-dropped",
+   "line": 1275,
+   "span": [
+    48005,
+    48029
+   ],
+   "old": "np.radians(solar_zenith)",
+   "new": "(solar_zenith)",
+   "function": "perez",
+   "first": 1159,
+   "file": "pvlib/irradiance.py",
+   "id": "F-45e0ab59",
+   "status": "caught"
+  },
+  {
+   "kind": "missing-becomes-zero",
+   "line": 1309,
+   "span": [
+    49420,
+    49426
+   ],
+   "old": "np.nan",
+   "new": "0.0",
+   "function": "perez",
+   "first": 1159,
+   "file": "pvlib/irradiance.py",
+   "id": "F-419357fe",
+   "status": "missed",
+   "effect": {
+    "status": "no change found",
+    "tried": 400
+   }
+  },
+  {
+   "kind": "missing-becomes-zero",
+   "line": 1309,
+   "span": [
+    49428,
+    49434
+   ],
+   "old": "np.nan",
+   "new": "0.0",
+   "function": "perez",
+   "first": 1159,
+   "file": "pvlib/irradiance.py",
+   "id": "F-c3cba449",
+   "status": "missed",
+   "effect": {
+    "status": "no change found",
+    "tried": 400
+   }
+  },
+  {
+   "kind": "missing-becomes-zero",
+   "line": 1309,
+   "span": [
+    49436,
+    49442
+   ],
+   "old": "np.nan",
+   "new": "0.0",
+   "function": "perez",
+   "first": 1159,
+   "file": "pvlib/irradiance.py",
+   "id": "F-fcde6973",
+   "status": "missed",
+   "effect": {
+    "status": "no change found",
+    "tried": 400
+   }
+  },
+  {
+   "kind": "limit-removed",
+   "line": 1314,
+   "span": [
+    49587,
+    49604
+   ],
+   "old": "np.maximum(F1, 0)",
+   "new": "(F1)",
+   "function": "perez",
+   "first": 1159,
+   "file": "pvlib/irradiance.py",
+   "id": "F-6a02d057",
+   "status": "caught"
+  },
+  {
+   "kind": "limit-removed",
+   "line": 1320,
+   "span": [
+    49787,
+    49803
+   ],
+   "old": "np.maximum(A, 0)",
+   "new": "(A)",
+   "function": "perez",
+   "first": 1159,
+   "file": "pvlib/irradiance.py",
+   "id": "F-f4cc50b7",
+   "status": "caught"
+  },
+  {
+   "kind": "degrees-as-radians",
+   "line": 1322,
+   "span": [
+    49813,
+    49837
+   ],
+   "old": "tools.cosd(solar_zenith)",
+   "new": "np.cos(solar_zenith)",
+   "function": "perez",
+   "first": 1159,
+   "file": "pvlib/irradiance.py",
+   "id": "F-1c6e2c30",
+   "status": "caught"
+  },
+  {
+   "kind": "limit-removed",
+   "line": 1323,
+   "span": [
+    49846,
+    49875
+   ],
+   "old": "np.maximum(B, tools.cosd(85))",
+   "new": "(B)",
+   "function": "perez",
+   "first": 1159,
+   "file": "pvlib/irradiance.py",
+   "id": "F-1eb3a66b",
+   "status": "caught"
+  },
+  {
+   "kind": "degrees-as-radians",
+   "line": 1323,
+   "span": [
+    49860,
+    49874
+   ],
+   "old": "tools.cosd(85)",
+   "new": "np.cos(85)",
+   "function": "perez",
+   "first": 1159,
+   "file": "pvlib/irradiance.py",
+   "id": "F-2b91fcdc",
+   "status": "caught"
+  },
+  {
+   "kind": "degrees-as-radians",
+   "line": 1326,
+   "span": [
+    49953,
+    49977
+   ],
+   "old": "tools.cosd(surface_tilt)",
+   "new": "np.cos(surface_tilt)",
+   "function": "perez",
+   "first": 1159,
+   "file": "pvlib/irradiance.py",
+   "id": "F-06047385",
+   "status": "caught"
+  },
+  {
+   "kind": "degrees-as-radians",
+   "line": 1328,
+   "span": [
+    50019,
+    50043
+   ],
+   "old": "tools.sind(surface_tilt)",
+   "new": "np.sin(surface_tilt)",
+   "function": "perez",
+   "first": 1159,
+   "file": "pvlib/irradiance.py",
+   "id": "F-de269ac7",
+   "status": "caught"
+  },
+  {
+   "kind": "sign-flipped",
+   "line": 1328,
+   "span": [
+    50019,
+    50043
+   ],
+   "old": "tools.sind(surface_tilt)",
+   "new": "(-tools.sind(surface_tilt))",
+   "function": "perez",
+   "first": 1159,
+   "file": "pvlib/irradiance.py",
+   "id": "F-41b14b70",
+   "status": "caught"
+  },
+  {
+   "kind": "limit-removed",
+   "line": 1330,
+   "span": [
+    50067,
+    50111
+   ],
+   "old": "np.maximum(dhi * (term1 + term2 + term3), 0)",
+   "new": "(dhi * (term1 + term2 + term3))",
+   "function": "perez",
+   "first": 1159,
+   "file": "pvlib/irradiance.py",
+   "id": "F-8cec83a4",
+   "status": "missed",
+   "effect": {
+    "status": "changes the result",
+    "differs": 5,
+    "tried": 400,
+    "example": {
+     "input": "'dni_extra' set to zero, and 100 in place of zero",
+     "group": "zero",
+     "arguments": [
+      "surface_tilt=30",
+      "surface_azimuth=180",
+      "dhi=[100.]",
+      "dni=[800.]",
+      "dni_extra=0.0",
+      "solar_zenith=40.0",
+      "solar_azimuth=120.0",
+      "airmass=[1.5]",
+      "model=allsitescomposite1990",
+      "return_components=False"
+     ],
+     "symptom": "a result becomes infinite, or stops being infinite",
+     "correct": "0",
+     "faulty": "-inf",
+     "series": null
+    }
+   }
+  },
+  {
+   "kind": "special-case-removed",
+   "line": 1336,
+   "span": [
+    50309,
+    50356
+   ],
+   "old": "np.where(np.isnan(airmass), 0, poa_sky_diffuse)",
+   "new": "(0)",
+   "function": "perez",
+   "first": 1159,
+   "file": "pvlib/irradiance.py",
+   "id": "F-946e0d02",
+   "status": "caught"
+  },
+  {
+   "kind": "special-case-removed",
+   "line": 1352,
+   "span": [
+    50914,
+    50934
+   ],
+   "old": "np.where(mask, 0, v)",
+   "new": "(0)",
+   "function": "perez",
+   "first": 1159,
+   "file": "pvlib/irradiance.py",
+   "id": "F-77a70d77",
+   "status": "caught"
+  },
+  {
+   "kind": "special-case-removed",
+   "line": 1372,
+   "span": [
+    51644,
+    51694
+   ],
+   "old": "np.where(solar_zenith >= 90, max_airmass, airmass)",
+   "new": "(max_airmass)",
+   "function": "_calc_delta",
+   "first": 1359,
+   "file": "pvlib/irradiance.py",
+   "id": "F-bf2264cf",
+   "status": "caught"
+  },
+  {
+   "kind": "special-case-removed",
+   "line": 1392,
+   "span": [
+    52180,
+    52209
+   ],
+   "old": "np.where(dhi == 0, 0.0, zeta)",
+   "new": "(0.0)",
+   "function": "_calc_zeta",
+   "first": 1377,
+   "file": "pvlib/irradiance.py",
+   "id": "F-b88bc7a1",
+   "status": "caught"
+  },
+  {
+   "kind": "unit-conversion-dropped",
+   "line": 1396,
+   "span": [
+    52318,
+    52336
+   ],
+   "old": "np.radians(zenith)",
+   "new": "(zenith)",
+   "function": "_calc_zeta",
+   "first": 1377,
+   "file": "pvlib/irradiance.py",
+   "id": "F-5f42d542",
+   "status": "caught"
+  },
+  {
+   "kind": "unit-conversion-dropped",
+   "line": 1534,
+   "span": [
+    57394,
+    57418
+   ],
+   "old": "np.radians(solar_zenith)",
+   "new": "(solar_zenith)",
+   "function": "perez_driesse",
+   "first": 1436,
+   "file": "pvlib/irradiance.py",
+   "id": "F-20320100",
+   "status": "caught"
+  },
+  {
+   "kind": "limit-removed",
+   "line": 1540,
+   "span": [
+    57621,
+    57640
+   ],
+   "old": "np.clip(F1, 0, 0.9)",
+   "new": "(F1)",
+   "function": "perez_driesse",
+   "first": 1436,
+   "file": "pvlib/irradiance.py",
+   "id": "F-8e6ed354",
+   "status": "caught"
+  },
+  {
+   "kind": "limit-removed",
+   "line": 1547,
+   "span": [
+    57862,
+    57878
+   ],
+   "old": "np.maximum(A, 0)",
+   "new": "(A)",
+   "function": "perez_driesse",
+   "first": 1436,
+   "file": "pvlib/irradiance.py",
+   "id": "F-d3b3c9dc",
+   "status": "caught"
+  },
+  {
+   "kind": "degrees-as-radians",
+   "line": 1549,
+   "span": [
+    57888,
+    57912
+   ],
+   "old": "tools.cosd(solar_zenith)",
+   "new": "np.cos(solar_zenith)",
+   "function": "perez_driesse",
+   "first": 1436,
+   "file": "pvlib/irradiance.py",
+   "id": "F-ffea06db",
+   "status": "caught"
+  },
+  {
+   "kind": "limit-removed",
+   "line": 1550,
+   "span": [
+    57921,
+    57950
+   ],
+   "old": "np.maximum(B, tools.cosd(85))",
+   "new": "(B)",
+   "function": "perez_driesse",
+   "first": 1436,
+   "file": "pvlib/irradiance.py",
+   "id": "F-6051c717",
+   "status": "caught"
+  },
+  {
+   "kind": "degrees-as-radians",
+   "line": 1550,
+   "span": [
+    57935,
+    57949
+   ],
+   "old": "tools.cosd(85)",
+   "new": "np.cos(85)",
+   "function": "perez_driesse",
+   "first": 1436,
+   "file": "pvlib/irradiance.py",
+   "id": "F-cee7cafa",
+   "status": "caught"
+  },
+  {
+   "kind": "degrees-as-radians",
+   "line": 1553,
+   "span": [
+    58028,
+    58052
+   ],
+   "old": "tools.cosd(surface_tilt)",
+   "new": "np.cos(surface_tilt)",
+   "function": "perez_driesse",
+   "first": 1436,
+   "file": "pvlib/irradiance.py",
+   "id": "F-9b7a37b7",
+   "status": "caught"
+  },
+  {
+   "kind": "degrees-as-radians",
+   "line": 1555,
+   "span": [
+    58094,
+    58118
+   ],
+   "old": "tools.sind(surface_tilt)",
+   "new": "np.sin(surface_tilt)",
+   "function": "perez_driesse",
+   "first": 1436,
+   "file": "pvlib/irradiance.py",
+   "id": "F-29416d0a",
+   "status": "caught"
+  },
+  {
+   "kind": "sign-flipped",
+   "line": 1555,
+   "span": [
+    58094,
+    58118
+   ],
+   "old": "tools.sind(surface_tilt)",
+   "new": "(-tools.sind(surface_tilt))",
+   "function": "perez_driesse",
+   "first": 1436,
+   "file": "pvlib/irradiance.py",
+   "id": "F-28711ba7",
+   "status": "caught"
+  },
+  {
+   "kind": "limit-removed",
+   "line": 1557,
+   "span": [
+    58142,
+    58186
+   ],
+   "old": "np.maximum(dhi * (term1 + term2 + term3), 0)",
+   "new": "(dhi * (term1 + term2 + term3))",
+   "function": "perez_driesse",
+   "first": 1436,
+   "file": "pvlib/irradiance.py",
+   "id": "F-eb69eef7",
+   "status": "missed",
+   "effect": {
+    "status": "changes the result",
+    "differs": 15,
+    "tried": 400,
+    "example": {
+     "input": "'dni_extra' set to zero",
+     "group": "zero",
+     "arguments": [
+      "surface_tilt=40",
+      "surface_azimuth=180",
+      "dhi=118.458",
+      "dni=939.954",
+      "dni_extra=0.0",
+      "solar_zenith=10.564",
+      "solar_azimuth=144.765",
+      "airmass=1.016",
+      "return_components=False"
+     ],
+     "symptom": "a result becomes infinite, or stops being infinite",
+     "correct": "0",
+     "faulty": "-inf",
+     "series": null
+    }
+   }
+  },
+  {
+   "kind": "missing-becomes-zero",
+   "line": 1615,
+   "span": [
+    60008,
+    60014
+   ],
+   "old": "np.nan",
+   "new": "0.0",
+   "function": "_ghi_from_poa",
+   "first": 1601,
+   "file": "pvlib/irradiance.py",
+   "id": "F-3c6e41bd",
+   "status": "caught"
+  },
+  {
+   "kind": "degrees-as-radians",
+   "line": 1628,
+   "span": [
+    60498,
+    60522
+   ],
+   "old": "tools.cosd(solar_zenith)",
+   "new": "np.cos(solar_zenith)",
+   "function": "_ghi_from_poa",
+   "first": 1601,
+   "file": "pvlib/irradiance.py",
+   "id": "F-54398d02",
+   "status": "caught"
+  },
+  {
+   "kind": "limit-removed",
+   "line": 1629,
+   "span": [
+    60538,
+    60570
+   ],
+   "old": "np.maximum(10, 1.25 * ghi_clear)",
+   "new": "(10)",
+   "function": "_ghi_from_poa",
+   "first": 1601,
+   "file": "pvlib/irradiance.py",
+   "id": "F-0f720beb",
+   "status": "caught"
+  },
+  {
+   "kind": "missing-becomes-zero",
+   "line": 1642,
+   "span": [
+    60967,
+    60973
+   ],
+   "old": "np.nan",
+   "new": "0.0",
+   "function": "_ghi_from_poa",
+   "first": 1601,
+   "file": "pvlib/irradiance.py",
+   "id": "F-3dd83d73",
+   "status": "caught"
+  },
+  {
+   "kind": "special-case-removed",
+   "line": 1792,
+   "span": [
+    65864,
+    65951
+   ],
+   "old": "np.where(~np.isfinite(clearsky_index), 0,\n                              clearsky_index)",
+   "new": "(0)",
+   "function": "clearsky_index",
+   "first": 1763,
+   "file": "pvlib/irradiance.py",
+   "id": "F-42180828",
+   "status": "caught"
+  },
+  {
+   "kind": "special-case-removed",
+   "line": 1796,
+   "span": [
+    66080,
+    66126
+   ],
+   "old": "np.where(input_is_nan, np.nan, clearsky_index)",
+   "new": "(np.nan)",
+   "function": "clearsky_index",
+   "first": 1763,
+   "file": "pvlib/irradiance.py",
+   "id": "F-1daae4df",
+   "status": "caught"
+  },
+  {
+   "kind": "missing-becomes-zero",
+   "line": 1796,
+   "span": [
+    66103,
+    66109
+   ],
+   "old": "np.nan",
+   "new": "0.0",
+   "function": "clearsky_index",
+   "first": 1763,
+   "file": "pvlib/irradiance.py",
+   "id": "F-bee81f66",
+   "status": "caught"
+  },
+  {
+   "kind": "limit-removed",
+   "line": 1798,
+   "span": [
+    66149,
+    66178
+   ],
+   "old": "np.maximum(clearsky_index, 0)",
+   "new": "(clearsky_index)",
+   "function": "clearsky_index",
+   "first": 1763,
+   "file": "pvlib/irradiance.py",
+   "id": "F-670d6114",
+   "status": "caught"
+  },
+  {
+   "kind": "limit-removed",
+   "line": 1799,
+   "span": [
+    66200,
+    66246
+   ],
+   "old": "np.minimum(clearsky_index, max_clearsky_index)",
+   "new": "(clearsky_index)",
+   "function": "clearsky_index",
+   "first": 1763,
+   "file": "pvlib/irradiance.py",
+   "id": "F-6576bfb3",
+   "status": "caught"
+  },
+  {
+   "kind": "degrees-as-radians",
+   "line": 1849,
+   "span": [
+    67802,
+    67826
+   ],
+   "old": "tools.cosd(solar_zenith)",
+   "new": "np.cos(solar_zenith)",
+   "function": "clearness_index",
+   "first": 1808,
+   "file": "pvlib/irradiance.py",
+   "id": "F-1da5deb0",
+   "status": "caught"
+  },
+  {
+   "kind": "limit-removed",
+   "line": 1850,
+   "span": [
+    67855,
+    67893
+   ],
+   "old": "np.maximum(cos_zenith, min_cos_zenith)",
+   "new": "(cos_zenith)",
+   "function": "clearness_index",
+   "first": 1808,
+   "file": "pvlib/irradiance.py",
+   "id": "F-48969dca",
+   "status": "caught"
+  },
+  {
+   "kind": "limit-removed",
+   "line": 1856,
+   "span": [
+    68122,
+    68139
+   ],
+   "old": "np.maximum(kt, 0)",
+   "new": "(kt)",
+   "function": "clearness_index",
+   "first": 1808,
+   "file": "pvlib/irradiance.py",
+   "id": "F-f97aeee7",
+   "status": "caught"
+  },
+  {
+   "kind": "limit-removed",
+   "line": 1857,
+   "span": [
+    68149,
+    68184
+   ],
+   "old": "np.minimum(kt, max_clearness_index)",
+   "new": "(kt)",
+   "function": "clearness_index",
+   "first": 1808,
+   "file": "pvlib/irradiance.py",
+   "id": "F-3c1af907",
+   "status": "caught"
+  },
+  {
+   "kind": "limit-removed",
+   "line": 1895,
+   "span": [
+    69358,
+    69381
+   ],
+   "old": "np.maximum(kt_prime, 0)",
+   "new": "(kt_prime)",
+   "function": "clearness_index_zenith_independent",
+   "first": 1861,
+   "file": "pvlib/irradiance.py",
+   "id": "F-3cb94efa",
+   "status": "caught"
+  },
+  {
+   "kind": "limit-removed",
+   "line": 1896,
+   "span": [
+    69397,
+    69438
+   ],
+   "old": "np.minimum(kt_prime, max_clearness_index)",
+   "new": "(kt_prime)",
+   "function": "clearness_index_zenith_independent",
+   "first": 1861,
+   "file": "pvlib/irradiance.py",
+   "id": "F-324923ac",
+   "status": "caught"
+  },
+  {
+   "kind": "special-case-removed",
+   "line": 2000,
+   "span": [
+    73184,
+    73212
+   ],
+   "old": "np.where(bad_values, 0, dni)",
+   "new": "(0)",
+   "function": "disc",
+   "first": 1910,
+   "file": "pvlib/irradiance.py",
+   "id": "F-2219c125",
+   "status": "caught"
+  },
+  {
+   "kind": "limit-removed",
+   "line": 2035,
+   "span": [
+    73953,
+    73980
+   ],
+   "old": "np.minimum(am, max_airmass)",
+   "new": "(am)",
+   "function": "_disc_kn",
+   "first": 2013,
+   "file": "pvlib/irradiance.py",
+   "id": "F-d9587c24",
+   "status": "caught"
+  },
+  {
+   "kind": "special-case-removed",
+   "line": 2039,
+   "span": [
+    74089,
+    74223
+   ],
+   "old": "np.where(\n        is_cloudy,\n        0.512 + kt*(-1.56 + kt*(2.286 - 2.222*kt)),\n        -5.743 + kt*(21.77 + kt*(-27.49 + 11.56*kt)))",
+   "new": "(0.512 + kt*(-1.56 + kt*(2.286 - 2.222*kt)))",
+   "function": "_disc_kn",
+   "first": 2013,
+   "file": "pvlib/irradiance.py",
+   "id": "F-e53a1d3d",
+   "status": "caught"
+  },
+  {
+   "kind": "special-case-removed",
+   "line": 2043,
+   "span": [
+    74232,
+    74336
+   ],
+   "old": "np.where(\n        is_cloudy,\n        0.37 + 0.962*kt,\n        41.4 + kt*(-118.5 + kt*(66.05 + 31.9*kt)))",
+   "new": "(0.37 + 0.962*kt)",
+   "function": "_disc_kn",
+   "first": 2013,
+   "file": "pvlib/irradiance.py",
+   "id": "F-d07a6a6a",
+   "status": "caught"
+  },
+  {
+   "kind": "special-case-removed",
+   "line": 2047,
+   "span": [
+    74345,
+    74466
+   ],
+   "old": "np.where(\n        is_cloudy,\n        -0.28 + kt*(0.932 - 2.048*kt),\n        -47.01 + kt*(184.2 + kt*(-222.0 + 73.81*kt)))",
+   "new": "(-0.28 + kt*(0.932 - 2.048*kt))",
+   "function": "_disc_kn",
+   "first": 2013,
+   "file": "pvlib/irradiance.py",
+   "id": "F-260ade05",
+   "status": "caught"
+  },
+  {
+   "kind": "special-case-removed",
+   "line": 2242,
+   "span": [
+    81469,
+    81642
+   ],
+   "old": "np.where((kt_prime_bin == 0) | (zenith_bin == 0) |\n                             (w_bin == 0) | (delta_kt_prime_bin == 0),\n                             np.nan, dirint_coeffs)",
+   "new": "(np.nan)",
+   "function": "_dirint_coeffs",
+   "first": 2212,
+   "file": "pvlib/irradiance.py",
+   "id": "F-d5a1ea58",
+   "status": "caught"
+  },
+  {
+   "kind": "missing-becomes-zero",
+   "line": 2244,
+   "span": [
+    81620,
+    81626
+   ],
+   "old": "np.nan",
+   "new": "0.0",
+   "function": "_dirint_coeffs",
+   "first": 2212,
+   "file": "pvlib/irradiance.py",
+   "id": "F-c3a2a992",
+   "status": "caught"
+  },
+  {
+   "kind": "missing-becomes-zero",
+   "line": 2526,
+   "span": [
+    92644,
+    92650
+   ],
+   "old": "np.nan",
+   "new": "0.0",
+   "function": "gti_dirint",
+   "first": 2413,
+   "file": "pvlib/irradiance.py",
+   "id": "F-1f8b7632",
+   "status": "caught"
+  },
+  {
+   "kind": "missing-becomes-zero",
+   "line": 2526,
+   "span": [
+    92652,
+    92658
+   ],
+   "old": "np.nan",
+   "new": "0.0",
+   "function": "gti_dirint",
+   "first": 2413,
+   "file": "pvlib/irradiance.py",
+   "id": "F-2d8eb2cb",
+   "status": "caught"
+  },
+  {
+   "kind": "missing-becomes-zero",
+   "line": 2526,
+   "span": [
+    92660,
+    92666
+   ],
+   "old": "np.nan",
+   "new": "0.0",
+   "function": "gti_dirint",
+   "first": 2413,
+   "file": "pvlib/irradiance.py",
+   "id": "F-16474de4",
+   "status": "caught"
+  },
+  {
+   "kind": "degrees-as-radians",
+   "line": 2561,
+   "span": [
+    93843,
+    93867
+   ],
+   "old": "tools.cosd(solar_zenith)",
+   "new": "np.cos(solar_zenith)",
+   "function": "_gti_dirint_lt_90",
+   "first": 2550,
+   "file": "pvlib/irradiance.py",
+   "id": "F-f9a8365e",
+   "status": "caught"
+  },
+  {
+   "kind": "limit-removed",
+   "line": 2563,
+   "span": [
+    93921,
+    93950
+   ],
+   "old": "np.maximum(0.065, cos_zenith)",
+   "new": "(0.065)",
+   "function": "_gti_dirint_lt_90",
+   "first": 2550,
+   "file": "pvlib/irradiance.py",
+   "id": "F-23ea03ac",
+   "status": "caught"
+  },
+  {
+   "kind": "limit-removed",
+   "line": 2601,
+   "span": [
+    95305,
+    95349
+   ],
+   "old": "np.maximum(_disc_kn(kt, airmass)[0] * I0, 0)",
+   "new": "(_disc_kn(kt, airmass)[0] * I0)",
+   "function": "_gti_dirint_lt_90",
+   "first": 2550,
+   "file": "pvlib/irradiance.py",
+   "id": "F-2194d6bc",
+   "status": "caught"
+  },
+  {
+   "kind": "limit-removed",
+   "line": 2613,
+   "span": [
+    95940,
+    95958
+   ],
+   "old": "np.maximum(dni, 0)",
+   "new": "(dni)",
+   "function": "_gti_dirint_lt_90",
+   "first": 2550,
+   "file": "pvlib/irradiance.py",
+   "id": "F-86908caf",
+   "status": "missed",
+   "effect": {
+    "status": "no change found",
+    "tried": 333
+   }
+  },
+  {
+   "kind": "limit-removed",
+   "line": 2614,
+   "span": [
+    95973,
+    95991
+   ],
+   "old": "np.maximum(ghi, 0)",
+   "new": "(ghi)",
+   "function": "_gti_dirint_lt_90",
+   "first": 2550,
+   "file": "pvlib/irradiance.py",
+   "id": "F-aaa1b763",
+   "status": "missed",
+   "effect": {
+    "status": "no change found",
+    "tried": 333
+   }
+  },
+  {
+   "kind": "limit-removed",
+   "line": 2615,
+   "span": [
+    96006,
+    96024
+   ],
+   "old": "np.maximum(dhi, 0)",
+   "new": "(dhi)",
+   "function": "_gti_dirint_lt_90",
+   "first": 2550,
+   "file": "pvlib/irradiance.py",
+   "id": "F-13ee508a",
+   "status": "missed",
+   "effect": {
+    "status": "changes the result",
+    "differs": 12,
+    "tried": 333,
+    "example": {
+     "input": "'pressure' set to zero",
+     "group": "zero",
+     "arguments": [
+      "poa_global=[ 20 300 1000]",
+      "aoi=[100 70 10]",
+      "aoi_lt_90=[False True True]",
+      "solar_zenith=[80 45 20]",
+      "solar_azimuth=[ 90 135 180]",
+      "times=DatetimeIndex(['2014-06-24 06:00:00-07:00', '2014-06-24 09:00:00-07:00', '2014-06-24 12:00:00-07:00'], dtype='datetime64[us, UTC-07:00]', freq=None)",
+      "surface_tilt=30",
+      "surface_azimuth=180",
+      "pressure=0.0",
+      "use_delta_kt_prime=True",
+      "temp_dew=None",
+      "albedo=0.25",
+      "model=perez",
+      "model_perez=allsitescomposite1990",
+      "max_iterations=30"
+     ],
+     "symptom": "results that are never negative become negative",
+     "correct": "26.1593, 314.155, 1091.77; 66.9449, 32.4817, 0; 14.5344, 291.186, 1091.77; 0.10053, 0.296483, 0.775332",
+     "faulty": "53.4302, 314.155, 1091.77; 789.869, 32.4817, 0; -83.7291, 291.186, 1091.77; 0.205333, 0.296483, 0.775332",
+     "series": null
+    }
+   }
+  },
+  {
+   "kind": "limit-removed",
+   "line": 2653,
+   "span": [
+    97458,
+    97502
+   ],
+   "old": "np.maximum(1.0, poa_global_i - coeff * diff)",
+   "new": "(1.0)",
+   "function": "_gti_dirint_lt_90",
+   "first": 2550,
+   "file": "pvlib/irradiance.py",
+   "id": "F-a66d9da9",
+   "status": "caught"
+  },
+  {
+   "kind": "limit-removed",
+   "line": 2683,
+   "span": [
+    98831,
+    98875
+   ],
+   "old": "np.maximum(_disc_kn(kt, airmass)[0] * I0, 0)",
+   "new": "(_disc_kn(kt, airmass)[0] * I0)",
+   "function": "_gti_dirint_gte_90",
+   "first": 2667,
+   "file": "pvlib/irradiance.py",
+   "id": "F-05b01eae",
+   "status": "caught"
+  },
+  {
+   "kind": "degrees-as-radians",
+   "line": 2688,
+   "span": [
+    99048,
+    99072
+   ],
+   "old": "tools.cosd(solar_zenith)",
+   "new": "np.cos(solar_zenith)",
+   "function": "_gti_dirint_gte_90",
+   "first": 2667,
+   "file": "pvlib/irradiance.py",
+   "id": "F-cd97d69d",
+   "status": "missed",
+   "effect": {
+    "status": "changes the result",
+    "differs": 20,
+    "tried": 264,
+    "example": {
+     "input": "'kt_prime' multiplied by 2",
+     "group": "changed",
+     "arguments": [
+      "poa_global=[ 20 300 1000]",
+      "aoi=[100 70 10]",
+      "solar_zenith=[80 45 20]",
+      "solar_azimuth=[ 90 135 180]",
+      "surface_tilt=30",
+      "times=DatetimeIndex(['2014-06-24 06:00:00-07:00', '2014-06-24 09:00:00-07:00', '2014-06-24 12:00:00-07:00'], dtype='datetime64[us, UTC-07:00]', freq=None)",
+      "kt_prime=2014-06-24 06:00:00-07:00 0.256173 2014-06-24 09:00:00-07:00 0.646591 2014-06-24 12:00:00-07:00 1.494271 dtype: float64",
+      "pressure=93193.0",
+      "temp_dew=None",
+      "albedo=0.25"
+     ],
+     "symptom": "results that are never negative become negative",
+     "correct": "96.1886, missing, missing; 440.426, missing, missing; 19.7094, missing, missing",
+     "faulty": "-26.7022, missing, missing; 440.426, missing, missing; 21.9152, missing, missing",
+     "series": null
+    }
+   }
+  },
+  {
+   "kind": "degrees-as-radians",
+   "line": 2689,
+   "span": [
+    99096,
+    99120
+   ],
+   "old": "tools.cosd(surface_tilt)",
+   "new": "np.cos(surface_tilt)",
+   "function": "_gti_dirint_gte_90",
+   "first": 2667,
+   "file": "pvlib/irradiance.py",
+   "id": "F-f562f7ac",
+   "status": "caught"
+  },
+  {
+   "kind": "missing-becomes-zero",
+   "line": 2739,
+   "span": [
+    100869,
+    100875
+   ],
+   "old": "np.nan",
+   "new": "0.0",
+   "function": "_gti_dirint_gte_90_kt_prime",
+   "first": 2701,
+   "file": "pvlib/irradiance.py",
+   "id": "F-0056ff4f",
+   "status": "missed",
+   "effect": {
+    "status": "changes the result",
+    "differs": 116,
+    "tried": 116,
+    "example": {
+     "input": "the input used by an existing test",
+     "group": "recorded",
+     "arguments": [
+      "aoi=[100 70 10]",
+      "solar_zenith=[80 45 20]",
+      "solar_azimuth=[ 90 135 180]",
+      "times=DatetimeIndex(['2014-06-24 06:00:00-07:00', '2014-06-24 09:00:00-07:00', '2014-06-24 12:00:00-07:00'], dtype='datetime64[us, UTC-07:00]', freq=None)",
+      "kt_prime=2014-06-24 06:00:00-07:00 0.131265 2014-06-24 09:00:00-07:00 0.325127 2014-06-24 12:00:00-07:00 0.753106 dtype: float64"
+     ],
+     "symptom": "a missing result is reported as a number",
+     "correct": "0.325127, missing, missing",
+     "faulty": "0.325127, 0, 0",
+     "series": null
+    }
+   }
+  },
+  {
+   "kind": "special-case-removed",
+   "line": 2819,
+   "span": [
+    103501,
+    103658
+   ],
+   "old": "np.where((kt > 0.22) & (kt <= 0.8),\n                  0.9511 - 0.1604*kt + 4.388*kt**2 -\n                  16.638*kt**3 + 12.336*kt**4,\n                  df)",
+   "new": "(0.9511 - 0.1604*kt + 4.388*kt**2 -\n                  16.638*kt**3 + 12.336*kt**4)",
+   "function": "erbs",
+   "first": 2748,
+   "file": "pvlib/irradiance.py",
+   "id": "F-6a09b60d",
+   "status": "caught"
+  },
+  {
+   "kind": "special-case-removed",
+   "line": 2825,
+   "span": [
+    103714,
+    103743
+   ],
+   "old": "np.where(kt > 0.8, 0.165, df)",
+   "new": "(0.165)",
+   "function": "erbs",
+   "first": 2748,
+   "file": "pvlib/irradiance.py",
+   "id": "F-eb50a707",
+   "status": "caught"
+  },
+  {
+   "kind": "degrees-as-radians",
+   "line": 2829,
+   "span": [
+    103789,
+    103807
+   ],
+   "old": "tools.cosd(zenith)",
+   "new": "np.cos(zenith)",
+   "function": "erbs",
+   "first": 2748,
+   "file": "pvlib/irradiance.py",
+   "id": "F-de55deda",
+   "status": "caught"
+  },
+  {
+   "kind": "special-case-removed",
+   "line": 2831,
+   "span": [
+    103881,
+    103909
+   ],
+   "old": "np.where(bad_values, 0, dni)",
+   "new": "(0)",
+   "function": "erbs",
+   "first": 2748,
+   "file": "pvlib/irradiance.py",
+   "id": "F-f9679fa9",
+   "status": "caught"
+  },
+  {
+   "kind": "special-case-removed",
+   "line": 2833,
+   "span": [
+    103973,
+    104003
+   ],
+   "old": "np.where(bad_values, ghi, dhi)",
+   "new": "(ghi)",
+   "function": "erbs",
+   "first": 2748,
+   "file": "pvlib/irradiance.py",
+   "id": "F-2f687f30",
+   "status": "caught"
+  },
+  {
+   "kind": "limit-removed",
+   "line": 2950,
+   "span": [
+    107668,
+    107686
+   ],
+   "old": "np.maximum(0, ghi)",
+   "new": "(0)",
+   "function": "erbs_driesse",
+   "first": 2846,
+   "file": "pvlib/irradiance.py",
+   "id": "F-daaf838c",
+   "status": "caught"
+  },
+  {
+   "kind": "special-case-removed",
+   "line": 2959,
+   "span": [
+    107951,
+    107994
+   ],
+   "old": "np.where(kt > 0.216, np.polyval(p, kt), df)",
+   "new": "(np.polyval(p, kt))",
+   "function": "erbs_driesse",
+   "first": 2846,
+   "file": "pvlib/irradiance.py",
+   "id": "F-62b0b459",
+   "status": "caught"
+  },
+  {
+   "kind": "special-case-removed",
+   "line": 2962,
+   "span": [
+    108061,
+    108092
+   ],
+   "old": "np.where(kt > 0.792, 0.165, df)",
+   "new": "(0.165)",
+   "function": "erbs_driesse",
+   "first": 2846,
+   "file": "pvlib/irradiance.py",
+   "id": "F-b8f98689",
+   "status": "caught"
+  },
+  {
+   "kind": "degrees-as-radians",
+   "line": 2966,
+   "span": [
+    108138,
+    108156
+   ],
+   "old": "tools.cosd(zenith)",
+   "new": "np.cos(zenith)",
+   "function": "erbs_driesse",
+   "first": 2846,
+   "file": "pvlib/irradiance.py",
+   "id": "F-ff43ce16",
+   "status": "caught"
+  },
+  {
+   "kind": "special-case-removed",
+   "line": 2968,
+   "span": [
+    108230,
+    108258
+   ],
+   "old": "np.where(bad_values, 0, dni)",
+   "new": "(0)",
+   "function": "erbs_driesse",
+   "first": 2846,
+   "file": "pvlib/irradiance.py",
+   "id": "F-80e262a1",
+   "status": "caught"
+  },
+  {
+   "kind": "special-case-removed",
+   "line": 2970,
+   "span": [
+    108322,
+    108352
+   ],
+   "old": "np.where(bad_values, ghi, dhi)",
+   "new": "(ghi)",
+   "function": "erbs_driesse",
+   "first": 2846,
+   "file": "pvlib/irradiance.py",
+   "id": "F-de6aa630",
+   "status": "caught"
+  },
+  {
+   "kind": "special-case-removed",
+   "line": 3056,
+   "span": [
+    111275,
+    111351
+   ],
+   "old": "np.where((kt >= 0.35) & (kt <= 0.75),\n                  1.557 - 1.84*kt, df)",
+   "new": "(1.557 - 1.84*kt)",
+   "function": "orgill_hollands",
+   "first": 2985,
+   "file": "pvlib/irradiance.py",
+   "id": "F-ef0ca6f5",
+   "status": "missed",
+   "effect": {
+    "status": "changes the result",
+    "differs": 4,
+    "tried": 25,
+    "example": {
+     "input": "'min_cos_zenith' multiplied by 2",
+     "group": "changed",
+     "arguments": [
+      "ghi=2019-01-01 0 2019-01-01 50 2019-01-01 1000 2019-06-20 1000 dtype: int64",
+      "zenith=2019-01-01 120 2019-01-01 85 2019-01-01 10 2019-06-20 10 dtype: int64",
+      "datetime_or_doy=DatetimeIndex(['2019-01-01', '2019-01-01', '2019-01-01', '2019-06-20'], dtype='datetime64[us]', freq=None)",
+      "dni_extra=None",
+      "min_cos_zenith=0.13",
+      "max_zenith=87"
+     ],
+     "symptom": "results change by up to 100%",
+     "correct": "... 0, 38.8558, 46.6135, 0.272009, 776.156, 235.636 ...",
+     "faulty": "... 0, 0, 50, 0.272009, 776.156, 235.636 ...",
+     "series": [
+      [
+       0.0,
+       0.0,
+       0.0,
+       38.8558,
+       46.6135,
+       0.272009,
+       776.156,
+       235.636,
+       0.718133,
+       835.696,
+       177.0,
+       0.768214
+      ],
+      [
+       0.0,
+       0.0,
+       0.0,
+       0.0,
+       50.0,
+       0.272009,
+       776.156,
+       235.636,
+       0.718133,
+       835.696,
+       177.0,
+       0.768214
+      ]
+     ]
+    }
+   }
+  },
+  {
+   "kind": "special-case-removed",
+   "line": 3060,
+   "span": [
+    111408,
+    111438
+   ],
+   "old": "np.where(kt > 0.75, 0.177, df)",
+   "new": "(0.177)",
+   "function": "orgill_hollands",
+   "first": 2985,
+   "file": "pvlib/irradiance.py",
+   "id": "F-6798d1a6",
+   "status": "caught"
+  },
+  {
+   "kind": "degrees-as-radians",
+   "line": 3064,
+   "span": [
+    111484,
+    111502
+   ],
+   "old": "tools.cosd(zenith)",
+   "new": "np.cos(zenith)",
+   "function": "orgill_hollands",
+   "first": 2985,
+   "file": "pvlib/irradiance.py",
+   "id": "F-2508c304",
+   "status": "caught"
+  },
+  {
+   "kind": "special-case-removed",
+   "line": 3066,
+   "span": [
+    111576,
+    111604
+   ],
+   "old": "np.where(bad_values, 0, dni)",
+   "new": "(0)",
+   "function": "orgill_hollands",
+   "first": 2985,
+   "file": "pvlib/irradiance.py",
+   "id": "F-b0edcad1",
+   "status": "caught"
+  },
+  {
+   "kind": "special-case-removed",
+   "line": 3068,
+   "span": [
+    111668,
+    111698
+   ],
+   "old": "np.where(bad_values, ghi, dhi)",
+   "new": "(ghi)",
+   "function": "orgill_hollands",
+   "first": 2985,
+   "file": "pvlib/irradiance.py",
+   "id": "F-19d69cf3",
+   "status": "caught"
+  },
+  {
+   "kind": "degrees-as-radians",
+   "line": 3175,
+   "span": [
+    115210,
+    115234
+   ],
+   "old": "tools.cosd(solar_zenith)",
+   "new": "np.cos(solar_zenith)",
+   "function": "boland",
+   "first": 3081,
+   "file": "pvlib/irradiance.py",
+   "id": "F-348cd03b",
+   "status": "caught"
+  },
+  {
+   "kind": "special-case-removed",
+   "line": 3177,
+   "span": [
+    115314,
+    115342
+   ],
+   "old": "np.where(bad_values, 0, dni)",
+   "new": "(0)",
+   "function": "boland",
+   "first": 3081,
+   "file": "pvlib/irradiance.py",
+   "id": "F-d4458923",
+   "status": "caught"
+  },
+  {
+   "kind": "special-case-removed",
+   "line": 3179,
+   "span": [
+    115406,
+    115436
+   ],
+   "old": "np.where(bad_values, ghi, dhi)",
+   "new": "(ghi)",
+   "function": "boland",
+   "first": 3081,
+   "file": "pvlib/irradiance.py",
+   "id": "F-477b846b",
+   "status": "caught"
+  },
+  {
+   "kind": "degrees-as-radians",
+   "line": 3231,
+   "span": [
+    116937,
+    116955
+   ],
+   "old": "tools.cosd(zenith)",
+   "new": "np.cos(zenith)",
+   "function": "campbell_norman",
+   "first": 3192,
+   "file": "pvlib/irradiance.py",
+   "id": "F-e8a9e33b",
+   "status": "caught"
+  },
+  {
+   "kind": "degrees-as-radians",
+   "line": 3802,
+   "span": [
+    144745,
+    144763
+   ],
+   "old": "tools.cosd(zenith)",
+   "new": "np.cos(zenith)",
+   "function": "dni",
+   "first": 3749,
+   "file": "pvlib/irradiance.py",
+   "id": "F-ec53498e",
+   "status": "caught"
+  },
+  {
+   "kind": "degrees-as-radians",
+   "line": 3879,
+   "span": [
+    147715,
+    147739
+   ],
+   "old": "tools.cosd(solar_zenith)",
+   "new": "np.cos(solar_zenith)",
+   "function": "complete_irradiance",
+   "first": 3823,
+   "file": "pvlib/irradiance.py",
+   "id": "F-51bdbb04",
+   "status": "caught"
+  },
+  {
+   "kind": "degrees-as-radians",
+   "line": 3881,
+   "span": [
+    147830,
+    147854
+   ],
+   "old": "tools.cosd(solar_zenith)",
+   "new": "np.cos(solar_zenith)",
+   "function": "complete_irradiance",
+   "first": 3823,
+   "file": "pvlib/irradiance.py",
+   "id": "F-242bbd8d",
+   "status": "caught"
+  },
+  {
+   "kind": "degrees-as-radians",
+   "line": 3943,
+   "span": [
+    149912,
+    149936
+   ],
+   "old": "tools.cosd(solar_zenith)",
+   "new": "np.cos(solar_zenith)",
+   "function": "louche",
+   "first": 3895,
+   "file": "pvlib/irradiance.py",
+   "id": "F-a19fb613",
+   "status": "caught"
+  },
+  {
+   "kind": "special-case-removed",
+   "line": 3946,
+   "span": [
+    150017,
+    150045
+   ],
+   "old": "np.where(bad_values, 0, dni)",
+   "new": "(0)",
+   "function": "louche",
+   "first": 3895,
+   "file": "pvlib/irradiance.py",
+   "id": "F-6a688df5",
+   "status": "caught"
+  },
+  {
+   "kind": "special-case-removed",
+   "line": 3948,
+   "span": [
+    150109,
+    150139
+   ],
+   "old": "np.where(bad_values, ghi, dhi)",
+   "new": "(ghi)",
+   "function": "louche",
+   "first": 3895,
+   "file": "pvlib/irradiance.py",
+   "id": "F-260632aa",
+   "status": "caught"
+  },
+  {
+   "kind": "degrees-as-radians",
+   "line": 4019,
+   "span": [
+    152761,
+    152791
+   ],
+   "old": "tools.cosd(daily_solar_zenith)",
+   "new": "np.cos(daily_solar_zenith)",
+   "function": "diffuse_par_spitters",
+   "first": 3961,
+   "file": "pvlib/irradiance.py",
+   "id": "F-01beb9ea",
+   "status": "caught"
+  },
+  {
+   "kind": "degrees-as-radians",
+   "line": 4020,
+   "span": [
+    152819,
+    152849
+   ],
+   "old": "tools.sind(daily_solar_zenith)",
+   "new": "np.sin(daily_solar_zenith)",
+   "function": "diffuse_par_spitters",
+   "first": 3961,
+   "file": "pvlib/irradiance.py",
+   "id": "F-6bd99949",
+   "status": "caught"
+  },
+  {
+   "kind": "sign-flipped",
+   "line": 4020,
+   "span": [
+    152819,
+    152849
+   ],
+   "old": "tools.sind(daily_solar_zenith)",
+   "new": "(-tools.sind(daily_solar_zenith))",
+   "function": "diffuse_par_spitters",
+   "first": 3961,
+   "file": "pvlib/irradiance.py",
+   "id": "F-59e560d3",
+   "status": "caught"
+  },
+  {
+   "kind": "degrees-as-radians",
+   "line": 46,
+   "span": [
+    1321,
+    1339
+   ],
+   "old": "sind(surface_tilt)",
+   "new": "np.sin(surface_tilt)",
+   "function": "ground_angle",
+   "first": 11,
+   "file": "pvlib/shading.py",
+   "id": "F-6ce8ca04",
+   "status": "caught"
+  },
+  {
+   "kind": "sign-flipped",
+   "line": 46,
+   "span": [
+    1321,
+    1339
+   ],
+   "old": "sind(surface_tilt)",
+   "new": "(-sind(surface_tilt))",
+   "function": "ground_angle",
+   "first": 11,
+   "file": "pvlib/shading.py",
+   "id": "F-561ff73c",
+   "status": "caught"
+  },
+  {
+   "kind": "degrees-as-radians",
+   "line": 47,
+   "span": [
+    1370,
+    1388
+   ],
+   "old": "cosd(surface_tilt)",
+   "new": "np.cos(surface_tilt)",
+   "function": "ground_angle",
+   "first": 11,
+   "file": "pvlib/shading.py",
+   "id": "F-a68416b9",
+   "status": "caught"
+  },
+  {
+   "kind": "unit-conversion-dropped",
+   "line": 49,
+   "span": [
+    1484,
+    1499
+   ],
+   "old": "np.rad2deg(psi)",
+   "new": "(psi)",
+   "function": "ground_angle",
+   "first": 11,
+   "file": "pvlib/shading.py",
+   "id": "F-86d91ee6",
+   "status": "caught"
+  },
+  {
+   "kind": "degrees-as-radians",
+   "line": 96,
+   "span": [
+    3159,
+    3177
+   ],
+   "old": "sind(surface_tilt)",
+   "new": "np.sin(surface_tilt)",
+   "function": "masking_angle",
+   "first": 52,
+   "file": "pvlib/shading.py",
+   "id": "F-9f0ee802",
+   "status": "caught"
+  },
+  {
+   "kind": "sign-flipped",
+   "line": 96,
+   "span": [
+    3159,
+    3177
+   ],
+   "old": "sind(surface_tilt)",
+   "new": "(-sind(surface_tilt))",
+   "function": "masking_angle",
+   "first": 52,
+   "file": "pvlib/shading.py",
+   "id": "F-fc93dc16",
+   "status": "caught"
+  },
+  {
+   "kind": "degrees-as-radians",
+   "line": 97,
+   "span": [
+    3227,
+    3245
+   ],
+   "old": "cosd(surface_tilt)",
+   "new": "np.cos(surface_tilt)",
+   "function": "masking_angle",
+   "first": 52,
+   "file": "pvlib/shading.py",
+   "id": "F-bfb33840",
+   "status": "caught"
+  },
+  {
+   "kind": "unit-conversion-dropped",
+   "line": 99,
+   "span": [
+    3302,
+    3317
+   ],
+   "old": "np.degrees(phi)",
+   "new": "(phi)",
+   "function": "masking_angle",
+   "first": 52,
+   "file": "pvlib/shading.py",
+   "id": "F-5345eaca",
+   "status": "caught"
+  },
+  {
+   "kind": "unit-conversion-dropped",
+   "line": 173,
+   "span": [
+    5755,
+    5789
+   ],
+   "old": "np.radians(np.array(surface_tilt))",
+   "new": "(np.array(surface_tilt))",
+   "function": "masking_angle_passias",
+   "first": 102,
+   "file": "pvlib/shading.py",
+   "id": "F-3804b24a",
+   "status": "caught"
+  },
+  {
+   "kind": "sign-flipped",
+   "line": 174,
+   "span": [
+    5802,
+    5814
+   ],
+   "old": "np.sin(beta)",
+   "new": "(-np.sin(beta))",
+   "function": "masking_angle_passias",
+   "first": 102,
+   "file": "pvlib/shading.py",
+   "id": "F-294757a6",
+   "status": "caught"
+  },
+  {
+   "kind": "special-case-removed",
+   "line": 189,
+   "span": [
+    6501,
+    6560
+   ],
+   "old": "np.where(np.isfinite(psi_avg) | np.isnan(beta), psi_avg, 0)",
+   "new": "(psi_avg)",
+   "function": "masking_angle_passias",
+   "first": 102,
+   "file": "pvlib/shading.py",
+   "id": "F-f9f6ac8a",
+   "status": "caught"
+  },
+  {
+   "kind": "unit-conversion-dropped",
+   "line": 194,
+   "span": [
+    6681,
+    6700
+   ],
+   "old": "np.degrees(psi_avg)",
+   "new": "(psi_avg)",
+   "function": "masking_angle_passias",
+   "first": 102,
+   "file": "pvlib/shading.py",
+   "id": "F-0bb3ce23",
+   "status": "caught"
+  },
+  {
+   "kind": "degrees-as-radians",
+   "line": 237,
+   "span": [
+    8194,
+    8215
+   ],
+   "old": "cosd(masking_angle/2)",
+   "new": "np.cos(masking_angle/2)",
+   "function": "sky_diffuse_passias",
+   "first": 197,
+   "file": "pvlib/shading.py",
+   "id": "F-27e7f948",
+   "status": "caught"
+  },
+  {
+   "kind": "degrees-as-radians",
+   "line": 329,
+   "span": [
+    11923,
+    11941
+   ],
+   "old": "sind(solar_zenith)",
+   "new": "np.sin(solar_zenith)",
+   "function": "projected_solar_zenith_angle",
+   "first": 240,
+   "file": "pvlib/shading.py",
+   "id": "F-c85ea98e",
+   "status": "caught"
+  },
+  {
+   "kind": "sign-flipped",
+   "line": 329,
+   "span": [
+    11923,
+    11941
+   ],
+   "old": "sind(solar_zenith)",
+   "new": "(-sind(solar_zenith))",
+   "function": "projected_solar_zenith_angle",
+   "first": 240,
+   "file": "pvlib/shading.py",
+   "id": "F-66c58761",
+   "status": "caught"
+  },
+  {
+   "kind": "degrees-as-radians",
+   "line": 330,
+   "span": [
+    11966,
+    11984
+   ],
+   "old": "cosd(axis_azimuth)",
+   "new": "np.cos(axis_azimuth)",
+   "function": "projected_solar_zenith_angle",
+   "first": 240,
+   "file": "pvlib/shading.py",
+   "id": "F-7ba841b1",
+   "status": "caught"
+  },
+  {
+   "kind": "degrees-as-radians",
+   "line": 331,
+   "span": [
+    12009,
+    12027
+   ],
+   "old": "sind(axis_azimuth)",
+   "new": "np.sin(axis_azimuth)",
+   "function": "projected_solar_zenith_angle",
+   "first": 240,
+   "file": "pvlib/shading.py",
+   "id": "F-8a70735d",
+   "status": "caught"
+  },
+  {
+   "kind": "sign-flipped",
+   "line": 331,
+   "span": [
+    12009,
+    12027
+   ],
+   "old": "sind(axis_azimuth)",
+   "new": "(-sind(axis_azimuth))",
+   "function": "projected_solar_zenith_angle",
+   "first": 240,
+   "file": "pvlib/shading.py",
+   "id": "F-a1d1a2fa",
+   "status": "caught"
+  },
+  {
+   "kind": "degrees-as-radians",
+   "line": 332,
+   "span": [
+    12049,
+    12064
+   ],
+   "old": "sind(axis_tilt)",
+   "new": "np.sin(axis_tilt)",
+   "function": "projected_solar_zenith_angle",
+   "first": 240,
+   "file": "pvlib/shading.py",
+   "id": "F-47613665",
+   "status": "caught"
+  },
+  {
+   "kind": "sign-flipped",
+   "line": 332,
+   "span": [
+    12049,
+    12064
+   ],
+   "old": "sind(axis_tilt)",
+   "new": "(-sind(axis_tilt))",
+   "function": "projected_solar_zenith_angle",
+   "first": 240,
+   "file": "pvlib/shading.py",
+   "id": "F-991311cb",
+   "status": "caught"
+  },
+  {
+   "kind": "degrees-as-radians",
+   "line": 335,
+   "span": [
+    12122,
+    12141
+   ],
+   "old": "sind(solar_azimuth)",
+   "new": "np.sin(solar_azimuth)",
+   "function": "projected_solar_zenith_angle",
+   "first": 240,
+   "file": "pvlib/shading.py",
+   "id": "F-28076921",
+   "status": "caught"
+  },
+  {
+   "kind": "sign-flipped",
+   "line": 335,
+   "span": [
+    12122,
+    12141
+   ],
+   "old": "sind(solar_azimuth)",
+   "new": "(-sind(solar_azimuth))",
+   "function": "projected_solar_zenith_angle",
+   "first": 240,
+   "file": "pvlib/shading.py",
+   "id": "F-85393512",
+   "status": "caught"
+  },
+  {
+   "kind": "degrees-as-radians",
+   "line": 336,
+   "span": [
+    12171,
+    12190
+   ],
+   "old": "cosd(solar_azimuth)",
+   "new": "np.cos(solar_azimuth)",
+   "function": "projected_solar_zenith_angle",
+   "first": 240,
+   "file": "pvlib/shading.py",
+   "id": "F-bde20443",
+   "status": "caught"
+  },
+  {
+   "kind": "degrees-as-radians",
+   "line": 337,
+   "span": [
+    12200,
+    12218
+   ],
+   "old": "cosd(solar_zenith)",
+   "new": "np.cos(solar_zenith)",
+   "function": "projected_solar_zenith_angle",
+   "first": 240,
+   "file": "pvlib/shading.py",
+   "id": "F-ec6cecd0",
+   "status": "caught"
+  },
+  {
+   "kind": "degrees-as-radians",
+   "line": 343,
+   "span": [
+    12487,
+    12502
+   ],
+   "old": "cosd(axis_tilt)",
+   "new": "np.cos(axis_tilt)",
+   "function": "projected_solar_zenith_angle",
+   "first": 240,
+   "file": "pvlib/shading.py",
+   "id": "F-9c2c6ef8",
+   "status": "caught"
+  },
+  {
+   "kind": "unit-conversion-dropped",
+   "line": 346,
+   "span": [
+    12575,
+    12617
+   ],
+   "old": "np.degrees(np.arctan2(sx_prime, sz_prime))",
+   "new": "(np.arctan2(sx_prime, sz_prime))",
+   "function": "projected_solar_zenith_angle",
+   "first": 240,
+   "file": "pvlib/shading.py",
+   "id": "F-81f5ceff",
+   "status": "caught"
+  },
+  {
+   "kind": "degrees-as-radians",
+   "line": 536,
+   "span": [
+    20496,
+    20517
+   ],
+   "old": "cosd(thetas_2_S_diff)",
+   "new": "np.cos(thetas_2_S_diff)",
+   "function": "shaded_fraction1d",
+   "first": 350,
+   "file": "pvlib/shading.py",
+   "id": "F-4d611a16",
+   "status": "caught"
+  },
+  {
+   "kind": "degrees-as-radians",
+   "line": 541,
+   "span": [
+    20590,
+    20611
+   ],
+   "old": "cosd(thetas_1_S_diff)",
+   "new": "np.cos(thetas_1_S_diff)",
+   "function": "shaded_fraction1d",
+   "first": 350,
+   "file": "pvlib/shading.py",
+   "id": "F-81c2535c",
+   "status": "caught"
+  },
+  {
+   "kind": "degrees-as-radians",
+   "line": 547,
+   "span": [
+    20817,
+    20838
+   ],
+   "old": "sind(thetas_2_S_diff)",
+   "new": "np.sin(thetas_2_S_diff)",
+   "function": "shaded_fraction1d",
+   "first": 350,
+   "file": "pvlib/shading.py",
+   "id": "F-38bb5fcd",
+   "status": "caught"
+  },
+  {
+   "kind": "sign-flipped",
+   "line": 547,
+   "span": [
+    20817,
+    20838
+   ],
+   "old": "sind(thetas_2_S_diff)",
+   "new": "(-sind(thetas_2_S_diff))",
+   "function": "shaded_fraction1d",
+   "first": 350,
+   "file": "pvlib/shading.py",
+   "id": "F-48b3e632",
+   "status": "caught"
+  },
+  {
+   "kind": "degrees-as-radians",
+   "line": 547,
+   "span": [
+    20841,
+    20862
+   ],
+   "old": "sind(thetas_1_S_diff)",
+   "new": "np.sin(thetas_1_S_diff)",
+   "function": "shaded_fraction1d",
+   "first": 350,
+   "file": "pvlib/shading.py",
+   "id": "F-9f5eca90",
+   "status": "caught"
+  },
+  {
+   "kind": "sign-flipped",
+   "line": 547,
+   "span": [
+    20841,
+    20862
+   ],
+   "old": "sind(thetas_1_S_diff)",
+   "new": "(-sind(thetas_1_S_diff))",
+   "function": "shaded_fraction1d",
+   "first": 350,
+   "file": "pvlib/shading.py",
+   "id": "F-d20512ba",
+   "status": "caught"
+  },
+  {
+   "kind": "degrees-as-radians",
+   "line": 552,
+   "span": [
+    20948,
+    20974
+   ],
+   "old": "cosd(thetaS_rotation_diff)",
+   "new": "np.cos(thetaS_rotation_diff)",
+   "function": "shaded_fraction1d",
+   "first": 350,
+   "file": "pvlib/shading.py",
+   "id": "F-a069d349",
+   "status": "caught"
+  },
+  {
+   "kind": "degrees-as-radians",
+   "line": 554,
+   "span": [
+    21026,
+    21048
+   ],
+   "old": "cosd(cross_axis_slope)",
+   "new": "np.cos(cross_axis_slope)",
+   "function": "shaded_fraction1d",
+   "first": 350,
+   "file": "pvlib/shading.py",
+   "id": "F-dc252cbb",
+   "status": "caught"
+  },
+  {
+   "kind": "limit-removed",
+   "line": 558,
+   "span": [
+    21077,
+    21102
+   ],
+   "old": "np.clip(t_asterisk, 0, 1)",
+   "new": "(t_asterisk)",
+   "function": "shaded_fraction1d",
+   "first": 350,
+   "file": "pvlib/shading.py",
+   "id": "F-cb767a28",
+   "status": "caught"
+  },
+  {
+   "kind": "special-case-removed",
+   "line": 164,
+   "span": [
+    6398,
+    6448
+   ],
+   "old": "np.where(is_recomb, NsVbi - diode_voltage, np.inf)",
+   "new": "(NsVbi - diode_voltage)",
+   "function": "bishop88",
+   "first": 61,
+   "file": "pvlib/singlediode.py",
+   "id": "F-9a2ee18a",
+   "status": "missed",
+   "effect": {
+    "status": "no change found",
+    "tried": 400
+   }
+  },
+  {
+   "kind": "special-case-removed",
+   "line": 165,
+   "span": [
+    6464,
+    6521
+   ],
+   "old": "np.where(is_recomb, photocurrent * d2mutau / v_recomb, 0)",
+   "new": "(photocurrent * d2mutau / v_recomb)",
+   "function": "bishop88",
+   "first": 61,
+   "file": "pvlib/singlediode.py",
+   "id": "F-0816a53a",
+   "status": "missed",
+   "effect": {
+    "status": "changes the result",
+    "differs": 7,
+    "tried": 400,
+    "example": {
+     "input": "'d2mutau' missing (NaN)",
+     "group": "gap",
+     "arguments": [
+      "diode_voltage=0.0",
+      "photocurrent=5.86405008",
+      "saturation_current=1.8606643119664568e-08",
+      "resistance_series=0.37",
+      "resistance_shunt=335.731981981982",
+      "nNsVth=2.9571471407009895",
+      "d2mutau=nan",
+      "NsVbi=inf",
+      "breakdown_factor=0.0",
+      "breakdown_voltage=-5.5",
+      "breakdown_exp=3.28",
+      "gradients=False"
+     ],
+     "symptom": "a valid result becomes missing",
+     "correct": "5.86405, -2.1697, -12.7232",
+     "faulty": "missing, missing, missing",
+     "series": null
+    }
+   }
+  },
+  {
+   "kind": "special-case-removed",
+   "line": 180,
+   "span": [
+    7207,
+    7250
+   ],
+   "old": "np.where(is_recomb, i_recomb / v_recomb, 0)",
+   "new": "(i_recomb / v_recomb)",
+   "function": "bishop88",
+   "first": 61,
+   "file": "pvlib/singlediode.py",
+   "id": "F-d3e5f225",
+   "status": "missed",
+   "effect": {
+    "status": "no change found",
+    "tried": 400
+   }
+  },
+  {
+   "kind": "special-case-removed",
+   "line": 181,
+   "span": [
+    7276,
+    7328
+   ],
+   "old": "np.where(is_recomb, 2 * grad_i_recomb / v_recomb, 0)",
+   "new": "(2 * grad_i_recomb / v_recomb)",
+   "function": "bishop88",
+   "first": 61,
+   "file": "pvlib/singlediode.py",
+   "id": "F-92f35265",
+   "status": "missed",
+   "effect": {
+    "status": "no change found",
+    "tried": 400
+   }
+  },
+  {
+   "kind": "special-case-removed",
+   "line": 322,
+   "span": [
+    13306,
+    13354
+   ],
+   "old": "np.where(voc_est < NsVbi, voc_est, 0.9999*NsVbi)",
+   "new": "(voc_est)",
+   "function": "bishop88_i_from_v",
+   "first": 206,
+   "file": "pvlib/singlediode.py",
+   "id": "F-ee834531",
+   "status": "missed",
+   "effect": {
+    "status": "changes the result",
+    "differs": 21,
+    "tried": 400,
+    "example": {
+     "input": "'NsVbi' set to zero",
+     "group": "zero",
+     "arguments": [
+      "voltage=0.0",
+      "photocurrent=5.86405008",
+      "saturation_current=1.8606643119664568e-08",
+      "resistance_series=0.37",
+      "resistance_shunt=335.731981981982",
+      "nNsVth=2.9571471407009895",
+      "d2mutau=0",
+      "NsVbi=0.0",
+      "breakdown_factor=0.0",
+      "breakdown_voltage=-5.5",
+      "breakdown_exp=3.28",
+      "method=brentq",
+      "method_kwargs=None"
+     ],
+     "symptom": "the function returns a result where it should stop with ValueError",
+     "correct": "error: ValueError",
+     "faulty": "5.85759",
+     "series": null
+    }
+   }
+  },
+  {
+   "kind": "special-case-removed",
+   "line": 493,
+   "span": [
+    20764,
+    20812
+   ],
+   "old": "np.where(voc_est < NsVbi, voc_est, 0.9999*NsVbi)",
+   "new": "(voc_est)",
+   "function": "bishop88_v_from_i",
+   "first": 383,
+   "file": "pvlib/singlediode.py",
+   "id": "F-0c097764",
+   "status": "missed",
+   "effect": {
+    "status": "changes the result",
+    "differs": 15,
+    "tried": 400,
+    "example": {
+     "input": "'NsVbi' missing (NaN)",
+     "group": "gap",
+     "arguments": [
+      "current=0.0",
+      "photocurrent=5.86405008",
+      "saturation_current=1.8606643119664568e-08",
+      "resistance_series=0.37",
+      "resistance_shunt=335.731981981982",
+      "nNsVth=2.9571471407009895",
+      "d2mutau=0",
+      "NsVbi=nan",
+      "breakdown_factor=0.0",
+      "breakdown_voltage=-5.5",
+      "breakdown_exp=3.28",
+      "method=newton",
+      "method_kwargs=None"
+     ],
+     "symptom": "the function returns a result where it should stop with RuntimeError",
+     "correct": "error: RuntimeError",
+     "faulty": "57.7791",
+     "series": null
+    }
+   }
+  },
+  {
+   "kind": "special-case-removed",
+   "line": 523,
+   "span": [
+    22225,
+    22267
+   ],
+   "old": "np.where(voc_bound < NsVbi, voc_bound, xp)",
+   "new": "(voc_bound)",
+   "function": "bishop88_v_from_i",
+   "first": 383,
+   "file": "pvlib/singlediode.py",
+   "id": "F-53cd81e0",
+   "status": "missed",
+   "effect": {
+    "status": "changes the result",
+    "differs": 10,
+    "tried": 400,
+    "example": {
+     "input": "'NsVbi' set to zero",
+     "group": "zero",
+     "arguments": [
+      "current=0.0",
+      "photocurrent=5.86405008",
+      "saturation_current=1.8606643119664568e-08",
+      "resistance_series=0.37",
+      "resistance_shunt=335.731981981982",
+      "nNsVth=2.9571471407009895",
+      "d2mutau=0",
+      "NsVbi=0.0",
+      "breakdown_factor=0.0",
+      "breakdown_voltage=-5.5",
+      "breakdown_exp=3.28",
+      "method=brentq",
+      "method_kwargs=None"
+     ],
+     "symptom": "the function returns a result where it should stop with ValueError",
+     "correct": "error: ValueError",
+     "faulty": "57.7791",
+     "series": null
+    }
+   }
+  },
+  {
+   "kind": "special-case-removed",
+   "line": 672,
+   "span": [
+    28536,
+    28584
+   ],
+   "old": "np.where(voc_est < NsVbi, voc_est, 0.9999*NsVbi)",
+   "new": "(voc_est)",
+   "function": "bishop88_mpp",
+   "first": 564,
+   "file": "pvlib/singlediode.py",
+   "id": "F-b83a6c15",
+   "status": "caught"
+  },
+  {
+   "kind": "missing-becomes-zero",
+   "line": 745,
+   "span": [
+    31541,
+    31547
+   ],
+   "old": "np.nan",
+   "new": "0.0",
+   "function": "_brentq_nan",
+   "first": 739,
+   "file": "pvlib/singlediode.py",
+   "id": "F-269e0d70",
+   "status": "caught"
+  },
+  {
+   "kind": "missing-becomes-zero",
+   "line": 747,
+   "span": [
+    31633,
+    31639
+   ],
+   "old": "np.nan",
+   "new": "0.0",
+   "function": "_brentq_nan",
+   "first": 739,
+   "file": "pvlib/singlediode.py",
+   "id": "F-990dbcc7",
+   "status": "caught"
+  },
+  {
+   "kind": "missing-becomes-zero",
+   "line": 754,
+   "span": [
+    31930,
+    31936
+   ],
+   "old": "np.nan",
+   "new": "0.0",
+   "function": "_brentq_nan",
+   "first": 739,
+   "file": "pvlib/singlediode.py",
+   "id": "F-90d479d3",
+   "status": "caught"
+  },
+  {
+   "kind": "missing-becomes-zero",
+   "line": 814,
+   "span": [
+    34132,
+    34138
+   ],
+   "old": "np.nan",
+   "new": "0.0",
+   "function": "_lambertw_v_from_i",
+   "first": 795,
+   "file": "pvlib/singlediode.py",
+   "id": "F-8c9b4909",
+   "status": "caught"
+  },
+  {
+   "kind": "missing-becomes-zero",
+   "line": 889,
+   "span": [
+    36999,
+    37005
+   ],
+   "old": "np.nan",
+   "new": "0.0",
+   "function": "_lambertw_i_from_v",
+   "first": 870,
+   "file": "pvlib/singlediode.py",
+   "id": "F-7ea54ca1",
+   "status": "missed",
+   "effect": {
+    "status": "changes the result",
+    "differs": 26,
+    "tried": 400,
+    "example": {
+     "input": "'resistance_series' missing (NaN)",
+     "group": "gap",
+     "arguments": [
+      "voltage=[28.185596]",
+      "photocurrent=[5.86405]",
+      "saturation_current=[1.860664e-08]",
+      "resistance_series=[nan]",
+      "resistance_shunt=[335.731982]",
+      "nNsVth=[2.957147]"
+     ],
+     "symptom": "a missing result is reported as a number",
+     "correct": "missing",
+     "faulty": "0",
+     "series": null
+    }
+   }
+  },
+  {
+   "kind": "special-case-removed",
+   "line": 1070,
+   "span": [
+    43223,
+    43248
+   ],
+   "old": "np.where(Iph > 0, vmp, 0)",
+   "new": "(vmp)",
+   "function": "batzelis",
+   "first": 1010,
+   "file": "pvlib/singlediode.py",
+   "id": "F-5d2967e0",
+   "status": "caught"
+  },
+  {
+   "kind": "special-case-removed",
+   "line": 1071,
+   "span": [
+    43259,
+    43284
+   ],
+   "old": "np.where(Iph > 0, voc, 0)",
+   "new": "(voc)",
+   "function": "batzelis",
+   "first": 1010,
+   "file": "pvlib/singlediode.py",
+   "id": "F-689a2029",
+   "status": "caught"
+  },
+  {
+   "kind": "special-case-removed",
+   "line": 1072,
+   "span": [
+    43295,
+    43320
+   ],
+   "old": "np.where(Iph > 0, imp, 0)",
+   "new": "(imp)",
+   "function": "batzelis",
+   "first": 1010,
+   "file": "pvlib/singlediode.py",
+   "id": "F-e3261a7a",
+   "status": "caught"
+  },
+  {
+   "kind": "special-case-removed",
+   "line": 1073,
+   "span": [
+    43331,
+    43356
+   ],
+   "old": "np.where(Iph > 0, isc, 0)",
+   "new": "(isc)",
+   "function": "batzelis",
+   "first": 1010,
+   "file": "pvlib/singlediode.py",
+   "id": "F-eef30fc4",
+   "status": "missed",
+   "effect": {
+    "status": "changes the result",
+    "differs": 17,
+    "tried": 176,
+    "example": {
+     "input": "'resistance_series' missing (NaN)",
+     "group": "gap",
+     "arguments": [
+      "photocurrent=0",
+      "saturation_current=1e-10",
+      "resistance_series=nan",
+      "resistance_shunt=inf",
+      "nNsVth=1.7"
+     ],
+     "symptom": "a valid result becomes missing",
+     "correct": "0; 0; 0; 0",
+     "faulty": "0; 0; 0; missing",
+     "series": null
+    }
+   }
+  },
+  {
+   "kind": "missing-becomes-zero",
+   "line": 152,
+   "span": [
+    5870,
+    5876
+   ],
+   "old": "np.nan",
+   "new": "0.0",
+   "function": "coverage_nrel",
+   "first": 80,
+   "file": "pvlib/snow.py",
+   "id": "F-9c4659bd",
+   "status": "caught"
+  },
+  {
+   "kind": "degrees-as-radians",
+   "line": 156,
+   "span": [
+    6076,
+    6094
+   ],
+   "old": "sind(surface_tilt)",
+   "new": "np.sin(surface_tilt)",
+   "function": "coverage_nrel",
+   "first": 80,
+   "file": "pvlib/snow.py",
+   "id": "F-2c9639f7",
+   "status": "caught"
+  },
+  {
+   "kind": "sign-flipped",
+   "line": 156,
+   "span": [
+    6076,
+    6094
+   ],
+   "old": "sind(surface_tilt)",
+   "new": "(-sind(surface_tilt))",
+   "function": "coverage_nrel",
+   "first": 80,
+   "file": "pvlib/snow.py",
+   "id": "F-ac8358af",
+   "status": "caught"
+  },
+  {
+   "kind": "limit-removed",
+   "line": 250,
+   "span": [
+    9703,
+    9729
+   ],
+   "old": "np.maximum(snow_events, 1)",
+   "new": "(snow_events)",
+   "function": "_townsend_effective_snow",
+   "first": 225,
+   "file": "pvlib/snow.py",
+   "id": "F-c2b9cbd7",
+   "status": "caught"
+  },
+  {
+   "kind": "special-case-removed",
+   "line": 252,
+   "span": [
+    9812,
+    9856
+   ],
+   "old": "np.where(snow_events > 0, effective_snow, 0)",
+   "new": "(effective_snow)",
+   "function": "_townsend_effective_snow",
+   "first": 225,
+   "file": "pvlib/snow.py",
+   "id": "F-5a9c6a0d",
+   "status": "caught"
+  },
+  {
+   "kind": "kelvin-offset-dropped",
+   "line": 353,
+   "span": [
+    13904,
+    13910
+   ],
+   "old": "273.15",
+   "new": "0.0",
+   "function": "loss_townsend",
+   "first": 255,
+   "file": "pvlib/snow.py",
+   "id": "F-047a0421",
+   "status": "caught"
+  },
+  {
+   "kind": "degrees-as-radians",
+   "line": 379,
+   "span": [
+    14663,
+    14681
+   ],
+   "old": "cosd(surface_tilt)",
+   "new": "np.cos(surface_tilt)",
+   "function": "loss_townsend",
+   "first": 255,
+   "file": "pvlib/snow.py",
+   "id": "F-a69cb5a3",
+   "status": "caught"
+  },
+  {
+   "kind": "degrees-as-radians",
+   "line": 382,
+   "span": [
+    14734,
+    14755
+   ],
+   "old": "tand(angle_of_repose)",
+   "new": "np.tan(angle_of_repose)",
+   "function": "loss_townsend",
+   "first": 255,
+   "file": "pvlib/snow.py",
+   "id": "F-09a9f9b6",
+   "status": "caught"
+  },
+  {
+   "kind": "sign-flipped",
+   "line": 382,
+   "span": [
+    14734,
+    14755
+   ],
+   "old": "tand(angle_of_repose)",
+   "new": "(-tand(angle_of_repose))",
+   "function": "loss_townsend",
+   "first": 255,
+   "file": "pvlib/snow.py",
+   "id": "F-2f31f854",
+   "status": "caught"
+  },
+  {
+   "kind": "degrees-as-radians",
+   "line": 396,
+   "span": [
+    15216,
+    15234
+   ],
+   "old": "cosd(surface_tilt)",
+   "new": "np.cos(surface_tilt)",
+   "function": "loss_townsend",
+   "first": 255,
+   "file": "pvlib/snow.py",
+   "id": "F-f227cfb6",
+   "status": "caught"
+  },
+  {
+   "kind": "limit-removed",
+   "line": 406,
+   "span": [
+    15469,
+    15497
+   ],
+   "old": "np.clip(loss_fraction, 0, 1)",
+   "new": "(loss_fraction)",
+   "function": "loss_townsend",
+   "first": 255,
+   "file": "pvlib/snow.py",
+   "id": "F-1afe541a",
+   "status": "missed",
+   "effect": {
+    "status": "changes the result",
+    "differs": 38,
+    "tried": 400,
+    "example": {
+     "input": "'poa_global' set to zero",
+     "group": "zero",
+     "arguments": [
+      "snow_total=[25.4 25.4 12.7 2.54 0. 0. 0. 0. 0. 0. 12.7 25.4 ]",
+      "snow_events=[2 2 1 0 0 0 0 0 0 0 2 3]",
+      "surface_tilt=20",
+      "relative_humidity=[80 80 80 80 80 80 80 80 80 80 80 80]",
+      "temp_air=[0 0 0 0 0 0 0 0 0 0 0 0]",
+      "poa_global=[0. 0. 0. 0. 0. 0. 0. 0. 0. 0. 0. 0.]",
+      "slant_height=2.54",
+      "lower_edge_height=0.254",
+      "string_factor=1.0",
+      "angle_of_repose=40",
+      "front_side_fraction=1.0"
+     ],
+     "symptom": "a result becomes infinite, or stops being infinite",
+     "correct": "1, 1, 1, 1, missing, missing ...",
+     "faulty": "inf, inf, inf, inf, missing, missing ...",
+     "series": [
+      [
+       1.0,
+       1.0,
+       1.0,
+       1.0,
+       null,
+       null,
+       null,
+       null,
+       null,
+       null,
+       1.0,
+       1.0
+      ],
+      [
+       null,
+       null,
+       null,
+       null,
+       null,
+       null,
+       null,
+       null,
+       null,
+       null,
+       null,
+       null
+      ]
+     ]
+    }
+   }
+  },
+  {
+   "kind": "limit-removed",
+   "line": 101,
+   "span": [
+    3756,
+    3784
+   ],
+   "old": "np.maximum(pm10 - pm2_5, 0.)",
+   "new": "(pm10 - pm2_5)",
+   "function": "hsu",
+   "first": 13,
+   "file": "pvlib/soiling.py",
+   "id": "F-3cf38d4e",
+   "status": "missed",
+   "effect": {
+    "status": "changes the result",
+    "differs": 14,
+    "tried": 196,
+    "example": {
+     "input": "'pm10' set to zero",
+     "group": "zero",
+     "arguments": [
+      "rainfall=2019-01-01 00:00:00 0.0 2019-01-01 01:00:00 0.0 2019-01-01 02:00:00 0.0 2019-01-01 03:00:00 0.0 2019-01-01 04:00:00 1.0 2019-01-01 05:00:00 0.0 2019-01-01 06...",
+      "cleaning_threshold=0.5",
+      "surface_tilt=0.0",
+      "pm2_5=0.01",
+      "pm10=0.0",
+      "depo_veloc=None",
+      "rain_accum_period=0 days 01:00:00"
+     ],
+     "symptom": "a valid result becomes missing",
+     "correct": "0.996394, 0.993512, 0.990854, 0.98833, 1, 0.996394 ...",
+     "faulty": "missing, missing, missing, missing, 1, missing ...",
+     "series": [
+      [
+       0.996394,
+       0.993512,
+       0.990854,
+       0.98833,
+       1.0,
+       0.996394,
+       0.993512,
+       0.990854,
+       1.0,
+       1.0,
+       0.996394,
+       0.993512,
+       0.990854,
+       0.98833,
+       0.985903,
+       0.983551,
+       0.981259,
+       0.979019,
+       0.976822,
+       0.974663,
+       0.972539,
+       0.970446,
+       0.968381,
+       0.966342
+      ],
+      [
+       null,
+       null,
+       null,
+       null,
+       1.0,
+       null,
+       null,
+       null,
+       1.0,
+       1.0,
+       null,
+       null,
+       null,
+       null,
+       null,
+       null,
+       null,
+       null,
+       null,
+       null,
+       null,
+       null,
+       null,
+       null
+      ]
+     ]
+    }
+   }
+  },
+  {
+   "kind": "degrees-as-radians",
+   "line": 103,
+   "span": [
+    3863,
+    3881
+   ],
+   "old": "cosd(surface_tilt)",
+   "new": "np.cos(surface_tilt)",
+   "function": "hsu",
+   "first": 13,
+   "file": "pvlib/soiling.py",
+   "id": "F-c1074448",
+   "status": "caught"
+  },
+  {
+   "kind": "unit-conversion-dropped",
+   "line": 689,
+   "span": [
+    24569,
+    24591
+   ],
+   "old": "np.rad2deg(sun_coords)",
+   "new": "(sun_coords)",
+   "function": "pyephem",
+   "first": 607,
+   "file": "pvlib/solarposition.py",
+   "id": "F-fba4149c",
+   "status": "caught"
+  },
+  {
+   "kind": "unit-conversion-dropped",
+   "line": 767,
+   "span": [
+    27467,
+    27487
+   ],
+   "old": "np.radians(Latitude)",
+   "new": "(Latitude)",
+   "function": "ephemeris",
+   "first": 696,
+   "file": "pvlib/solarposition.py",
+   "id": "F-63dbff70",
+   "status": "caught"
+  },
+  {
+   "kind": "unit-conversion-dropped",
+   "line": 801,
+   "span": [
+    28567,
+    28656
+   ],
+   "old": "np.radians(\n        23.452294 - 0.0130125 * T1 - 1.64e-06 * T1 ** 2 + 5.03e-07 * T1 ** 3)",
+   "new": "(23.452294 - 0.0130125 * T1 - 1.64e-06 * T1 ** 2 + 5.03e-07 * T1 ** 3)",
+   "function": "ephemeris",
+   "first": 696,
+   "file": "pvlib/solarposition.py",
+   "id": "F-991e0a0a",
+   "status": "caught"
+  },
+  {
+   "kind": "unit-conversion-dropped",
+   "line": 813,
+   "span": [
+    29082,
+    29099
+   ],
+   "old": "np.degrees(Eccen)",
+   "new": "(Eccen)",
+   "function": "ephemeris",
+   "first": 696,
+   "file": "pvlib/solarposition.py",
+   "id": "F-cc5aac10",
+   "status": "caught"
+  },
+  {
+   "kind": "sign-flipped",
+   "line": 813,
+   "span": [
+    29100,
+    29121
+   ],
+   "old": "np.sin(np.radians(E))",
+   "new": "(-np.sin(np.radians(E)))",
+   "function": "ephemeris",
+   "first": 696,
+   "file": "pvlib/solarposition.py",
+   "id": "F-62fdfab4",
+   "status": "caught"
+  },
+  {
+   "kind": "unit-conversion-dropped",
+   "line": 813,
+   "span": [
+    29107,
+    29120
+   ],
+   "old": "np.radians(E)",
+   "new": "(E)",
+   "function": "ephemeris",
+   "first": 696,
+   "file": "pvlib/solarposition.py",
+   "id": "F-aa0379fa",
+   "status": "caught"
+  },
+  {
+   "kind": "unit-conversion-dropped",
+   "line": 816,
+   "span": [
+    29159,
+    29276
+   ],
+   "old": "np.degrees(np.arctan2(((1 + Eccen) / (1 - Eccen)) ** 0.5 *\n                   np.tan(np.radians(EccenAnom) / 2.), 1))",
+   "new": "(np.arctan2(((1 + Eccen) / (1 - Eccen)) ** 0.5 *\n                   np.tan(np.radians(EccenAnom) / 2.), 1))",
+   "function": "ephemeris",
+   "first": 696,
+   "file": "pvlib/solarposition.py",
+   "id": "F-bed20d58",
+   "status": "caught"
+  },
+  {
+   "kind": "sign-flipped",
+   "line": 817,
+   "span": [
+    29237,
+    29271
+   ],
+   "old": "np.tan(np.radians(EccenAnom) / 2.)",
+   "new": "(-np.tan(np.radians(EccenAnom) / 2.))",
+   "function": "ephemeris",
+   "first": 696,
+   "file": "pvlib/solarposition.py",
+   "id": "F-e11392bd",
+   "status": "caught"
+  },
+  {
+   "kind": "unit-conversion-dropped",
+   "line": 817,
+   "span": [
+    29244,
+    29265
+   ],
+   "old": "np.radians(EccenAnom)",
+   "new": "(EccenAnom)",
+   "function": "ephemeris",
+   "first": 696,
+   "file": "pvlib/solarposition.py",
+   "id": "F-691d3c98",
+   "status": "caught"
+  },
+  {
+   "kind": "unit-conversion-dropped",
+   "line": 819,
+   "span": [
+    29351,
+    29368
+   ],
+   "old": "np.radians(EcLon)",
+   "new": "(EcLon)",
+   "function": "ephemeris",
+   "first": 696,
+   "file": "pvlib/solarposition.py",
+   "id": "F-0bb0884e",
+   "status": "caught"
+  },
+  {
+   "kind": "sign-flipped",
+   "line": 820,
+   "span": [
+    29390,
+    29408
+   ],
+   "old": "np.sin(ObliquityR)",
+   "new": "(-np.sin(ObliquityR))",
+   "function": "ephemeris",
+   "first": 696,
+   "file": "pvlib/solarposition.py",
+   "id": "F-f7ac2d1a",
+   "status": "caught"
+  },
+  {
+   "kind": "sign-flipped",
+   "line": 820,
+   "span": [
+    29409,
+    29423
+   ],
+   "old": "np.sin(EcLonR)",
+   "new": "(-np.sin(EcLonR))",
+   "function": "ephemeris",
+   "first": 696,
+   "file": "pvlib/solarposition.py",
+   "id": "F-17ee6e47",
+   "status": "caught"
+  },
+  {
+   "kind": "unit-conversion-dropped",
+   "line": 822,
+   "span": [
+    29440,
+    29549
+   ],
+   "old": "np.degrees(np.arctan2(np.cos(ObliquityR)*np.sin(EcLonR),\n                                    np.cos(EcLonR)))",
+   "new": "(np.arctan2(np.cos(ObliquityR)*np.sin(EcLonR),\n                                    np.cos(EcLonR)))",
+   "function": "ephemeris",
+   "first": 696,
+   "file": "pvlib/solarposition.py",
+   "id": "F-74c1e1d0",
+   "status": "caught"
+  },
+  {
+   "kind": "sign-flipped",
+   "line": 822,
+   "span": [
+    29481,
+    29495
+   ],
+   "old": "np.sin(EcLonR)",
+   "new": "(-np.sin(EcLonR))",
+   "function": "ephemeris",
+   "first": 696,
+   "file": "pvlib/solarposition.py",
+   "id": "F-1e27f5e3",
+   "status": "caught"
+  },
+  {
+   "kind": "unit-conversion-dropped",
+   "line": 826,
+   "span": [
+    29597,
+    29616
+   ],
+   "old": "np.radians(HrAngle)",
+   "new": "(HrAngle)",
+   "function": "ephemeris",
+   "first": 696,
+   "file": "pvlib/solarposition.py",
+   "id": "F-a4dac5aa",
+   "status": "caught"
+  },
+  {
+   "kind": "unit-conversion-dropped",
+   "line": 829,
+   "span": [
+    29683,
+    29851
+   ],
+   "old": "np.degrees(np.arctan2(-np.sin(HrAngleR),\n                                  np.cos(LatR)*np.tan(DecR) -\n                                  np.sin(LatR)*np.cos(HrAngleR)))",
+   "new": "(np.arctan2(-np.sin(HrAngleR),\n                                  np.cos(LatR)*np.tan(DecR) -\n                                  np.sin(LatR)*np.cos(HrAngleR)))",
+   "function": "ephemeris",
+   "first": 696,
+   "file": "pvlib/solarposition.py",
+   "id": "F-7892bc9c",
+   "status": "caught"
+  },
+  {
+   "kind": "sign-flipped",
+   "line": 829,
+   "span": [
+    29706,
+    29722
+   ],
+   "old": "np.sin(HrAngleR)",
+   "new": "(-np.sin(HrAngleR))",
+   "function": "ephemeris",
+   "first": 696,
+   "file": "pvlib/solarposition.py",
+   "id": "F-5f3abf8d",
+   "status": "caught"
+  },
+  {
+   "kind": "sign-flipped",
+   "line": 830,
+   "span": [
+    29771,
+    29783
+   ],
+   "old": "np.tan(DecR)",
+   "new": "(-np.tan(DecR))",
+   "function": "ephemeris",
+   "first": 696,
+   "file": "pvlib/solarposition.py",
+   "id": "F-7168d2f8",
+   "status": "caught"
+  },
+  {
+   "kind": "sign-flipped",
+   "line": 831,
+   "span": [
+    29820,
+    29832
+   ],
+   "old": "np.sin(LatR)",
+   "new": "(-np.sin(LatR))",
+   "function": "ephemeris",
+   "first": 696,
+   "file": "pvlib/solarposition.py",
+   "id": "F-943f57df",
+   "status": "caught"
+  },
+  {
+   "kind": "unit-conversion-dropped",
+   "line": 834,
+   "span": [
+    29893,
+    30009
+   ],
+   "old": "np.degrees(np.arcsin(\n        np.cos(LatR) * np.cos(DecR) * np.cos(HrAngleR) +\n        np.sin(LatR) * np.sin(DecR)))",
+   "new": "(np.arcsin(\n        np.cos(LatR) * np.cos(DecR) * np.cos(HrAngleR) +\n        np.sin(LatR) * np.sin(DecR)))",
+   "function": "ephemeris",
+   "first": 696,
+   "file": "pvlib/solarposition.py",
+   "id": "F-b3e55a00",
+   "status": "caught"
+  },
+  {
+   "kind": "sign-flipped",
+   "line": 836,
+   "span": [
+    29980,
+    29992
+   ],
+   "old": "np.sin(LatR)",
+   "new": "(-np.sin(LatR))",
+   "function": "ephemeris",
+   "first": 696,
+   "file": "pvlib/solarposition.py",
+   "id": "F-50fc735a",
+   "status": "caught"
+  },
+  {
+   "kind": "sign-flipped",
+   "line": 836,
+   "span": [
+    29995,
+    30007
+   ],
+   "old": "np.sin(DecR)",
+   "new": "(-np.sin(DecR))",
+   "function": "ephemeris",
+   "first": 696,
+   "file": "pvlib/solarposition.py",
+   "id": "F-58bedf28",
+   "status": "caught"
+  },
+  {
+   "kind": "sign-flipped",
+   "line": 842,
+   "span": [
+    30122,
+    30151
+   ],
+   "old": "np.tan(np.radians(Elevation))",
+   "new": "(-np.tan(np.radians(Elevation)))",
+   "function": "ephemeris",
+   "first": 696,
+   "file": "pvlib/solarposition.py",
+   "id": "F-b244f847",
+   "status": "caught"
+  },
+  {
+   "kind": "unit-conversion-dropped",
+   "line": 842,
+   "span": [
+    30129,
+    30150
+   ],
+   "old": "np.radians(Elevation)",
+   "new": "(Elevation)",
+   "function": "ephemeris",
+   "first": 696,
+   "file": "pvlib/solarposition.py",
+   "id": "F-850b5e2a",
+   "status": "caught"
+  },
+  {
+   "kind": "sign-flipped",
+   "line": 1113,
+   "span": [
+    38884,
+    38901
+   ],
+   "old": "np.sin(day_angle)",
+   "new": "(-np.sin(day_angle))",
+   "function": "equation_of_time_spencer71",
+   "first": 1054,
+   "file": "pvlib/solarposition.py",
+   "id": "F-1b133e81",
+   "status": "caught"
+  },
+  {
+   "kind": "sign-flipped",
+   "line": 1114,
+   "span": [
+    38960,
+    38983
+   ],
+   "old": "np.sin(2.0 * day_angle)",
+   "new": "(-np.sin(2.0 * day_angle))",
+   "function": "equation_of_time_spencer71",
+   "first": 1054,
+   "file": "pvlib/solarposition.py",
+   "id": "F-65a1b172",
+   "status": "caught"
+  },
+  {
+   "kind": "sign-flipped",
+   "line": 1150,
+   "span": [
+    39929,
+    39947
+   ],
+   "old": "np.sin(2.0 * bday)",
+   "new": "(-np.sin(2.0 * bday))",
+   "function": "equation_of_time_pvcdrom",
+   "first": 1119,
+   "file": "pvlib/solarposition.py",
+   "id": "F-a8b50024",
+   "status": "caught"
+  },
+  {
+   "kind": "sign-flipped",
+   "line": 1150,
+   "span": [
+    39978,
+    39990
+   ],
+   "old": "np.sin(bday)",
+   "new": "(-np.sin(bday))",
+   "function": "equation_of_time_pvcdrom",
+   "first": 1119,
+   "file": "pvlib/solarposition.py",
+   "id": "F-9353c4d4",
+   "status": "caught"
+  },
+  {
+   "kind": "sign-flipped",
+   "line": 1191,
+   "span": [
+    41117,
+    41134
+   ],
+   "old": "np.sin(day_angle)",
+   "new": "(-np.sin(day_angle))",
+   "function": "declination_spencer71",
+   "first": 1153,
+   "file": "pvlib/solarposition.py",
+   "id": "F-035983d5",
+   "status": "caught"
+  },
+  {
+   "kind": "sign-flipped",
+   "line": 1192,
+   "span": [
+    41192,
+    41214
+   ],
+   "old": "np.sin(2. * day_angle)",
+   "new": "(-np.sin(2. * day_angle))",
+   "function": "declination_spencer71",
+   "first": 1153,
+   "file": "pvlib/solarposition.py",
+   "id": "F-e631727a",
+   "status": "caught"
+  },
+  {
+   "kind": "sign-flipped",
+   "line": 1193,
+   "span": [
+    41271,
+    41293
+   ],
+   "old": "np.sin(3. * day_angle)",
+   "new": "(-np.sin(3. * day_angle))",
+   "function": "declination_spencer71",
+   "first": 1153,
+   "file": "pvlib/solarposition.py",
+   "id": "F-42b6ce22",
+   "status": "caught"
+  },
+  {
+   "kind": "unit-conversion-dropped",
+   "line": 1240,
+   "span": [
+    42590,
+    42659
+   ],
+   "old": "np.deg2rad(23.45 * np.sin(day_angle + (2.0 * np.pi / 365.0) * 285.0))",
+   "new": "(23.45 * np.sin(day_angle + (2.0 * np.pi / 365.0) * 285.0))",
+   "function": "declination_cooper69",
+   "first": 1197,
+   "file": "pvlib/solarposition.py",
+   "id": "F-9a19d659",
+   "status": "caught"
+  },
+  {
+   "kind": "sign-flipped",
+   "line": 1240,
+   "span": [
+    42609,
+    42658
+   ],
+   "old": "np.sin(day_angle + (2.0 * np.pi / 365.0) * 285.0)",
+   "new": "(-np.sin(day_angle + (2.0 * np.pi / 365.0) * 285.0))",
+   "function": "declination_cooper69",
+   "first": 1197,
+   "file": "pvlib/solarposition.py",
+   "id": "F-58441cc6",
+   "status": "caught"
+  },
+  {
+   "kind": "sign-flipped",
+   "line": 1287,
+   "span": [
+    43908,
+    43924
+   ],
+   "old": "np.sin(latitude)",
+   "new": "(-np.sin(latitude))",
+   "function": "solar_azimuth_analytical",
+   "first": 1244,
+   "file": "pvlib/solarposition.py",
+   "id": "F-1d0e8ef8",
+   "status": "caught"
+  },
+  {
+   "kind": "sign-flipped",
+   "line": 1287,
+   "span": [
+    43927,
+    43946
+   ],
+   "old": "np.sin(declination)",
+   "new": "(-np.sin(declination))",
+   "function": "solar_azimuth_analytical",
+   "first": 1244,
+   "file": "pvlib/solarposition.py",
+   "id": "F-1ce3b55b",
+   "status": "caught"
+  },
+  {
+   "kind": "sign-flipped",
+   "line": 1288,
+   "span": [
+    43961,
+    43975
+   ],
+   "old": "np.sin(zenith)",
+   "new": "(-np.sin(zenith))",
+   "function": "solar_azimuth_analytical",
+   "first": 1244,
+   "file": "pvlib/solarposition.py",
+   "id": "F-502c3740",
+   "status": "caught"
+  },
+  {
+   "kind": "special-case-removed",
+   "line": 1298,
+   "span": [
+    44316,
+    44387
+   ],
+   "old": "np.where(np.isclose(denom,    0.0, rtol=0.0, atol=1e-8),  1.0, cos_azi)",
+   "new": "(1.0)",
+   "function": "solar_azimuth_analytical",
+   "first": 1244,
+   "file": "pvlib/solarposition.py",
+   "id": "F-c27c066b",
+   "status": "caught"
+  },
+  {
+   "kind": "special-case-removed",
+   "line": 1303,
+   "span": [
+    44505,
+    44576
+   ],
+   "old": "np.where(np.isclose(cos_azi,  1.0, rtol=0.0, atol=1e-8),  1.0, cos_azi)",
+   "new": "(1.0)",
+   "function": "solar_azimuth_analytical",
+   "first": 1244,
+   "file": "pvlib/solarposition.py",
+   "id": "F-a64a4a05",
+   "status": "caught"
+  },
+  {
+   "kind": "special-case-removed",
+   "line": 1305,
+   "span": [
+    44601,
+    44672
+   ],
+   "old": "np.where(np.isclose(cos_azi, -1.0, rtol=0.0, atol=1e-8), -1.0, cos_azi)",
+   "new": "(-1.0)",
+   "function": "solar_azimuth_analytical",
+   "first": 1244,
+   "file": "pvlib/solarposition.py",
+   "id": "F-6398cf11",
+   "status": "caught"
+  },
+  {
+   "kind": "sign-flipped",
+   "line": 1362,
+   "span": [
+    46297,
+    46316
+   ],
+   "old": "np.sin(declination)",
+   "new": "(-np.sin(declination))",
+   "function": "solar_zenith_analytical",
+   "first": 1314,
+   "file": "pvlib/solarposition.py",
+   "id": "F-02c0f58a",
+   "status": "caught"
+  },
+  {
+   "kind": "sign-flipped",
+   "line": 1362,
+   "span": [
+    46319,
+    46335
+   ],
+   "old": "np.sin(latitude)",
+   "new": "(-np.sin(latitude))",
+   "function": "solar_zenith_analytical",
+   "first": 1314,
+   "file": "pvlib/solarposition.py",
+   "id": "F-e8095f17",
+   "status": "caught"
+  },
+  {
+   "kind": "unit-conversion-dropped",
+   "line": 1516,
+   "span": [
+    51539,
+    51559
+   ],
+   "old": "np.radians(latitude)",
+   "new": "(latitude)",
+   "function": "sun_rise_set_transit_geometric",
+   "first": 1469,
+   "file": "pvlib/solarposition.py",
+   "id": "F-270ce5ba",
+   "status": "caught"
+  },
+  {
+   "kind": "sign-flipped",
+   "line": 1517,
+   "span": [
+    51605,
+    51624
+   ],
+   "old": "np.tan(declination)",
+   "new": "(-np.tan(declination))",
+   "function": "sun_rise_set_transit_geometric",
+   "first": 1469,
+   "file": "pvlib/solarposition.py",
+   "id": "F-f324959d",
+   "status": "caught"
+  },
+  {
+   "kind": "sign-flipped",
+   "line": 1517,
+   "span": [
+    51627,
+    51647
+   ],
+   "old": "np.tan(latitude_rad)",
+   "new": "(-np.tan(latitude_rad))",
+   "function": "sun_rise_set_transit_geometric",
+   "first": 1469,
+   "file": "pvlib/solarposition.py",
+   "id": "F-0c783801",
+   "status": "caught"
+  },
+  {
+   "kind": "unit-conversion-dropped",
+   "line": 1518,
+   "span": [
+    51668,
+    51696
+   ],
+   "old": "np.degrees(sunset_angle_rad)",
+   "new": "(sunset_angle_rad)",
+   "function": "sun_rise_set_transit_geometric",
+   "first": 1469,
+   "file": "pvlib/solarposition.py",
+   "id": "F-9b0676f3",
+   "status": "caught"
+  },
+  {
+   "kind": "kelvin-offset-dropped",
+   "line": 608,
+   "span": [
+    23250,
+    23256
+   ],
+   "old": "273.15",
+   "new": "0.0",
+   "function": "faiman_rad",
+   "first": 516,
+   "file": "pvlib/temperature.py",
+   "id": "F-71d070c2",
+   "status": "caught"
+  },
+  {
+   "kind": "degrees-as-radians",
+   "line": 734,
+   "span": [
+    28623,
+    28633
+   ],
+   "old": "sind(tilt)",
+   "new": "np.sin(tilt)",
+   "function": "_fuentes_hconv",
+   "first": 717,
+   "file": "pvlib/temperature.py",
+   "id": "F-c5230c34",
+   "status": "caught"
+  },
+  {
+   "kind": "sign-flipped",
+   "line": 734,
+   "span": [
+    28623,
+    28633
+   ],
+   "old": "sind(tilt)",
+   "new": "(-sind(tilt))",
+   "function": "_fuentes_hconv",
+   "first": 717,
+   "file": "pvlib/temperature.py",
+   "id": "F-33c38fdc",
+   "status": "caught"
+  },
+  {
+   "kind": "kelvin-offset-dropped",
+   "line": 834,
+   "span": [
+    32418,
+    32424
+   ],
+   "old": "273.15",
+   "new": "0.0",
+   "function": "fuentes",
+   "first": 747,
+   "file": "pvlib/temperature.py",
+   "id": "F-9a785f73",
+   "status": "caught"
+  },
+  {
+   "kind": "limit-removed",
+   "line": 851,
+   "span": [
+    33098,
+    33130
+   ],
+   "old": "np.clip(tground, 293.15, tinoct)",
+   "new": "(tground)",
+   "function": "fuentes",
+   "first": 747,
+   "file": "pvlib/temperature.py",
+   "id": "F-3013ff20",
+   "status": "missed",
+   "effect": {
+    "status": "changes the result",
+    "differs": 52,
+    "tried": 372,
+    "example": {
+     "input": "'noct_installed' multiplied by 0.5",
+     "group": "changed",
+     "arguments": [
+      "poa_global=2019-01-01 00:00:00 0.0 2019-01-01 01:00:00 0.0 2019-01-01 02:00:00 0.0 2019-01-01 03:00:00 0.0 2019-01-01 04:00:00 0.0 ... 2019-01-07 19:00:00 0.0 2019-01-0...",
+      "temp_air=2019-01-01 00:00:00 -17 2019-01-01 01:00:00 -17 2019-01-01 02:00:00 -17 2019-01-01 03:00:00 -17 2019-01-01 04:00:00 -17 .. 2019-01-07 19:00:00 -4 2019-01-07 ...",
+      "wind_speed=2019-01-01 00:00:00 3 2019-01-01 01:00:00 3 2019-01-01 02:00:00 3 2019-01-01 03:00:00 3 2019-01-01 04:00:00 3 .. 2019-01-07 19:00:00 1 2019-01-07 20:00:00 1 ...",
+      "noct_installed=22.5",
+      "module_height=5",
+      "wind_height=9.144",
+      "emissivity=0.84",
+      "absorption=0.83",
+      "surface_tilt=30",
+      "module_width=0.31579",
+      "module_length=1.2"
+     ],
+     "symptom": "a valid result becomes missing",
+     "correct": "-17.1462, -17.1462, -17.1462, -17.1462, -17.1462, -17.1462 ...",
+     "faulty": "missing, missing, missing, missing, missing, missing ...",
+     "series": [
+      [
+       -17.1462,
+       -17.1462,
+       -17.1462,
+       -17.1462,
+       -14.1335,
+       -9.27728,
+       -9.0814,
+       -9.47588,
+       -12.0942,
+       -14.1473,
+       -14.1473,
+       -14.1013,
+       -13.0881,
+       -12.1021,
+       -11.1025,
+       -10.089,
+       -6.9079,
+       -1.57891,
+       1.58655,
+       0.871398,
+       -5.34252,
+       -6.93858,
+       -8.93786,
+       -8.25338,
+       -8.25338,
+       -8.18099,
+       -9.18091,
+       -9.2533,
+       -5.06556,
+       0.301424,
+       1.89785,
+       0.86103,
+       -5.84137,
+       -8.25338,
+       -10.2531,
+       -10.1808,
+       -10.1482,
+       -10.1482,
+       -10.1808,
+       -10.1808,
+       -4.43779,
+       1.37895,
+       1.57029,
+       0.106938,
+       -4.87469,
+       -6.18097,
+       -7.12351,
+       -7.12351,
+       -8.12324,
+       -7.10358,
+       -7.10358,
+       -6.10377,
+       -4.06492,
+       -0.172657,
+       1.07405,
+       -0.962531,
+       -2.88739,
+       -5.18088,
+       -5.14834,
+       -6.14841,
+       -6.14841,
+       -6.12374,
+       -5.12392,
+       -4.14821,
+       -0.65031,
+       2.35226,
+       4.96894,
+       3.10086,
+       -1.09457,
+       -1.17986,
+       -1.14753,
+       -1.14753,
+       -2.14781,
+       -2.14781,
+       -2.14781,
+       -2.14781,
+       0.505707,
+       4.56745,
+       5.82167,
+       4.79033,
+       -1.17115,
+       -4.93827,
+       -4.2529,
+       -3.25257
+      ],
+      [
+       null,
+       null,
+       null,
+       null,
+       null,
+       null,
+       null,
+       null,
+       null,
+       null,
+       null,
+       null,
+       null,
+       null,
+       null,
+       null,
+       null,
+       null,
+       null,
+       null,
+       null,
+       null,
+       null,
+       null,
+       null,
+       null,
+       null,
+       null,
+       null,
+       null,
+       null,
+       null,
+       null,
+       null,
+       null,
+       null,
+       null,
+       null,
+       null,
+       null,
+       null,
+       null,
+       null,
+       null,
+       null,
+       null,
+       null,
+       null,
+       null,
+       null,
+       null,
+       null,
+       null,
+       null,
+       null,
+       null,
+       null,
+       null,
+       null,
+       null,
+       null,
+       null,
+       null,
+       null,
+       null,
+       null,
+       null,
+       null,
+       null,
+       null,
+       null,
+       null,
+       null,
+       null,
+       null,
+       null,
+       null,
+       null,
+       null,
+       null,
+       null,
+       null,
+       null,
+       null
+      ]
+     ]
+    }
+   }
+  },
+  {
+   "kind": "kelvin-offset-dropped",
+   "line": 875,
+   "span": [
+    34156,
+    34162
+   ],
+   "old": "273.15",
+   "new": "0.0",
+   "function": "fuentes",
+   "first": 747,
+   "file": "pvlib/temperature.py",
+   "id": "F-0f2489c8",
+   "status": "caught"
+  },
+  {
+   "kind": "kelvin-offset-dropped",
+   "line": 929,
+   "span": [
+    36506,
+    36512
+   ],
+   "old": "273.15",
+   "new": "0.0",
+   "function": "fuentes",
+   "first": 747,
+   "file": "pvlib/temperature.py",
+   "id": "F-784c947b",
+   "status": "caught"
+  },
+  {
+   "kind": "missing-becomes-zero",
+   "line": 1112,
+   "span": [
+    43783,
+    43789
+   ],
+   "old": "np.nan",
+   "new": "0.0",
+   "function": "prilliman",
+   "first": 1038,
+   "file": "pvlib/temperature.py",
+   "id": "F-90941516",
+   "status": "caught"
+  },
+  {
+   "kind": "missing-becomes-zero",
+   "line": 1179,
+   "span": [
+    46476,
+    46482
+   ],
+   "old": "np.nan",
+   "new": "0.0",
+   "function": "prilliman",
+   "first": 1038,
+   "file": "pvlib/temperature.py",
+   "id": "F-43737046",
+   "status": "missed",
+   "effect": {
+    "status": "no change found",
+    "tried": 120
+   }
+  },
+  {
+   "kind": "gap-handling-dropped",
+   "line": 1184,
+   "span": [
+    46700,
+    46709
+   ],
+   "old": "np.nansum",
+   "new": "np.sum",
+   "function": "prilliman",
+   "first": 1038,
+   "file": "pvlib/temperature.py",
+   "id": "F-82c975a3",
+   "status": "caught"
+  },
+  {
+   "kind": "missing-becomes-zero",
+   "line": 1314,
+   "span": [
+    51042,
+    51048
+   ],
+   "old": "np.nan",
+   "new": "0.0",
+   "function": "GenericLinearModel.__init__",
+   "first": 1312,
+   "file": "pvlib/temperature.py",
+   "id": "F-e79fd597",
+   "status": "missed",
+   "effect": {
+    "status": "no change found",
+    "tried": 11
+   }
+  },
+  {
+   "kind": "missing-becomes-zero",
+   "line": 1315,
+   "span": [
+    51072,
+    51078
+   ],
+   "old": "np.nan",
+   "new": "0.0",
+   "function": "GenericLinearModel.__init__",
+   "first": 1312,
+   "file": "pvlib/temperature.py",
+   "id": "F-1f626220",
+   "status": "missed",
+   "effect": {
+    "status": "no change found",
+    "tried": 11
+   }
+  },
+  {
+   "kind": "missing-becomes-zero",
+   "line": 161,
+   "span": [
+    7605,
+    7611
+   ],
+   "old": "np.nan",
+   "new": "0.0",
+   "function": "singleaxis",
+   "first": 10,
+   "file": "pvlib/tracking.py",
+   "id": "F-07fa6227",
+   "status": "missed",
+   "effect": {
+    "status": "no change found",
+    "tried": 400
+   }
+  },
+  {
+   "kind": "degrees-as-radians",
+   "line": 167,
+   "span": [
+    7790,
+    7811
+   ],
+   "old": "cosd(cross_axis_tilt)",
+   "new": "np.cos(cross_axis_tilt)",
+   "function": "singleaxis",
+   "first": 10,
+   "file": "pvlib/tracking.py",
+   "id": "F-8d227cdb",
+   "status": "caught"
+  },
+  {
+   "kind": "degrees-as-radians",
+   "line": 170,
+   "span": [
+    7916,
+    7951
+   ],
+   "old": "cosd(omega_ideal - cross_axis_tilt)",
+   "new": "np.cos(omega_ideal - cross_axis_tilt)",
+   "function": "singleaxis",
+   "first": 10,
+   "file": "pvlib/tracking.py",
+   "id": "F-d8a8559d",
+   "status": "caught"
+  },
+  {
+   "kind": "unit-conversion-dropped",
+   "line": 174,
+   "span": [
+    8073,
+    8139
+   ],
+   "old": "np.degrees(\n                -np.sign(omega_ideal)*np.arccos(temp))",
+   "new": "(-np.sign(omega_ideal)*np.arccos(temp))",
+   "function": "singleaxis",
+   "first": 10,
+   "file": "pvlib/tracking.py",
+   "id": "F-2417aac6",
+   "status": "caught"
+  },
+  {
+   "kind": "special-case-removed",
+   "line": 181,
+   "span": [
+    8410,
+    8482
+   ],
+   "old": "np.where(\n                temp < 1, omega_correction,\n                0)",
+   "new": "(omega_correction)",
+   "function": "singleaxis",
+   "first": 10,
+   "file": "pvlib/tracking.py",
+   "id": "F-ccc7dd1e",
+   "status": "caught"
+  },
+  {
+   "kind": "limit-removed",
+   "line": 198,
+   "span": [
+    8971,
+    9015
+   ],
+   "old": "np.clip(tracker_theta, min_angle, max_angle)",
+   "new": "(tracker_theta)",
+   "function": "singleaxis",
+   "first": 10,
+   "file": "pvlib/tracking.py",
+   "id": "F-af2046ff",
+   "status": "caught"
+  },
+  {
+   "kind": "missing-becomes-zero",
+   "line": 212,
+   "span": [
+    9638,
+    9644
+   ],
+   "old": "np.nan",
+   "new": "0.0",
+   "function": "singleaxis",
+   "first": 10,
+   "file": "pvlib/tracking.py",
+   "id": "F-a590ac6c",
+   "status": "caught"
+  },
+  {
+   "kind": "special-case-removed",
+   "line": 214,
+   "span": [
+    9673,
+    9703
+   ],
+   "old": "np.where(zen_gt_90, np.nan, v)",
+   "new": "(np.nan)",
+   "function": "singleaxis",
+   "first": 10,
+   "file": "pvlib/tracking.py",
+   "id": "F-62defd2c",
+   "status": "caught"
+  },
+  {
+   "kind": "missing-becomes-zero",
+   "line": 214,
+   "span": [
+    9693,
+    9699
+   ],
+   "old": "np.nan",
+   "new": "0.0",
+   "function": "singleaxis",
+   "first": 10,
+   "file": "pvlib/tracking.py",
+   "id": "F-34a436ef",
+   "status": "missed",
+   "effect": {
+    "status": "no change found",
+    "tried": 400
+   }
+  },
+  {
+   "kind": "degrees-as-radians",
+   "line": 247,
+   "span": [
+    10669,
+    10688
+   ],
+   "old": "cosd(-axis_azimuth)",
+   "new": "np.cos(-axis_azimuth)",
+   "function": "_unit_normal",
+   "first": 219,
+   "file": "pvlib/tracking.py",
+   "id": "F-247eeb85",
+   "status": "caught"
+  },
+  {
+   "kind": "degrees-as-radians",
+   "line": 247,
+   "span": [
+    10690,
+    10709
+   ],
+   "old": "sind(-axis_azimuth)",
+   "new": "np.sin(-axis_azimuth)",
+   "function": "_unit_normal",
+   "first": 219,
+   "file": "pvlib/tracking.py",
+   "id": "F-a64c5228",
+   "status": "caught"
+  },
+  {
+   "kind": "sign-flipped",
+   "line": 247,
+   "span": [
+    10690,
+    10709
+   ],
+   "old": "sind(-axis_azimuth)",
+   "new": "(-sind(-axis_azimuth))",
+   "function": "_unit_normal",
+   "first": 219,
+   "file": "pvlib/tracking.py",
+   "id": "F-8b3bc295",
+   "status": "caught"
+  },
+  {
+   "kind": "degrees-as-radians",
+   "line": 248,
+   "span": [
+    10723,
+    10739
+   ],
+   "old": "cosd(-axis_tilt)",
+   "new": "np.cos(-axis_tilt)",
+   "function": "_unit_normal",
+   "first": 219,
+   "file": "pvlib/tracking.py",
+   "id": "F-2c210f90",
+   "status": "caught"
+  },
+  {
+   "kind": "degrees-as-radians",
+   "line": 248,
+   "span": [
+    10741,
+    10757
+   ],
+   "old": "sind(-axis_tilt)",
+   "new": "np.sin(-axis_tilt)",
+   "function": "_unit_normal",
+   "first": 219,
+   "file": "pvlib/tracking.py",
+   "id": "F-ac5c25f9",
+   "status": "caught"
+  },
+  {
+   "kind": "sign-flipped",
+   "line": 248,
+   "span": [
+    10741,
+    10757
+   ],
+   "old": "sind(-axis_tilt)",
+   "new": "(-sind(-axis_tilt))",
+   "function": "_unit_normal",
+   "first": 219,
+   "file": "pvlib/tracking.py",
+   "id": "F-7ccb8139",
+   "status": "caught"
+  },
+  {
+   "kind": "degrees-as-radians",
+   "line": 250,
+   "span": [
+    10769,
+    10780
+   ],
+   "old": "cosd(theta)",
+   "new": "np.cos(theta)",
+   "function": "_unit_normal",
+   "first": 219,
+   "file": "pvlib/tracking.py",
+   "id": "F-ef8ce70b",
+   "status": "caught"
+  },
+  {
+   "kind": "degrees-as-radians",
+   "line": 251,
+   "span": [
+    10791,
+    10802
+   ],
+   "old": "sind(theta)",
+   "new": "np.sin(theta)",
+   "function": "_unit_normal",
+   "first": 219,
+   "file": "pvlib/tracking.py",
+   "id": "F-da2cec30",
+   "status": "caught"
+  },
+  {
+   "kind": "sign-flipped",
+   "line": 251,
+   "span": [
+    10791,
+    10802
+   ],
+   "old": "sind(theta)",
+   "new": "(-sind(theta))",
+   "function": "_unit_normal",
+   "first": 219,
+   "file": "pvlib/tracking.py",
+   "id": "F-b6bf4b59",
+   "status": "caught"
+  },
+  {
+   "kind": "degrees-as-radians",
+   "line": 297,
+   "span": [
+    12480,
+    12499
+   ],
+   "old": "cosd(tracker_theta)",
+   "new": "np.cos(tracker_theta)",
+   "function": "calc_surface_orientation",
+   "first": 262,
+   "file": "pvlib/tracking.py",
+   "id": "F-938b80b4",
+   "status": "caught"
+  },
+  {
+   "kind": "degrees-as-radians",
+   "line": 297,
+   "span": [
+    12502,
+    12517
+   ],
+   "old": "cosd(axis_tilt)",
+   "new": "np.cos(axis_tilt)",
+   "function": "calc_surface_orientation",
+   "first": 262,
+   "file": "pvlib/tracking.py",
+   "id": "F-18084447",
+   "status": "caught"
+  },
+  {
+   "kind": "unit-conversion-dropped",
+   "line": 304,
+   "span": [
+    12790,
+    12863
+   ],
+   "old": "np.degrees(\n        np.arctan2(unit_normal[..., 0], unit_normal[..., 1]))",
+   "new": "(np.arctan2(unit_normal[..., 0], unit_normal[..., 1]))",
+   "function": "calc_surface_orientation",
+   "first": 262,
+   "file": "pvlib/tracking.py",
+   "id": "F-9a317e17",
+   "status": "caught"
+  },
+  {
+   "kind": "special-case-removed",
+   "line": 312,
+   "span": [
+    13061,
+    13157
+   ],
+   "old": "np.where(surface_tilt == 0., axis_azimuth - 90.,\n                               surface_azimuth)",
+   "new": "(axis_azimuth - 90.)",
+   "function": "calc_surface_orientation",
+   "first": 262,
+   "file": "pvlib/tracking.py",
+   "id": "F-21070ce0",
+   "status": "caught"
+  },
+  {
+   "kind": "degrees-as-radians",
+   "line": 364,
+   "span": [
+    14600,
+    14617
+   ],
+   "old": "cosd(delta_gamma)",
+   "new": "np.cos(delta_gamma)",
+   "function": "calc_axis_tilt",
+   "first": 326,
+   "file": "pvlib/tracking.py",
+   "id": "F-b5d4bfb2",
+   "status": "caught"
+  },
+  {
+   "kind": "degrees-as-radians",
+   "line": 364,
+   "span": [
+    14620,
+    14636
+   ],
+   "old": "tand(slope_tilt)",
+   "new": "np.tan(slope_tilt)",
+   "function": "calc_axis_tilt",
+   "first": 326,
+   "file": "pvlib/tracking.py",
+   "id": "F-6d50c947",
+   "status": "caught"
+  },
+  {
+   "kind": "sign-flipped",
+   "line": 364,
+   "span": [
+    14620,
+    14636
+   ],
+   "old": "tand(slope_tilt)",
+   "new": "(-tand(slope_tilt))",
+   "function": "calc_axis_tilt",
+   "first": 326,
+   "file": "pvlib/tracking.py",
+   "id": "F-e7500dcf",
+   "status": "caught"
+  },
+  {
+   "kind": "unit-conversion-dropped",
+   "line": 365,
+   "span": [
+    14648,
+    14684
+   ],
+   "old": "np.degrees(np.arctan(tan_axis_tilt))",
+   "new": "(np.arctan(tan_axis_tilt))",
+   "function": "calc_axis_tilt",
+   "first": 326,
+   "file": "pvlib/tracking.py",
+   "id": "F-92291990",
+   "status": "caught"
+  },
+  {
+   "kind": "degrees-as-radians",
+   "line": 387,
+   "span": [
+    15138,
+    15146
+   ],
+   "old": "cosd(ba)",
+   "new": "np.cos(ba)",
+   "function": "_calc_tracker_norm",
+   "first": 368,
+   "file": "pvlib/tracking.py",
+   "id": "F-2e3cb27b",
+   "status": "caught"
+  },
+  {
+   "kind": "degrees-as-radians",
+   "line": 388,
+   "span": [
+    15160,
+    15168
+   ],
+   "old": "cosd(bg)",
+   "new": "np.cos(bg)",
+   "function": "_calc_tracker_norm",
+   "first": 368,
+   "file": "pvlib/tracking.py",
+   "id": "F-4dc4d982",
+   "status": "caught"
+  },
+  {
+   "kind": "degrees-as-radians",
+   "line": 389,
+   "span": [
+    15182,
+    15190
+   ],
+   "old": "sind(bg)",
+   "new": "np.sin(bg)",
+   "function": "_calc_tracker_norm",
+   "first": 368,
+   "file": "pvlib/tracking.py",
+   "id": "F-694e7dc7",
+   "status": "caught"
+  },
+  {
+   "kind": "sign-flipped",
+   "line": 389,
+   "span": [
+    15182,
+    15190
+   ],
+   "old": "sind(bg)",
+   "new": "(-sind(bg))",
+   "function": "_calc_tracker_norm",
+   "first": 368,
+   "file": "pvlib/tracking.py",
+   "id": "F-6d84ddc7",
+   "status": "caught"
+  },
+  {
+   "kind": "degrees-as-radians",
+   "line": 390,
+   "span": [
+    15204,
+    15212
+   ],
+   "old": "sind(dg)",
+   "new": "np.sin(dg)",
+   "function": "_calc_tracker_norm",
+   "first": 368,
+   "file": "pvlib/tracking.py",
+   "id": "F-0a1b2086",
+   "status": "caught"
+  },
+  {
+   "kind": "sign-flipped",
+   "line": 390,
+   "span": [
+    15204,
+    15212
+   ],
+   "old": "sind(dg)",
+   "new": "(-sind(dg))",
+   "function": "_calc_tracker_norm",
+   "first": 368,
+   "file": "pvlib/tracking.py",
+   "id": "F-8e4fdd24",
+   "status": "caught"
+  },
+  {
+   "kind": "degrees-as-radians",
+   "line": 392,
+   "span": [
+    15256,
+    15264
+   ],
+   "old": "sind(ba)",
+   "new": "np.sin(ba)",
+   "function": "_calc_tracker_norm",
+   "first": 368,
+   "file": "pvlib/tracking.py",
+   "id": "F-feee2237",
+   "status": "caught"
+  },
+  {
+   "kind": "sign-flipped",
+   "line": 392,
+   "span": [
+    15256,
+    15264
+   ],
+   "old": "sind(ba)",
+   "new": "(-sind(ba))",
+   "function": "_calc_tracker_norm",
+   "first": 368,
+   "file": "pvlib/tracking.py",
+   "id": "F-aa2d625d",
+   "status": "caught"
+  },
+  {
+   "kind": "degrees-as-radians",
+   "line": 392,
+   "span": [
+    15274,
+    15282
+   ],
+   "old": "cosd(dg)",
+   "new": "np.cos(dg)",
+   "function": "_calc_tracker_norm",
+   "first": 368,
+   "file": "pvlib/tracking.py",
+   "id": "F-645f1e1b",
+   "status": "caught"
+  },
+  {
+   "kind": "degrees-as-radians",
+   "line": 417,
+   "span": [
+    15796,
+    15804
+   ],
+   "old": "cosd(dg)",
+   "new": "np.cos(dg)",
+   "function": "_calc_beta_c",
+   "first": 397,
+   "file": "pvlib/tracking.py",
+   "id": "F-0a2b8c6a",
+   "status": "caught"
+  },
+  {
+   "kind": "degrees-as-radians",
+   "line": 417,
+   "span": [
+    15812,
+    15820
+   ],
+   "old": "sind(dg)",
+   "new": "np.sin(dg)",
+   "function": "_calc_beta_c",
+   "first": 397,
+   "file": "pvlib/tracking.py",
+   "id": "F-0c25bf64",
+   "status": "caught"
+  },
+  {
+   "kind": "sign-flipped",
+   "line": 417,
+   "span": [
+    15812,
+    15820
+   ],
+   "old": "sind(dg)",
+   "new": "(-sind(dg))",
+   "function": "_calc_beta_c",
+   "first": 397,
+   "file": "pvlib/tracking.py",
+   "id": "F-210d91ce",
+   "status": "caught"
+  },
+  {
+   "kind": "degrees-as-radians",
+   "line": 417,
+   "span": [
+    15824,
+    15832
+   ],
+   "old": "sind(ba)",
+   "new": "np.sin(ba)",
+   "function": "_calc_beta_c",
+   "first": 397,
+   "file": "pvlib/tracking.py",
+   "id": "F-3e774f22",
+   "status": "caught"
+  },
+  {
+   "kind": "sign-flipped",
+   "line": 417,
+   "span": [
+    15824,
+    15832
+   ],
+   "old": "sind(ba)",
+   "new": "(-sind(ba))",
+   "function": "_calc_beta_c",
+   "first": 397,
+   "file": "pvlib/tracking.py",
+   "id": "F-39fc7e3e",
+   "status": "caught"
+  },
+  {
+   "kind": "degrees-as-radians",
+   "line": 417,
+   "span": [
+    15840,
+    15848
+   ],
+   "old": "cosd(ba)",
+   "new": "np.cos(ba)",
+   "function": "_calc_beta_c",
+   "first": 397,
+   "file": "pvlib/tracking.py",
+   "id": "F-4cb4fcd4",
+   "status": "caught"
+  },
+  {
+   "kind": "unit-conversion-dropped",
+   "line": 476,
+   "span": [
+    17989,
+    18007
+   ],
+   "old": "np.degrees(beta_c)",
+   "new": "(beta_c)",
+   "function": "calc_cross_axis_tilt",
+   "first": 421,
+   "file": "pvlib/tracking.py",
+   "id": "F-ec0a3edd",
+   "status": "caught"
+  }
+ ]
+}

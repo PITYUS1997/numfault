@@ -1,0 +1,11 @@
+--- a/src/metpy/calc/tools.py
++++ b/src/metpy/calc/tools.py
+@@ -1905,6 +1905,8 @@
+         round_angles = round_angles.flatten()
+     dir_str_arr = itemgetter(*round_angles)(angle_dict)  # returns str or tuple
+     if full:
++        if isinstance(dir_str_arr, str):  # itemgetter with one key returns a bare str
++            dir_str_arr = [dir_str_arr]
+         dir_str_arr = ','.join(dir_str_arr)
+         dir_str_arr = _unabbreviate_direction(dir_str_arr)
+         dir_str_arr = dir_str_arr.split(',')

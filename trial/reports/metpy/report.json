@@ -1,0 +1,844 @@
+{
+ "tool": "numfault",
+ "project": "metpy",
+ "package": "src/metpy",
+ "tests": "tests/calc",
+ "pytest_args": [
+  "--timeout=60"
+ ],
+ "files": {
+  "src/metpy/calc/basic.py": "b4260426472be744dc055d21ffc00fd46e44ac52104660cdc874f0aa8e57ff30",
+  "src/metpy/calc/cross_sections.py": "79209cfc59d51520b55fa833c6dfaa3406cdacb0599dd3267aad08b77cfb1c2e",
+  "src/metpy/calc/indices.py": "84667b402fd2ba3db3aa1794a1c1720fe38a87f184ec71bf1735fbe4d00b9fe4",
+  "src/metpy/calc/kinematics.py": "5f7b518f9bf23b6ab10080b9cbc14896c3d2931fa6f9309fef9ae2412191864b",
+  "src/metpy/calc/thermo.py": "c0af4400a3f4b0c20f42c62c957aaaffcfbc7f63cfce8bc01d9306eabc556db8",
+  "src/metpy/calc/tools.py": "f6da1ef09769158c8c1eb911ef2d7879cba0c9c161b6bd119a5e6f0bec6e72a0"
+ },
+ "faults": [
+  {
+   "kind": "sign-flipped",
+   "line": 165,
+   "span": [
+    4816,
+    4838
+   ],
+   "old": "np.sin(wind_direction)",
+   "new": "(-np.sin(wind_direction))",
+   "function": "wind_components",
+   "first": 128,
+   "file": "src/metpy/calc/basic.py",
+   "id": "F-de826e2c",
+   "status": "caught"
+  },
+  {
+   "kind": "missing-becomes-zero",
+   "line": 309,
+   "span": [
+    10475,
+    10481
+   ],
+   "old": "np.nan",
+   "new": "0.0",
+   "function": "heat_index",
+   "first": 232,
+   "file": "src/metpy/calc/basic.py",
+   "id": "F-0379896a",
+   "status": "caught"
+  },
+  {
+   "kind": "special-case-removed",
+   "line": 421,
+   "span": [
+    14948,
+    15159
+   ],
+   "old": "np.ma.where(masked_array(wind_chill_temperature).mask,\n                    heat_index_temperature.m_as(temperature.units),\n                    wind_chill_temperature.m_as(temperature.units)\n                    )",
+   "new": "(heat_index_temperature.m_as(temperature.units))",
+   "function": "apparent_temperature",
+   "first": 358,
+   "file": "src/metpy/calc/basic.py",
+   "id": "F-ae0ef8dd",
+   "status": "caught"
+  },
+  {
+   "kind": "sign-flipped",
+   "line": 630,
+   "span": [
+    21494,
+    21510
+   ],
+   "old": "np.sin(latitude)",
+   "new": "(-np.sin(latitude))",
+   "function": "coriolis_parameter",
+   "first": 611,
+   "file": "src/metpy/calc/basic.py",
+   "id": "F-79683f23",
+   "status": "caught"
+  },
+  {
+   "kind": "gap-handling-dropped",
+   "line": 1319,
+   "span": [
+    46889,
+    46898
+   ],
+   "old": "np.nanmax",
+   "new": "np.max",
+   "function": "_check_radians",
+   "first": 1299,
+   "file": "src/metpy/calc/basic.py",
+   "id": "F-57607bcb",
+   "status": "missed",
+   "effect": {
+    "status": "no change found",
+    "tried": 110
+   }
+  },
+  {
+   "kind": "sign-flipped",
+   "line": 47,
+   "span": [
+    1580,
+    1610
+   ],
+   "old": "np.sin(np.deg2rad(forward_az))",
+   "new": "(-np.sin(np.deg2rad(forward_az)))",
+   "function": "distances_from_cross_section",
+   "first": 22,
+   "file": "src/metpy/calc/cross_sections.py",
+   "id": "F-24247d94",
+   "status": "caught"
+  },
+  {
+   "kind": "unit-conversion-dropped",
+   "line": 47,
+   "span": [
+    1587,
+    1609
+   ],
+   "old": "np.deg2rad(forward_az)",
+   "new": "(forward_az)",
+   "function": "distances_from_cross_section",
+   "first": 22,
+   "file": "src/metpy/calc/cross_sections.py",
+   "id": "F-fc264afb",
+   "status": "caught"
+  },
+  {
+   "kind": "unit-conversion-dropped",
+   "line": 48,
+   "span": [
+    1641,
+    1663
+   ],
+   "old": "np.deg2rad(forward_az)",
+   "new": "(forward_az)",
+   "function": "distances_from_cross_section",
+   "first": 22,
+   "file": "src/metpy/calc/cross_sections.py",
+   "id": "F-55d4ec8c",
+   "status": "caught"
+  },
+  {
+   "kind": "gap-handling-dropped",
+   "line": 76,
+   "span": [
+    2296,
+    2305
+   ],
+   "old": "np.nanmin",
+   "new": "np.min",
+   "function": "precipitable_water",
+   "first": 24,
+   "file": "src/metpy/calc/indices.py",
+   "id": "F-ae2e2142",
+   "status": "missed",
+   "effect": {
+    "status": "no change found",
+    "tried": 105
+   }
+  },
+  {
+   "kind": "gap-handling-dropped",
+   "line": 77,
+   "span": [
+    2335,
+    2344
+   ],
+   "old": "np.nanmax",
+   "new": "np.max",
+   "function": "precipitable_water",
+   "first": 24,
+   "file": "src/metpy/calc/indices.py",
+   "id": "F-a7834d3a",
+   "status": "missed",
+   "effect": {
+    "status": "no change found",
+    "tried": 105
+   }
+  },
+  {
+   "kind": "limit-removed",
+   "line": 578,
+   "span": [
+    20680,
+    20752
+   ],
+   "old": "np.clip(np.atleast_1d(effective_shear), None, units.Quantity(20, 'm/s'))",
+   "new": "(np.atleast_1d(effective_shear))",
+   "function": "supercell_composite",
+   "first": 535,
+   "file": "src/metpy/calc/indices.py",
+   "id": "F-fb8b50bb",
+   "status": "caught"
+  },
+  {
+   "kind": "limit-removed",
+   "line": 637,
+   "span": [
+    22954,
+    23097
+   ],
+   "old": "np.clip(np.atleast_1d(surface_based_lcl_height),\n                                       units.Quantity(1000., 'm'), units.Quantity(2000., 'm'))",
+   "new": "(np.atleast_1d(surface_based_lcl_height))",
+   "function": "significant_tornado",
+   "first": 587,
+   "file": "src/metpy/calc/indices.py",
+   "id": "F-5eae2d9a",
+   "status": "caught"
+  },
+  {
+   "kind": "limit-removed",
+   "line": 641,
+   "span": [
+    23264,
+    23330
+   ],
+   "old": "np.clip(np.atleast_1d(shear_6km), None, units.Quantity(30, 'm/s'))",
+   "new": "(np.atleast_1d(shear_6km))",
+   "function": "significant_tornado",
+   "first": 587,
+   "file": "src/metpy/calc/indices.py",
+   "id": "F-49c3b911",
+   "status": "caught"
+  },
+  {
+   "kind": "sign-flipped",
+   "line": 731,
+   "span": [
+    33901,
+    33912
+   ],
+   "old": "np.sin(psi)",
+   "new": "(-np.sin(psi))",
+   "function": "frontogenesis",
+   "first": 628,
+   "file": "src/metpy/calc/kinematics.py",
+   "id": "F-9d2afd38",
+   "status": "caught"
+  },
+  {
+   "kind": "missing-becomes-zero",
+   "line": 604,
+   "span": [
+    17856,
+    17862
+   ],
+   "old": "np.nan",
+   "new": "0.0",
+   "function": "moist_lapse",
+   "first": 519,
+   "file": "src/metpy/calc/thermo.py",
+   "id": "F-97841080",
+   "status": "caught"
+  },
+  {
+   "kind": "missing-becomes-zero",
+   "line": 968,
+   "span": [
+    32292,
+    32298
+   ],
+   "old": "np.nan",
+   "new": "0.0",
+   "function": "lfc",
+   "first": 846,
+   "file": "src/metpy/calc/thermo.py",
+   "id": "F-c10801d6",
+   "status": "caught"
+  },
+  {
+   "kind": "missing-becomes-zero",
+   "line": 969,
+   "span": [
+    32347,
+    32353
+   ],
+   "old": "np.nan",
+   "new": "0.0",
+   "function": "lfc",
+   "first": 846,
+   "file": "src/metpy/calc/thermo.py",
+   "id": "F-2d3497b3",
+   "status": "caught"
+  },
+  {
+   "kind": "missing-becomes-zero",
+   "line": 984,
+   "span": [
+    33024,
+    33030
+   ],
+   "old": "np.nan",
+   "new": "0.0",
+   "function": "lfc",
+   "first": 846,
+   "file": "src/metpy/calc/thermo.py",
+   "id": "F-080db9fd",
+   "status": "caught"
+  },
+  {
+   "kind": "missing-becomes-zero",
+   "line": 985,
+   "span": [
+    33083,
+    33089
+   ],
+   "old": "np.nan",
+   "new": "0.0",
+   "function": "lfc",
+   "first": 846,
+   "file": "src/metpy/calc/thermo.py",
+   "id": "F-8fd8d198",
+   "status": "caught"
+  },
+  {
+   "kind": "missing-becomes-zero",
+   "line": 1159,
+   "span": [
+    40956,
+    40962
+   ],
+   "old": "np.nan",
+   "new": "0.0",
+   "function": "el",
+   "first": 1067,
+   "file": "src/metpy/calc/thermo.py",
+   "id": "F-ce6c7a76",
+   "status": "caught"
+  },
+  {
+   "kind": "missing-becomes-zero",
+   "line": 1160,
+   "span": [
+    41012,
+    41018
+   ],
+   "old": "np.nan",
+   "new": "0.0",
+   "function": "el",
+   "first": 1067,
+   "file": "src/metpy/calc/thermo.py",
+   "id": "F-7f9c96a4",
+   "status": "caught"
+  },
+  {
+   "kind": "missing-becomes-zero",
+   "line": 1173,
+   "span": [
+    41736,
+    41742
+   ],
+   "old": "np.nan",
+   "new": "0.0",
+   "function": "el",
+   "first": 1067,
+   "file": "src/metpy/calc/thermo.py",
+   "id": "F-c05008da",
+   "status": "caught"
+  },
+  {
+   "kind": "missing-becomes-zero",
+   "line": 1174,
+   "span": [
+    41792,
+    41798
+   ],
+   "old": "np.nan",
+   "new": "0.0",
+   "function": "el",
+   "first": 1067,
+   "file": "src/metpy/calc/thermo.py",
+   "id": "F-316cd99e",
+   "status": "caught"
+  },
+  {
+   "kind": "gap-handling-dropped",
+   "line": 1454,
+   "span": [
+    52849,
+    52858
+   ],
+   "old": "np.nanmin",
+   "new": "np.min",
+   "function": "_parcel_profile_helper",
+   "first": 1433,
+   "file": "src/metpy/calc/thermo.py",
+   "id": "F-c0519340",
+   "status": "missed",
+   "effect": {
+    "status": "no change found",
+    "tried": 216
+   }
+  },
+  {
+   "kind": "special-case-removed",
+   "line": 1592,
+   "span": [
+    57751,
+    57960
+   ],
+   "old": "np.where(temperature > mpconsts.nounit.T0,\n                            _saturation_vapor_pressure_liquid._nounit(temperature),\n                            _saturation_vapor_pressure_solid._nounit(temperature))",
+   "new": "(_saturation_vapor_pressure_liquid._nounit(temperature))",
+   "function": "saturation_vapor_pressure",
+   "first": 1535,
+   "file": "src/metpy/calc/thermo.py",
+   "id": "F-d57c2fb5",
+   "status": "caught"
+  },
+  {
+   "kind": "special-case-removed",
+   "line": 1879,
+   "span": [
+    67299,
+    67366
+   ],
+   "old": "np.where(undefined, np.nan, mixing_ratio._nounit(e_s, total_press))",
+   "new": "(np.nan)",
+   "function": "saturation_mixing_ratio",
+   "first": 1818,
+   "file": "src/metpy/calc/thermo.py",
+   "id": "F-a8dbea2f",
+   "status": "caught"
+  },
+  {
+   "kind": "missing-becomes-zero",
+   "line": 1879,
+   "span": [
+    67319,
+    67325
+   ],
+   "old": "np.nan",
+   "new": "0.0",
+   "function": "saturation_mixing_ratio",
+   "first": 1818,
+   "file": "src/metpy/calc/thermo.py",
+   "id": "F-f95d59e6",
+   "status": "caught"
+  },
+  {
+   "kind": "kelvin-offset-dropped",
+   "line": 2063,
+   "span": [
+    73289,
+    73295
+   ],
+   "old": "273.15",
+   "new": "0.0",
+   "function": "wet_bulb_potential_temperature",
+   "first": 2023,
+   "file": "src/metpy/calc/thermo.py",
+   "id": "F-be3ade1d",
+   "status": "caught"
+  },
+  {
+   "kind": "special-case-removed",
+   "line": 2071,
+   "span": [
+    73590,
+    73661
+   ],
+   "old": "np.where(theta_e <= units.Quantity(173.15, 'kelvin'), theta_e, theta_w)",
+   "new": "(theta_e)",
+   "function": "wet_bulb_potential_temperature",
+   "first": 2023,
+   "file": "src/metpy/calc/thermo.py",
+   "id": "F-4b3ad23d",
+   "status": "caught"
+  },
+  {
+   "kind": "special-case-removed",
+   "line": 2833,
+   "span": [
+    98936,
+    99087
+   ],
+   "old": "np.where(\n        below_lcl,\n        saturation_mixing_ratio(pressure[0], dewpoint[0]),\n        saturation_mixing_ratio(pressure, parcel_profile)\n    )",
+   "new": "(saturation_mixing_ratio(pressure[0], dewpoint[0]))",
+   "function": "cape_cin",
+   "first": 2722,
+   "file": "src/metpy/calc/thermo.py",
+   "id": "F-f6651209",
+   "status": "caught"
+  },
+  {
+   "kind": "missing-becomes-zero",
+   "line": 3175,
+   "span": [
+    111873,
+    111879
+   ],
+   "old": "np.nan",
+   "new": "0.0",
+   "function": "isentropic_interpolation",
+   "first": 3023,
+   "file": "src/metpy/calc/thermo.py",
+   "id": "F-81afc8c8",
+   "status": "caught"
+  },
+  {
+   "kind": "missing-becomes-zero",
+   "line": 4301,
+   "span": [
+    154769,
+    154775
+   ],
+   "old": "np.nan",
+   "new": "0.0",
+   "function": "brunt_vaisala_frequency",
+   "first": 4254,
+   "file": "src/metpy/calc/thermo.py",
+   "id": "F-ee14ebc8",
+   "status": "caught"
+  },
+  {
+   "kind": "missing-becomes-zero",
+   "line": 4351,
+   "span": [
+    156588,
+    156594
+   ],
+   "old": "np.nan",
+   "new": "0.0",
+   "function": "brunt_vaisala_period",
+   "first": 4306,
+   "file": "src/metpy/calc/thermo.py",
+   "id": "F-81c15d9e",
+   "status": "caught"
+  },
+  {
+   "kind": "limit-removed",
+   "line": 5527,
+   "span": [
+    197582,
+    197618
+   ],
+   "old": "np.clip(td850.m_as('degC'), 0, None)",
+   "new": "(td850.m_as('degC'))",
+   "function": "sweat_index",
+   "first": 5456,
+   "file": "src/metpy/calc/thermo.py",
+   "id": "F-bd261a49",
+   "status": "missed",
+   "effect": {
+    "status": "changes the result",
+    "differs": 5,
+    "tried": 164,
+    "example": {
+     "input": "'pressure' multiplied by 2",
+     "group": "changed",
+     "arguments": [
+      "pressure=[2016.0 2000.0 1894.0 1850.0 ... 318.0 302.0 300.0 278.0] hectopascal",
+      "temperature=[27.4 26.4 22.9 21.4 ... -65.2 -68.1 -68.5 -72.5] degree_Celsius",
+      "dewpoint=[24.9 24.6 22.0 20.9 ... -68.4 -71.2 -71.6 -77.2] degree_Celsius",
+      "speed=[0.0 3.0 10.0 12.0 ... 29.0 32.0 26.0 26.0] knot",
+      "direction=[0.0 170.0 200.0 205.0 ... 35.0 50.0 50.0 50.0] degree",
+      "vertical_dim=0"
+     ],
+     "symptom": "results that are never negative become negative",
+     "correct": "41.4783",
+     "faulty": "-164.139",
+     "series": null
+    }
+   }
+  },
+  {
+   "kind": "limit-removed",
+   "line": 5530,
+   "span": [
+    197698,
+    197742
+   ],
+   "old": "np.clip(tt.m_as('delta_degC') - 49, 0, None)",
+   "new": "(tt.m_as('delta_degC') - 49)",
+   "function": "sweat_index",
+   "first": 5456,
+   "file": "src/metpy/calc/thermo.py",
+   "id": "F-d997693d",
+   "status": "caught"
+  },
+  {
+   "kind": "sign-flipped",
+   "line": 5538,
+   "span": [
+    198193,
+    198214
+   ],
+   "old": "np.sin(dd500 - dd850)",
+   "new": "(-np.sin(dd500 - dd850))",
+   "function": "sweat_index",
+   "first": 5456,
+   "file": "src/metpy/calc/thermo.py",
+   "id": "F-4a425c90",
+   "status": "caught"
+  },
+  {
+   "kind": "missing-becomes-zero",
+   "line": 48,
+   "span": [
+    1427,
+    1433
+   ],
+   "old": "np.nan",
+   "new": "0.0",
+   "function": "",
+   "first": 0,
+   "file": "src/metpy/calc/tools.py",
+   "id": "F-6c9c2498",
+   "status": "caught"
+  },
+  {
+   "kind": "special-case-removed",
+   "line": 302,
+   "span": [
+    10029,
+    10059
+   ],
+   "old": "np.where(good_vals, points, 0)",
+   "new": "(points)",
+   "function": "reduce_point_density",
+   "first": 249,
+   "file": "src/metpy/calc/tools.py",
+   "id": "F-871307f4",
+   "status": "caught"
+  },
+  {
+   "kind": "gap-handling-dropped",
+   "line": 427,
+   "span": [
+    15671,
+    15680
+   ],
+   "old": "np.nanmin",
+   "new": "np.min",
+   "function": "_get_bound_pressure_height",
+   "first": 328,
+   "file": "src/metpy/calc/tools.py",
+   "id": "F-7bba6eef",
+   "status": "missed",
+   "effect": {
+    "status": "changes the result",
+    "differs": 24,
+    "tried": 184,
+    "example": {
+     "input": "'pressure' with its first value missing (NaN)",
+     "group": "gap",
+     "arguments": [
+      "pressure=[nan 900.0 800.0 700.0 600.0 500.0 400.0 300.0 200.0 100.0] hectopascal",
+      "bound=900 hectopascal",
+      "height=None",
+      "interpolate=True"
+     ],
+     "symptom": "the function stops with ValueError instead of returning a result",
+     "correct": "900; 0.987967",
+     "faulty": "error: ValueError",
+     "series": null
+    }
+   }
+  },
+  {
+   "kind": "gap-handling-dropped",
+   "line": 428,
+   "span": [
+    15739,
+    15748
+   ],
+   "old": "np.nanmax",
+   "new": "np.max",
+   "function": "_get_bound_pressure_height",
+   "first": 328,
+   "file": "src/metpy/calc/tools.py",
+   "id": "F-29c75d01",
+   "status": "missed",
+   "effect": {
+    "status": "changes the result",
+    "differs": 24,
+    "tried": 184,
+    "example": {
+     "input": "'pressure' with its first value missing (NaN)",
+     "group": "gap",
+     "arguments": [
+      "pressure=[nan 900.0 800.0 700.0 600.0 500.0 400.0 300.0 200.0 100.0] hectopascal",
+      "bound=900 hectopascal",
+      "height=None",
+      "interpolate=True"
+     ],
+     "symptom": "the function stops with ValueError instead of returning a result",
+     "correct": "900; 0.987967",
+     "faulty": "error: ValueError",
+     "series": null
+    }
+   }
+  },
+  {
+   "kind": "gap-handling-dropped",
+   "line": 430,
+   "span": [
+    15897,
+    15906
+   ],
+   "old": "np.nanmax",
+   "new": "np.max",
+   "function": "_get_bound_pressure_height",
+   "first": 328,
+   "file": "src/metpy/calc/tools.py",
+   "id": "F-892b66e7",
+   "status": "missed",
+   "effect": {
+    "status": "changes the result",
+    "differs": 12,
+    "tried": 184,
+    "example": {
+     "input": "'height' with its first value missing (NaN)",
+     "group": "gap",
+     "arguments": [
+      "pressure=[1000.0 900.0 800.0 700.0 600.0 500.0 400.0 300.0 200.0 100.0] hectopascal",
+      "bound=900 hectopascal",
+      "height=[nan 0.9879671974242984 1.947937573358983 3.010558025783667 4.204157802769398 5.571434423209202 7.181568453172953 9.159028242671463 11.768573960438642 15.788...",
+      "interpolate=True"
+     ],
+     "symptom": "the function stops with ValueError instead of returning a result",
+     "correct": "900; 0.987967",
+     "faulty": "error: ValueError",
+     "series": null
+    }
+   }
+  },
+  {
+   "kind": "gap-handling-dropped",
+   "line": 431,
+   "span": [
+    15987,
+    15996
+   ],
+   "old": "np.nanmin",
+   "new": "np.min",
+   "function": "_get_bound_pressure_height",
+   "first": 328,
+   "file": "src/metpy/calc/tools.py",
+   "id": "F-ceae3818",
+   "status": "missed",
+   "effect": {
+    "status": "changes the result",
+    "differs": 12,
+    "tried": 184,
+    "example": {
+     "input": "'height' with its first value missing (NaN)",
+     "group": "gap",
+     "arguments": [
+      "pressure=[1000.0 900.0 800.0 700.0 600.0 500.0 400.0 300.0 200.0 100.0] hectopascal",
+      "bound=900 hectopascal",
+      "height=[nan 0.9879671974242984 1.947937573358983 3.010558025783667 4.204157802769398 5.571434423209202 7.181568453172953 9.159028242671463 11.768573960438642 15.788...",
+      "interpolate=True"
+     ],
+     "symptom": "the function stops with ValueError instead of returning a result",
+     "correct": "900; 0.987967",
+     "faulty": "error: ValueError",
+     "series": null
+    }
+   }
+  },
+  {
+   "kind": "gap-handling-dropped",
+   "line": 591,
+   "span": [
+    21853,
+    21862
+   ],
+   "old": "np.nanmax",
+   "new": "np.max",
+   "function": "get_layer",
+   "first": 535,
+   "file": "src/metpy/calc/tools.py",
+   "id": "F-3d7237d5",
+   "status": "missed",
+   "effect": {
+    "status": "changes the result",
+    "differs": 8,
+    "tried": 199,
+    "example": {
+     "input": "'pressure' with its first value missing (NaN)",
+     "group": "gap",
+     "arguments": [
+      "pressure=[nan 900.0 800.0 700.0 600.0 500.0 400.0 300.0 200.0 100.0] hectopascal",
+      "args=[25.0 16.666666666666664 8.333333333333332 0.0 -8.333333333333336 -16.66666666666667 -25.0 -33.333333333333336 -41.66666666666667 -50.0] degree_Celsius",
+      "depth=150 hectopascal",
+      "interpolate=True"
+     ],
+     "symptom": "the function stops with ValueError instead of returning a result",
+     "correct": "900, 800, 750; 16.6667, 8.33333, 4.30566",
+     "faulty": "error: ValueError",
+     "series": null
+    }
+   }
+  },
+  {
+   "kind": "missing-becomes-zero",
+   "line": 1793,
+   "span": [
+    73736,
+    73742
+   ],
+   "old": "np.nan",
+   "new": "0.0",
+   "function": "parse_angle",
+   "first": 1765,
+   "file": "src/metpy/calc/tools.py",
+   "id": "F-f54931f3",
+   "status": "caught"
+  },
+  {
+   "kind": "missing-becomes-zero",
+   "line": 1867,
+   "span": [
+    76147,
+    76153
+   ],
+   "old": "np.nan",
+   "new": "0.0",
+   "function": "angle_to_direction",
+   "first": 1820,
+   "file": "src/metpy/calc/tools.py",
+   "id": "F-9e38bbb6",
+   "status": "missed",
+   "effect": {
+    "status": "changes the result",
+    "differs": 12,
+    "tried": 143,
+    "example": {
+     "input": "'input_angle' multiplied by -1",
+     "group": "negative",
+     "arguments": [
+      "input_angle=-22.5 degree",
+      "full=False",
+      "level=3"
+     ],
+     "symptom": "the result has a different type",
+     "correct": "UND",
+     "faulty": "N",
+     "series": null
+    }
+   }
+  }
+ ]
+}

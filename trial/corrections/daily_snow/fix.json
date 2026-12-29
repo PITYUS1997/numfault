@@ -1,0 +1,21 @@
+{
+ "decision": {
+  "verdict": "error",
+  "evidence": "fully_covered_nrel raises TypeError (Day / Timedelta) on a daily index with the installed pandas 3.1.2, so it returns no result. The docstring accepts 'Snowfall in each time period' with no restriction to sub-daily steps, and defines threshold_snowfall as a rate in cm/hr; the code itself divides snowfall by the step length in hours to obtain that rate (also for irregular and sub-hourly data, see tests/test_snow.py). Nothing in comments, docs or tests says daily data is rejected on purpose. The crash comes from converting a Day offset by dividing it by a Timedelta, which pandas 3 no longer supports because Day is not a fixed-length Tick there (the latter is library knowledge, consistent with the traceback).",
+  "source": "pvlib/snow.py fully_covered_nrel docstring and body; traceback from tests/test_q_daily_snow.py; pandas 3.1.2"
+ },
+ "changed": [
+  "pvlib/snow.py"
+ ],
+ "check": {
+  "sound": true,
+  "reasons": [],
+  "tests": {
+   "tests/test_q_daily_snow.py::test_daily_snowfall_matches_its_hourly_rate": {
+    "fails_before": true,
+    "passes_after": true
+   }
+  },
+  "full_suite_passes": true
+ }
+}

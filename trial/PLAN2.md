@@ -1,0 +1,2 @@
+# Second round (written after round 1 was scored, before any round 2 run)
+Round 1 had one run per module. Round 2 repeats the three pvlib modules and the MetPy module that have hidden faults, with the same task, guide, split, model and limits: pvlib clearsky, irradiance, singlediode (K and N) and metpy-tools (N; K already has two runs). Both rounds are reported, whatever the result. Scored by score2.py's rules.

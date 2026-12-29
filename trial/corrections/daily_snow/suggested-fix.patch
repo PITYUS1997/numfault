@@ -1,0 +1,15 @@
+--- a/pvlib/snow.py
++++ b/pvlib/snow.py
+@@ -66,7 +66,11 @@
+     # otherwise the first snowfall value is ignored
+     freq = _pandas_infer_freq_BaseOffset_transition_handler(snowfall.index)
+     if freq is not None:
+-        timedelta = pd.tseries.frequencies.to_offset(freq) / pd.Timedelta('1h')
++        offset = pd.tseries.frequencies.to_offset(freq)
++        # pandas >= 3.0 no longer treats Day as a fixed-length (Tick) offset
++        if isinstance(offset, pd.offsets.Day):
++            offset = pd.Timedelta(days=offset.n)
++        timedelta = offset / pd.Timedelta('1h')
+         hourly_snow_rate.iloc[0] = snowfall.iloc[0] / timedelta
+     else:  # can't infer frequency from index
+         hourly_snow_rate.iloc[0] = 0  # replaces NaN

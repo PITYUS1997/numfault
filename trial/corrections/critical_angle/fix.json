@@ -1,0 +1,21 @@
+{
+ "decision": {
+  "verdict": "error",
+  "evidence": "critical_angle sorts with np.argsort(pressure[::-1]): indices computed on the reversed array are applied to the unreversed one. This gives surface-first order only when the input is already monotonic in pressure; for shuffled levels u[0], v[0] are not the surface wind, so the angle changes (48.3 vs 147.8 deg). The function sorts its inputs and its docstring states no ordering requirement and defines the angle from the 10 m (surface) inflow. metpy.calc.tools sorts to surface-first with np.argsort(pressure)[::-1]. No comment or test documents the current expression as intentional.",
+  "source": "src/metpy/calc/indices.py (critical_angle docstring and code); src/metpy/calc/tools.py (_get_bound_pressure_height, np.argsort(pressure)[::-1]); tests/calc/test_q_critical_angle.py"
+ },
+ "changed": [
+  "src/metpy/calc/indices.py"
+ ],
+ "check": {
+  "sound": true,
+  "reasons": [],
+  "tests": {
+   "tests/calc/test_q_critical_angle.py::test_level_order_does_not_matter": {
+    "fails_before": true,
+    "passes_after": true
+   }
+  },
+  "full_suite_passes": true
+ }
+}

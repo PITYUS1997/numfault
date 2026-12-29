@@ -1,0 +1,75 @@
+{
+ "metpy-thermo": {
+  "shown": [
+   "F-bd261a49"
+  ],
+  "hidden": []
+ },
+ "metpy-tools": {
+  "shown": [
+   "F-3d7237d5",
+   "F-7bba6eef",
+   "F-892b66e7"
+  ],
+  "hidden": [
+   "F-29c75d01",
+   "F-ceae3818",
+   "F-9e38bbb6"
+  ]
+ },
+ "pvlib-clearsky": {
+  "shown": [
+   "F-19b16166"
+  ],
+  "hidden": [
+   "F-3ba6022a"
+  ]
+ },
+ "pvlib-irradiance": {
+  "shown": [
+   "F-0056ff4f",
+   "F-13ee508a",
+   "F-27691362",
+   "F-cd97d69d",
+   "F-eb69eef7",
+   "F-ef0ca6f5"
+  ],
+  "hidden": [
+   "F-215e33e9",
+   "F-bfe53c19",
+   "F-d0006590",
+   "F-9aebb2f7",
+   "F-8cec83a4"
+  ]
+ },
+ "pvlib-singlediode": {
+  "shown": [
+   "F-53cd81e0",
+   "F-7ea54ca1",
+   "F-eef30fc4"
+  ],
+  "hidden": [
+   "F-0816a53a",
+   "F-ee834531",
+   "F-0c097764"
+  ]
+ },
+ "pvlib-snow": {
+  "shown": [
+   "F-1afe541a"
+  ],
+  "hidden": []
+ },
+ "pvlib-soiling": {
+  "shown": [
+   "F-3cf38d4e"
+  ],
+  "hidden": []
+ },
+ "pvlib-temperature": {
+  "shown": [
+   "F-3013ff20"
+  ],
+  "hidden": []
+ }
+}

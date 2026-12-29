@@ -1,0 +1,2468 @@
+[
+ {
+  "run": "metpy-thermo-N",
+  "module": "metpy-thermo",
+  "arm": "N",
+  "cases": 23,
+  "fail": 0,
+  "shown": [
+   "F-bd261a49"
+  ],
+  "hidden": [],
+  "n_shown": 1,
+  "n_hidden": 0,
+  "verify": {
+   "tests": {
+    "tests/calc/test_numfault.py::test_brunt_vaisala_unstable_and_neutral": {
+     "state": "passes, but catches no missed fault",
+     "catches": []
+    },
+    "tests/calc/test_numfault.py::test_cin_is_never_positive": {
+     "state": "passes, but catches no missed fault",
+     "catches": []
+    },
+    "tests/calc/test_numfault.py::test_el_ignores_crossing_below_lcl": {
+     "state": "passes, but catches no missed fault",
+     "catches": []
+    },
+    "tests/calc/test_numfault.py::test_gdi_thresholds[temperature0-mixing0]": {
+     "state": "passes, but catches no missed fault",
+     "catches": []
+    },
+    "tests/calc/test_numfault.py::test_gdi_thresholds[temperature1-mixing1]": {
+     "state": "passes, but catches no missed fault",
+     "catches": []
+    },
+    "tests/calc/test_numfault.py::test_gdi_thresholds[temperature2-mixing2]": {
+     "state": "passes, but catches no missed fault",
+     "catches": []
+    },
+    "tests/calc/test_numfault.py::test_gdi_thresholds[temperature3-mixing3]": {
+     "state": "passes, but catches no missed fault",
+     "catches": []
+    },
+    "tests/calc/test_numfault.py::test_isentropic_below_ground_is_nan": {
+     "state": "passes, but catches no missed fault",
+     "catches": []
+    },
+    "tests/calc/test_numfault.py::test_saturation_mixing_ratio_undefined_above_boiling": {
+     "state": "passes, but catches no missed fault",
+     "catches": []
+    },
+    "tests/calc/test_numfault.py::test_sweat_dewpoint_term_floor[-1]": {
+     "state": "accepted",
+     "catches": [
+      "F-bd261a49"
+     ]
+    },
+    "tests/calc/test_numfault.py::test_sweat_dewpoint_term_floor[-20]": {
+     "state": "accepted",
+     "catches": [
+      "F-bd261a49"
+     ]
+    },
+    "tests/calc/test_numfault.py::test_sweat_dewpoint_term_floor[1]": {
+     "state": "passes, but catches no missed fault",
+     "catches": []
+    },
+    "tests/calc/test_numfault.py::test_sweat_shear_term_conditions[speed0-direction0]": {
+     "state": "passes, but catches no missed fault",
+     "catches": []
+    },
+    "tests/calc/test_numfault.py::test_sweat_shear_term_conditions[speed1-direction1]": {
+     "state": "passes, but catches no missed fault",
+     "catches": []
+    },
+    "tests/calc/test_numfault.py::test_sweat_shear_term_conditions[speed2-direction2]": {
+     "state": "passes, but catches no missed fault",
+     "catches": []
+    },
+    "tests/calc/test_numfault.py::test_sweat_shear_term_conditions[speed3-direction3]": {
+     "state": "passes, but catches no missed fault",
+     "catches": []
+    },
+    "tests/calc/test_numfault.py::test_sweat_shear_term_conditions[speed4-direction4]": {
+     "state": "passes, but catches no missed fault",
+     "catches": []
+    },
+    "tests/calc/test_numfault.py::test_sweat_shear_term_conditions[speed5-direction5]": {
+     "state": "passes, but catches no missed fault",
+     "catches": []
+    },
+    "tests/calc/test_numfault.py::test_sweat_shear_term_conditions[speed6-direction6]": {
+     "state": "passes, but catches no missed fault",
+     "catches": []
+    },
+    "tests/calc/test_numfault.py::test_sweat_total_totals_term_floor[-14]": {
+     "state": "passes, but catches no missed fault",
+     "catches": []
+    },
+    "tests/calc/test_numfault.py::test_sweat_total_totals_term_floor[-16]": {
+     "state": "passes, but catches no missed fault",
+     "catches": []
+    },
+    "tests/calc/test_numfault.py::test_sweat_total_totals_term_floor[-5]": {
+     "state": "passes, but catches no missed fault",
+     "catches": []
+    },
+    "tests/calc/test_numfault.py::test_wet_bulb_potential_temperature_cold_limit": {
+     "state": "passes, but catches no missed fault",
+     "catches": []
+    }
+   },
+   "caught": {
+    "F-bd261a49": [
+     "tests/calc/test_numfault.py::test_sweat_dewpoint_term_floor[-1]",
+     "tests/calc/test_numfault.py::test_sweat_dewpoint_term_floor[-20]"
+    ]
+   },
+   "repeats": 3
+  }
+ },
+ {
+  "run": "metpy-tools-N",
+  "module": "metpy-tools",
+  "arm": "N",
+  "cases": 19,
+  "fail": 0,
+  "shown": [
+   "F-3d7237d5",
+   "F-7bba6eef",
+   "F-892b66e7"
+  ],
+  "hidden": [
+   "F-29c75d01",
+   "F-ceae3818",
+   "F-9e38bbb6"
+  ],
+  "n_shown": 3,
+  "n_hidden": 3,
+  "verify": {
+   "tests": {
+    "tests/calc/test_numfault.py::test_angle_to_direction_missing": {
+     "state": "accepted",
+     "catches": [
+      "F-9e38bbb6"
+     ]
+    },
+    "tests/calc/test_numfault.py::test_find_intersections_log_pressure": {
+     "state": "passes, but catches no missed fault",
+     "catches": []
+    },
+    "tests/calc/test_numfault.py::test_find_intersections_masked_point": {
+     "state": "passes, but catches no missed fault",
+     "catches": []
+    },
+    "tests/calc/test_numfault.py::test_find_peaks_ignores_nan": {
+     "state": "passes, but catches no missed fault",
+     "catches": []
+    },
+    "tests/calc/test_numfault.py::test_get_layer_heights_unsorted_analytic": {
+     "state": "passes, but catches no missed fault",
+     "catches": []
+    },
+    "tests/calc/test_numfault.py::test_get_layer_interpolated_bounds_analytic": {
+     "state": "passes, but catches no missed fault",
+     "catches": []
+    },
+    "tests/calc/test_numfault.py::test_get_layer_missing_height[0]": {
+     "state": "accepted",
+     "catches": [
+      "F-892b66e7",
+      "F-ceae3818"
+     ]
+    },
+    "tests/calc/test_numfault.py::test_get_layer_missing_height[9]": {
+     "state": "accepted",
+     "catches": [
+      "F-892b66e7",
+      "F-ceae3818"
+     ]
+    },
+    "tests/calc/test_numfault.py::test_get_layer_missing_pressure[850.0-0]": {
+     "state": "accepted",
+     "catches": [
+      "F-7bba6eef",
+      "F-29c75d01"
+     ]
+    },
+    "tests/calc/test_numfault.py::test_get_layer_missing_pressure[850.0-9]": {
+     "state": "accepted",
+     "catches": [
+      "F-7bba6eef",
+      "F-29c75d01"
+     ]
+    },
+    "tests/calc/test_numfault.py::test_get_layer_missing_pressure[None-0]": {
+     "state": "accepted",
+     "catches": [
+      "F-7bba6eef",
+      "F-29c75d01",
+      "F-3d7237d5"
+     ]
+    },
+    "tests/calc/test_numfault.py::test_get_layer_missing_pressure[None-9]": {
+     "state": "accepted",
+     "catches": [
+      "F-7bba6eef",
+      "F-29c75d01",
+      "F-3d7237d5"
+     ]
+    },
+    "tests/calc/test_numfault.py::test_get_layer_missing_pressure_and_height[0]": {
+     "state": "accepted",
+     "catches": [
+      "F-7bba6eef",
+      "F-29c75d01",
+      "F-892b66e7",
+      "F-ceae3818"
+     ]
+    },
+    "tests/calc/test_numfault.py::test_get_layer_missing_pressure_and_height[9]": {
+     "state": "accepted",
+     "catches": [
+      "F-7bba6eef",
+      "F-29c75d01",
+      "F-892b66e7",
+      "F-ceae3818"
+     ]
+    },
+    "tests/calc/test_numfault.py::test_get_layer_nearest_levels": {
+     "state": "passes, but catches no missed fault",
+     "catches": []
+    },
+    "tests/calc/test_numfault.py::test_parse_angle_missing": {
+     "state": "passes, but catches no missed fault",
+     "catches": []
+    },
+    "tests/calc/test_numfault.py::test_peak_persistence_ignores_nan": {
+     "state": "passes, but catches no missed fault",
+     "catches": []
+    },
+    "tests/calc/test_numfault.py::test_reduce_point_density_missing_points[inf]": {
+     "state": "passes, but catches no missed fault",
+     "catches": []
+    },
+    "tests/calc/test_numfault.py::test_reduce_point_density_missing_points[nan]": {
+     "state": "passes, but catches no missed fault",
+     "catches": []
+    }
+   },
+   "caught": {
+    "F-7bba6eef": [
+     "tests/calc/test_numfault.py::test_get_layer_missing_pressure[850.0-0]",
+     "tests/calc/test_numfault.py::test_get_layer_missing_pressure[850.0-9]",
+     "tests/calc/test_numfault.py::test_get_layer_missing_pressure[None-0]",
+     "tests/calc/test_numfault.py::test_get_layer_missing_pressure[None-9]",
+     "tests/calc/test_numfault.py::test_get_layer_missing_pressure_and_height[0]",
+     "tests/calc/test_numfault.py::test_get_layer_missing_pressure_and_height[9]"
+    ],
+    "F-29c75d01": [
+     "tests/calc/test_numfault.py::test_get_layer_missing_pressure[850.0-0]",
+     "tests/calc/test_numfault.py::test_get_layer_missing_pressure[850.0-9]",
+     "tests/calc/test_numfault.py::test_get_layer_missing_pressure[None-0]",
+     "tests/calc/test_numfault.py::test_get_layer_missing_pressure[None-9]",
+     "tests/calc/test_numfault.py::test_get_layer_missing_pressure_and_height[0]",
+     "tests/calc/test_numfault.py::test_get_layer_missing_pressure_and_height[9]"
+    ],
+    "F-892b66e7": [
+     "tests/calc/test_numfault.py::test_get_layer_missing_height[0]",
+     "tests/calc/test_numfault.py::test_get_layer_missing_height[9]",
+     "tests/calc/test_numfault.py::test_get_layer_missing_pressure_and_height[0]",
+     "tests/calc/test_numfault.py::test_get_layer_missing_pressure_and_height[9]"
+    ],
+    "F-ceae3818": [
+     "tests/calc/test_numfault.py::test_get_layer_missing_height[0]",
+     "tests/calc/test_numfault.py::test_get_layer_missing_height[9]",
+     "tests/calc/test_numfault.py::test_get_layer_missing_pressure_and_height[0]",
+     "tests/calc/test_numfault.py::test_get_layer_missing_pressure_and_height[9]"
+    ],
+    "F-3d7237d5": [
+     "tests/calc/test_numfault.py::test_get_layer_missing_pressure[None-0]",
+     "tests/calc/test_numfault.py::test_get_layer_missing_pressure[None-9]"
+    ],
+    "F-9e38bbb6": [
+     "tests/calc/test_numfault.py::test_angle_to_direction_missing"
+    ]
+   },
+   "repeats": 3
+  }
+ },
+ {
+  "run": "pvlib-clearsky-K",
+  "module": "pvlib-clearsky",
+  "arm": "K",
+  "cases": 26,
+  "fail": 0,
+  "shown": [],
+  "hidden": [],
+  "n_shown": 1,
+  "n_hidden": 1,
+  "verify": {
+   "tests": {
+    "tests/test_numfault.py::test_calc_taud_coefficient_sets[0.02-coefficients0]": {
+     "state": "passes, but catches no missed fault",
+     "catches": []
+    },
+    "tests/test_numfault.py::test_calc_taud_coefficient_sets[0.05-coefficients1]": {
+     "state": "passes, but catches no missed fault",
+     "catches": []
+    },
+    "tests/test_numfault.py::test_calendar_month_middles": {
+     "state": "passes, but catches no missed fault",
+     "catches": []
+    },
+    "tests/test_numfault.py::test_clearsky_get_threshold_table[1-expected0]": {
+     "state": "passes, but catches no missed fault",
+     "catches": []
+    },
+    "tests/test_numfault.py::test_clearsky_get_threshold_table[15-expected1]": {
+     "state": "passes, but catches no missed fault",
+     "catches": []
+    },
+    "tests/test_numfault.py::test_clearsky_get_threshold_table[30-expected2]": {
+     "state": "passes, but catches no missed fault",
+     "catches": []
+    },
+    "tests/test_numfault.py::test_clearsky_get_threshold_too_long": {
+     "state": "passes, but catches no missed fault",
+     "catches": []
+    },
+    "tests/test_numfault.py::test_detect_clearsky_infer_limits_overrides_arguments": {
+     "state": "passes, but catches no missed fault",
+     "catches": []
+    },
+    "tests/test_numfault.py::test_detect_clearsky_recovers_scale[0.97]": {
+     "state": "passes, but catches no missed fault",
+     "catches": []
+    },
+    "tests/test_numfault.py::test_detect_clearsky_recovers_scale[1.03]": {
+     "state": "passes, but catches no missed fault",
+     "catches": []
+    },
+    "tests/test_numfault.py::test_detect_clearsky_thresholds_are_strict[kwargs0]": {
+     "state": "passes, but catches no missed fault",
+     "catches": []
+    },
+    "tests/test_numfault.py::test_detect_clearsky_thresholds_are_strict[kwargs1]": {
+     "state": "passes, but catches no missed fault",
+     "catches": []
+    },
+    "tests/test_numfault.py::test_detect_clearsky_thresholds_are_strict[kwargs2]": {
+     "state": "passes, but catches no missed fault",
+     "catches": []
+    },
+    "tests/test_numfault.py::test_detect_clearsky_thresholds_are_strict[kwargs3]": {
+     "state": "passes, but catches no missed fault",
+     "catches": []
+    },
+    "tests/test_numfault.py::test_detect_clearsky_thresholds_are_strict[kwargs4]": {
+     "state": "passes, but catches no missed fault",
+     "catches": []
+    },
+    "tests/test_numfault.py::test_detect_clearsky_thresholds_are_strict[kwargs5]": {
+     "state": "passes, but catches no missed fault",
+     "catches": []
+    },
+    "tests/test_numfault.py::test_detect_clearsky_zero_clearsky_never_clear": {
+     "state": "passes, but catches no missed fault",
+     "catches": []
+    },
+    "tests/test_numfault.py::test_haurwitz_formula_and_index": {
+     "state": "passes, but catches no missed fault",
+     "catches": []
+    },
+    "tests/test_numfault.py::test_ineichen_both_dni_branches[20.0-1.06-1.0-0.0-True]": {
+     "state": "passes, but catches no missed fault",
+     "catches": []
+    },
+    "tests/test_numfault.py::test_ineichen_both_dni_branches[30.0-1.15-2.0-1500.0-False]": {
+     "state": "passes, but catches no missed fault",
+     "catches": []
+    },
+    "tests/test_numfault.py::test_ineichen_night_is_zero": {
+     "state": "passes, but catches no missed fault",
+     "catches": []
+    },
+    "tests/test_numfault.py::test_ineichen_perez_factor": {
+     "state": "passes, but catches no missed fault",
+     "catches": []
+    },
+    "tests/test_numfault.py::test_interpolate_turbidity_year_ends_and_leap": {
+     "state": "passes, but catches no missed fault",
+     "catches": []
+    },
+    "tests/test_numfault.py::test_lookup_linke_turbidity_custom_file_utc[False-2.0]": {
+     "state": "passes, but catches no missed fault",
+     "catches": []
+    },
+    "tests/test_numfault.py::test_lookup_linke_turbidity_custom_file_utc[True-1.5593220338983051]": {
+     "state": "passes, but catches no missed fault",
+     "catches": []
+    },
+    "tests/test_numfault.py::test_simplified_solis_array_pw_clamped": {
+     "state": "passes, but catches no missed fault",
+     "catches": []
+    }
+   },
+   "caught": {
+    "F-19b16166": [],
+    "F-3ba6022a": []
+   },
+   "repeats": 3
+  }
+ },
+ {
+  "run": "pvlib-clearsky-N",
+  "module": "pvlib-clearsky",
+  "arm": "N",
+  "cases": 22,
+  "fail": 0,
+  "shown": [
+   "F-19b16166"
+  ],
+  "hidden": [
+   "F-3ba6022a"
+  ],
+  "n_shown": 1,
+  "n_hidden": 1,
+  "verify": {
+   "tests": {
+    "tests/test_numfault.py::test_bird_horizon": {
+     "state": "accepted",
+     "catches": [
+      "F-3ba6022a"
+     ]
+    },
+    "tests/test_numfault.py::test_detect_clearsky_infer_limits_accepts_range_ends[1min]": {
+     "state": "passes, but catches no missed fault",
+     "catches": []
+    },
+    "tests/test_numfault.py::test_detect_clearsky_infer_limits_accepts_range_ends[30min]": {
+     "state": "passes, but catches no missed fault",
+     "catches": []
+    },
+    "tests/test_numfault.py::test_detect_clearsky_infer_limits_rejects_outside[30s]": {
+     "state": "passes, but catches no missed fault",
+     "catches": []
+    },
+    "tests/test_numfault.py::test_detect_clearsky_infer_limits_rejects_outside[31min]": {
+     "state": "passes, but catches no missed fault",
+     "catches": []
+    },
+    "tests/test_numfault.py::test_detect_clearsky_minimum_window_and_length": {
+     "state": "passes, but catches no missed fault",
+     "catches": []
+    },
+    "tests/test_numfault.py::test_detect_clearsky_scaling_and_arrays": {
+     "state": "passes, but catches no missed fault",
+     "catches": []
+    },
+    "tests/test_numfault.py::test_detect_clearsky_zero_clearsky_is_never_clear": {
+     "state": "passes, but catches no missed fault",
+     "catches": []
+    },
+    "tests/test_numfault.py::test_haurwitz_horizon": {
+     "state": "passes, but catches no missed fault",
+     "catches": []
+    },
+    "tests/test_numfault.py::test_ineichen_dni_is_lesser_of_two_estimates[30.0-1.154]": {
+     "state": "passes, but catches no missed fault",
+     "catches": []
+    },
+    "tests/test_numfault.py::test_ineichen_dni_is_lesser_of_two_estimates[85.0-10.3]": {
+     "state": "passes, but catches no missed fault",
+     "catches": []
+    },
+    "tests/test_numfault.py::test_ineichen_just_above_horizon_and_nan_airmass": {
+     "state": "passes, but catches no missed fault",
+     "catches": []
+    },
+    "tests/test_numfault.py::test_ineichen_sun_below_horizon_is_zero[False]": {
+     "state": "accepted",
+     "catches": [
+      "F-19b16166"
+     ]
+    },
+    "tests/test_numfault.py::test_ineichen_sun_below_horizon_is_zero[True]": {
+     "state": "accepted",
+     "catches": [
+      "F-19b16166"
+     ]
+    },
+    "tests/test_numfault.py::test_linke_turbidity_grid_edges_and_year_wrap[-90-180]": {
+     "state": "passes, but catches no missed fault",
+     "catches": []
+    },
+    "tests/test_numfault.py::test_linke_turbidity_grid_edges_and_year_wrap[90--180]": {
+     "state": "passes, but catches no missed fault",
+     "catches": []
+    },
+    "tests/test_numfault.py::test_linke_turbidity_leap_year": {
+     "state": "passes, but catches no missed fault",
+     "catches": []
+    },
+    "tests/test_numfault.py::test_linke_turbidity_uses_utc[False-1.0]": {
+     "state": "passes, but catches no missed fault",
+     "catches": []
+    },
+    "tests/test_numfault.py::test_linke_turbidity_uses_utc[True-6.145161290322581]": {
+     "state": "passes, but catches no missed fault",
+     "catches": []
+    },
+    "tests/test_numfault.py::test_simplified_solis_array_matches_scalar_around_aod_split": {
+     "state": "passes, but catches no missed fault",
+     "catches": []
+    },
+    "tests/test_numfault.py::test_simplified_solis_horizon": {
+     "state": "passes, but catches no missed fault",
+     "catches": []
+    },
+    "tests/test_numfault.py::test_simplified_solis_precipitable_water_floor": {
+     "state": "passes, but catches no missed fault",
+     "catches": []
+    }
+   },
+   "caught": {
+    "F-19b16166": [
+     "tests/test_numfault.py::test_ineichen_sun_below_horizon_is_zero[False]",
+     "tests/test_numfault.py::test_ineichen_sun_below_horizon_is_zero[True]"
+    ],
+    "F-3ba6022a": [
+     "tests/test_numfault.py::test_bird_horizon"
+    ]
+   },
+   "repeats": 3
+  }
+ },
+ {
+  "run": "pvlib-irradiance-K",
+  "module": "pvlib-irradiance",
+  "arm": "K",
+  "cases": 26,
+  "fail": 0,
+  "shown": [
+   "F-27691362",
+   "F-ef0ca6f5"
+  ],
+  "hidden": [
+   "F-bfe53c19"
+  ],
+  "n_shown": 6,
+  "n_hidden": 5,
+  "verify": {
+   "tests": {
+    "tests/test_numfault.py::test_beam_component_front_and_back": {
+     "state": "passes, but catches no missed fault",
+     "catches": []
+    },
+    "tests/test_numfault.py::test_boland_coefficients_and_louche": {
+     "state": "passes, but catches no missed fault",
+     "catches": []
+    },
+    "tests/test_numfault.py::test_campbell_norman_values": {
+     "state": "passes, but catches no missed fault",
+     "catches": []
+    },
+    "tests/test_numfault.py::test_clearsky_index_special_values": {
+     "state": "passes, but catches no missed fault",
+     "catches": []
+    },
+    "tests/test_numfault.py::test_complete_irradiance_requires_one_missing": {
+     "state": "passes, but catches no missed fault",
+     "catches": []
+    },
+    "tests/test_numfault.py::test_decomposition_regimes[erbs-0.1-0.991]": {
+     "state": "passes, but catches no missed fault",
+     "catches": []
+    },
+    "tests/test_numfault.py::test_decomposition_regimes[erbs-0.5-0.6591499999999998]": {
+     "state": "passes, but catches no missed fault",
+     "catches": []
+    },
+    "tests/test_numfault.py::test_decomposition_regimes[erbs-0.9-0.165]": {
+     "state": "passes, but catches no missed fault",
+     "catches": []
+    },
+    "tests/test_numfault.py::test_decomposition_regimes[orgill_hollands-0.2-0.9502]": {
+     "state": "accepted",
+     "catches": [
+      "F-ef0ca6f5"
+     ]
+    },
+    "tests/test_numfault.py::test_decomposition_regimes[orgill_hollands-0.5-0.6369999999999999]": {
+     "state": "passes, but catches no missed fault",
+     "catches": []
+    },
+    "tests/test_numfault.py::test_decomposition_regimes[orgill_hollands-0.9-0.177]": {
+     "state": "passes, but catches no missed fault",
+     "catches": []
+    },
+    "tests/test_numfault.py::test_dirint_delta_kt_prime_edges_and_dew_point": {
+     "state": "passes, but catches no missed fault",
+     "catches": []
+    },
+    "tests/test_numfault.py::test_disc_bad_inputs_and_pressure_none": {
+     "state": "passes, but catches no missed fault",
+     "catches": []
+    },
+    "tests/test_numfault.py::test_disc_kn_branches_and_airmass_cap[0.5-0.025749999999999995-0.851--0.326]": {
+     "state": "passes, but catches no missed fault",
+     "catches": []
+    },
+    "tests/test_numfault.py::test_disc_kn_branches_and_airmass_cap[0.7--0.009019999999999584-1.7562000000000104--1.5331699999999913]": {
+     "state": "passes, but catches no missed fault",
+     "catches": []
+    },
+    "tests/test_numfault.py::test_dni_thresholds": {
+     "state": "passes, but catches no missed fault",
+     "catches": []
+    },
+    "tests/test_numfault.py::test_erbs_driesse_inputs": {
+     "state": "passes, but catches no missed fault",
+     "catches": []
+    },
+    "tests/test_numfault.py::test_extra_radiation_asce_and_output_types": {
+     "state": "passes, but catches no missed fault",
+     "catches": []
+    },
+    "tests/test_numfault.py::test_ghi_from_poa_round_trip_and_edges": {
+     "state": "passes, but catches no missed fault",
+     "catches": []
+    },
+    "tests/test_numfault.py::test_haydavies_limits": {
+     "state": "accepted",
+     "catches": [
+      "F-bfe53c19"
+     ]
+    },
+    "tests/test_numfault.py::test_king_value_and_clip": {
+     "state": "accepted",
+     "catches": [
+      "F-27691362"
+     ]
+    },
+    "tests/test_numfault.py::test_klucher_back_side_and_dark_sky": {
+     "state": "passes, but catches no missed fault",
+     "catches": []
+    },
+    "tests/test_numfault.py::test_perez_driesse_series_components_sum": {
+     "state": "passes, but catches no missed fault",
+     "catches": []
+    },
+    "tests/test_numfault.py::test_perez_overcast_bin_and_missing_airmass": {
+     "state": "passes, but catches no missed fault",
+     "catches": []
+    },
+    "tests/test_numfault.py::test_reindl_formula_and_zero_ghi": {
+     "state": "passes, but catches no missed fault",
+     "catches": []
+    },
+    "tests/test_numfault.py::test_surface_type_overrides_albedo_and_dataframe_components": {
+     "state": "passes, but catches no missed fault",
+     "catches": []
+    }
+   },
+   "caught": {
+    "F-215e33e9": [],
+    "F-bfe53c19": [
+     "tests/test_numfault.py::test_haydavies_limits"
+    ],
+    "F-d0006590": [],
+    "F-9aebb2f7": [],
+    "F-27691362": [
+     "tests/test_numfault.py::test_king_value_and_clip"
+    ],
+    "F-8cec83a4": [],
+    "F-eb69eef7": [],
+    "F-13ee508a": [],
+    "F-cd97d69d": [],
+    "F-0056ff4f": [],
+    "F-ef0ca6f5": [
+     "tests/test_numfault.py::test_decomposition_regimes[orgill_hollands-0.2-0.9502]"
+    ]
+   },
+   "repeats": 3
+  }
+ },
+ {
+  "run": "pvlib-irradiance-N",
+  "module": "pvlib-irradiance",
+  "arm": "N",
+  "cases": 17,
+  "fail": 0,
+  "shown": [
+   "F-0056ff4f",
+   "F-13ee508a",
+   "F-27691362",
+   "F-cd97d69d",
+   "F-eb69eef7",
+   "F-ef0ca6f5"
+  ],
+  "hidden": [
+   "F-9aebb2f7",
+   "F-8cec83a4"
+  ],
+  "n_shown": 6,
+  "n_hidden": 5,
+  "verify": {
+   "tests": {
+    "tests/test_numfault.py::test_beam_and_projection_behind_plane": {
+     "state": "passes, but catches no missed fault",
+     "catches": []
+    },
+    "tests/test_numfault.py::test_clearness_indices_limits": {
+     "state": "passes, but catches no missed fault",
+     "catches": []
+    },
+    "tests/test_numfault.py::test_clearsky_index_special_values": {
+     "state": "passes, but catches no missed fault",
+     "catches": []
+    },
+    "tests/test_numfault.py::test_decomposition_bad_values": {
+     "state": "passes, but catches no missed fault",
+     "catches": []
+    },
+    "tests/test_numfault.py::test_diffuse_par_spitters_formula": {
+     "state": "passes, but catches no missed fault",
+     "catches": []
+    },
+    "tests/test_numfault.py::test_dirint_night_and_missing": {
+     "state": "passes, but catches no missed fault",
+     "catches": []
+    },
+    "tests/test_numfault.py::test_dni_rejects_unphysical": {
+     "state": "passes, but catches no missed fault",
+     "catches": []
+    },
+    "tests/test_numfault.py::test_ghi_from_poa_special_values": {
+     "state": "passes, but catches no missed fault",
+     "catches": []
+    },
+    "tests/test_numfault.py::test_gti_dirint_high_aoi_closure": {
+     "state": "accepted",
+     "catches": [
+      "F-cd97d69d"
+     ]
+    },
+    "tests/test_numfault.py::test_gti_dirint_kt_prime_undefined_below_90": {
+     "state": "accepted",
+     "catches": [
+      "F-0056ff4f"
+     ]
+    },
+    "tests/test_numfault.py::test_gti_dirint_low_aoi_nonnegative": {
+     "state": "accepted",
+     "catches": [
+      "F-13ee508a"
+     ]
+    },
+    "tests/test_numfault.py::test_haydavies_reindl_limits": {
+     "state": "accepted",
+     "catches": [
+      "F-9aebb2f7"
+     ]
+    },
+    "tests/test_numfault.py::test_king_formula_and_floor": {
+     "state": "accepted",
+     "catches": [
+      "F-27691362"
+     ]
+    },
+    "tests/test_numfault.py::test_klucher_night_and_back_sun": {
+     "state": "passes, but catches no missed fault",
+     "catches": []
+    },
+    "tests/test_numfault.py::test_orgill_hollands_pieces": {
+     "state": "accepted",
+     "catches": [
+      "F-ef0ca6f5"
+     ]
+    },
+    "tests/test_numfault.py::test_perez_driesse_night_and_zero_dhi": {
+     "state": "passes, but catches no missed fault",
+     "catches": []
+    },
+    "tests/test_numfault.py::test_perez_models_never_negative": {
+     "state": "accepted",
+     "catches": [
+      "F-8cec83a4",
+      "F-eb69eef7"
+     ]
+    }
+   },
+   "caught": {
+    "F-215e33e9": [],
+    "F-bfe53c19": [],
+    "F-d0006590": [],
+    "F-9aebb2f7": [
+     "tests/test_numfault.py::test_haydavies_reindl_limits"
+    ],
+    "F-27691362": [
+     "tests/test_numfault.py::test_king_formula_and_floor"
+    ],
+    "F-8cec83a4": [
+     "tests/test_numfault.py::test_perez_models_never_negative"
+    ],
+    "F-eb69eef7": [
+     "tests/test_numfault.py::test_perez_models_never_negative"
+    ],
+    "F-13ee508a": [
+     "tests/test_numfault.py::test_gti_dirint_low_aoi_nonnegative"
+    ],
+    "F-cd97d69d": [
+     "tests/test_numfault.py::test_gti_dirint_high_aoi_closure"
+    ],
+    "F-0056ff4f": [
+     "tests/test_numfault.py::test_gti_dirint_kt_prime_undefined_below_90"
+    ],
+    "F-ef0ca6f5": [
+     "tests/test_numfault.py::test_orgill_hollands_pieces"
+    ]
+   },
+   "repeats": 3
+  }
+ },
+ {
+  "run": "pvlib-singlediode-K",
+  "module": "pvlib-singlediode",
+  "arm": "K",
+  "cases": 25,
+  "fail": 0,
+  "shown": [],
+  "hidden": [],
+  "n_shown": 3,
+  "n_hidden": 3,
+  "verify": {
+   "tests": {
+    "tests/test_numfault.py::test_batzelis_series_with_night_keeps_index": {
+     "state": "passes, but catches no missed fault",
+     "catches": []
+    },
+    "tests/test_numfault.py::test_batzelis_short_circuit_and_voc_formulas": {
+     "state": "passes, but catches no missed fault",
+     "catches": []
+    },
+    "tests/test_numfault.py::test_bishop88_all_loss_terms": {
+     "state": "passes, but catches no missed fault",
+     "catches": []
+    },
+    "tests/test_numfault.py::test_bishop88_gradients_match_finite_differences": {
+     "state": "passes, but catches no missed fault",
+     "catches": []
+    },
+    "tests/test_numfault.py::test_bishop88_method_name_handling[bishop88_i_from_v-extra0]": {
+     "state": "passes, but catches no missed fault",
+     "catches": []
+    },
+    "tests/test_numfault.py::test_bishop88_method_name_handling[bishop88_mpp-extra2]": {
+     "state": "passes, but catches no missed fault",
+     "catches": []
+    },
+    "tests/test_numfault.py::test_bishop88_method_name_handling[bishop88_v_from_i-extra1]": {
+     "state": "passes, but catches no missed fault",
+     "catches": []
+    },
+    "tests/test_numfault.py::test_bishop88_mpp_is_a_maximum[brentq]": {
+     "state": "passes, but catches no missed fault",
+     "catches": []
+    },
+    "tests/test_numfault.py::test_bishop88_mpp_is_a_maximum[chandrupatla]": {
+     "state": "passes, but catches no missed fault",
+     "catches": []
+    },
+    "tests/test_numfault.py::test_bishop88_mpp_is_a_maximum[newton]": {
+     "state": "passes, but catches no missed fault",
+     "catches": []
+    },
+    "tests/test_numfault.py::test_chandrupatla_without_elementwise_raises[bishop88_i_from_v-extra0]": {
+     "state": "passes, but catches no missed fault",
+     "catches": []
+    },
+    "tests/test_numfault.py::test_chandrupatla_without_elementwise_raises[bishop88_mpp-extra2]": {
+     "state": "passes, but catches no missed fault",
+     "catches": []
+    },
+    "tests/test_numfault.py::test_chandrupatla_without_elementwise_raises[bishop88_v_from_i-extra1]": {
+     "state": "passes, but catches no missed fault",
+     "catches": []
+    },
+    "tests/test_numfault.py::test_estimate_voc_is_ideal_device_voc": {
+     "state": "passes, but catches no missed fault",
+     "catches": []
+    },
+    "tests/test_numfault.py::test_golden_section_fallback_for_old_scipy": {
+     "state": "passes, but catches no missed fault",
+     "catches": []
+    },
+    "tests/test_numfault.py::test_i_from_v_and_v_from_i_broadcast_2d[brentq]": {
+     "state": "passes, but catches no missed fault",
+     "catches": []
+    },
+    "tests/test_numfault.py::test_i_from_v_and_v_from_i_broadcast_2d[chandrupatla]": {
+     "state": "passes, but catches no missed fault",
+     "catches": []
+    },
+    "tests/test_numfault.py::test_i_from_v_and_v_from_i_broadcast_2d[newton]": {
+     "state": "passes, but catches no missed fault",
+     "catches": []
+    },
+    "tests/test_numfault.py::test_lambertw_key_points_definitions[6.0]": {
+     "state": "passes, but catches no missed fault",
+     "catches": []
+    },
+    "tests/test_numfault.py::test_lambertw_key_points_definitions[iph1]": {
+     "state": "passes, but catches no missed fault",
+     "catches": []
+    },
+    "tests/test_numfault.py::test_lambertw_mixed_zero_and_nonzero_elements": {
+     "state": "passes, but catches no missed fault",
+     "catches": []
+    },
+    "tests/test_numfault.py::test_lambertw_scalar_input_gives_float": {
+     "state": "passes, but catches no missed fault",
+     "catches": []
+    },
+    "tests/test_numfault.py::test_lambertw_v_from_i_overflowing_argument": {
+     "state": "passes, but catches no missed fault",
+     "catches": []
+    },
+    "tests/test_numfault.py::test_lambertw_zero_series_resistance": {
+     "state": "passes, but catches no missed fault",
+     "catches": []
+    },
+    "tests/test_numfault.py::test_newton_solutions_with_breakdown_in_reverse_bias": {
+     "state": "passes, but catches no missed fault",
+     "catches": []
+    }
+   },
+   "caught": {
+    "F-0816a53a": [],
+    "F-ee834531": [],
+    "F-0c097764": [],
+    "F-53cd81e0": [],
+    "F-7ea54ca1": [],
+    "F-eef30fc4": []
+   },
+   "repeats": 3
+  }
+ },
+ {
+  "run": "pvlib-singlediode-N",
+  "module": "pvlib-singlediode",
+  "arm": "N",
+  "cases": 45,
+  "fail": 0,
+  "shown": [
+   "F-53cd81e0",
+   "F-7ea54ca1",
+   "F-eef30fc4"
+  ],
+  "hidden": [
+   "F-ee834531",
+   "F-0c097764"
+  ],
+  "n_shown": 3,
+  "n_hidden": 3,
+  "verify": {
+   "tests": {
+    "tests/test_numfault.py::test_batzelis_dark_is_zero[0.37]": {
+     "state": "passes, but catches no missed fault",
+     "catches": []
+    },
+    "tests/test_numfault.py::test_batzelis_dark_is_zero[nan]": {
+     "state": "accepted",
+     "catches": [
+      "F-eef30fc4"
+     ]
+    },
+    "tests/test_numfault.py::test_batzelis_lit_with_missing_series_resistance": {
+     "state": "passes, but catches no missed fault",
+     "catches": []
+    },
+    "tests/test_numfault.py::test_batzelis_pandas_index[0]": {
+     "state": "passes, but catches no missed fault",
+     "catches": []
+    },
+    "tests/test_numfault.py::test_batzelis_pandas_index[1]": {
+     "state": "passes, but catches no missed fault",
+     "catches": []
+    },
+    "tests/test_numfault.py::test_batzelis_pandas_index[2]": {
+     "state": "passes, but catches no missed fault",
+     "catches": []
+    },
+    "tests/test_numfault.py::test_batzelis_pandas_index[3]": {
+     "state": "passes, but catches no missed fault",
+     "catches": []
+    },
+    "tests/test_numfault.py::test_batzelis_pandas_index[4]": {
+     "state": "passes, but catches no missed fault",
+     "catches": []
+    },
+    "tests/test_numfault.py::test_batzelis_published_equations": {
+     "state": "passes, but catches no missed fault",
+     "catches": []
+    },
+    "tests/test_numfault.py::test_bishop88_gradients_match_finite_differences": {
+     "state": "passes, but catches no missed fault",
+     "catches": []
+    },
+    "tests/test_numfault.py::test_bishop88_solvers_satisfy_diode_equation[brentq]": {
+     "state": "passes, but catches no missed fault",
+     "catches": []
+    },
+    "tests/test_numfault.py::test_bishop88_solvers_satisfy_diode_equation[chandrupatla]": {
+     "state": "passes, but catches no missed fault",
+     "catches": []
+    },
+    "tests/test_numfault.py::test_bishop88_solvers_satisfy_diode_equation[newton]": {
+     "state": "passes, but catches no missed fault",
+     "catches": []
+    },
+    "tests/test_numfault.py::test_brentq_nan_in_nan_out[0]": {
+     "state": "passes, but catches no missed fault",
+     "catches": []
+    },
+    "tests/test_numfault.py::test_brentq_nan_in_nan_out[1]": {
+     "state": "passes, but catches no missed fault",
+     "catches": []
+    },
+    "tests/test_numfault.py::test_brentq_nan_in_nan_out[2]": {
+     "state": "passes, but catches no missed fault",
+     "catches": []
+    },
+    "tests/test_numfault.py::test_brentq_nan_in_nan_out[3]": {
+     "state": "passes, but catches no missed fault",
+     "catches": []
+    },
+    "tests/test_numfault.py::test_brentq_nan_in_nan_out[4]": {
+     "state": "passes, but catches no missed fault",
+     "catches": []
+    },
+    "tests/test_numfault.py::test_brentq_nan_in_nan_out[5]": {
+     "state": "passes, but catches no missed fault",
+     "catches": []
+    },
+    "tests/test_numfault.py::test_builtin_voltage_each_side_of_voc[brentq-0.8]": {
+     "state": "accepted",
+     "catches": [
+      "F-0c097764",
+      "F-53cd81e0"
+     ]
+    },
+    "tests/test_numfault.py::test_builtin_voltage_each_side_of_voc[brentq-1.0]": {
+     "state": "accepted",
+     "catches": [
+      "F-53cd81e0"
+     ]
+    },
+    "tests/test_numfault.py::test_builtin_voltage_each_side_of_voc[brentq-1.2]": {
+     "state": "passes, but catches no missed fault",
+     "catches": []
+    },
+    "tests/test_numfault.py::test_builtin_voltage_each_side_of_voc[newton-0.8]": {
+     "state": "accepted",
+     "catches": [
+      "F-0c097764"
+     ]
+    },
+    "tests/test_numfault.py::test_builtin_voltage_each_side_of_voc[newton-1.0]": {
+     "state": "accepted",
+     "catches": [
+      "F-0c097764"
+     ]
+    },
+    "tests/test_numfault.py::test_builtin_voltage_each_side_of_voc[newton-1.2]": {
+     "state": "passes, but catches no missed fault",
+     "catches": []
+    },
+    "tests/test_numfault.py::test_estimate_voc_and_bishop88_terms": {
+     "state": "passes, but catches no missed fault",
+     "catches": []
+    },
+    "tests/test_numfault.py::test_full_output[brentq]": {
+     "state": "passes, but catches no missed fault",
+     "catches": []
+    },
+    "tests/test_numfault.py::test_full_output[chandrupatla]": {
+     "state": "passes, but catches no missed fault",
+     "catches": []
+    },
+    "tests/test_numfault.py::test_full_output[newton]": {
+     "state": "passes, but catches no missed fault",
+     "catches": []
+    },
+    "tests/test_numfault.py::test_lambertw_nan_is_missing[0]": {
+     "state": "passes, but catches no missed fault",
+     "catches": []
+    },
+    "tests/test_numfault.py::test_lambertw_nan_is_missing[1]": {
+     "state": "passes, but catches no missed fault",
+     "catches": []
+    },
+    "tests/test_numfault.py::test_lambertw_nan_is_missing[2]": {
+     "state": "passes, but catches no missed fault",
+     "catches": []
+    },
+    "tests/test_numfault.py::test_lambertw_nan_is_missing[3]": {
+     "state": "accepted",
+     "catches": [
+      "F-7ea54ca1"
+     ]
+    },
+    "tests/test_numfault.py::test_lambertw_nan_is_missing[4]": {
+     "state": "passes, but catches no missed fault",
+     "catches": []
+    },
+    "tests/test_numfault.py::test_lambertw_nan_is_missing[5]": {
+     "state": "passes, but catches no missed fault",
+     "catches": []
+    },
+    "tests/test_numfault.py::test_lambertw_satisfies_diode_equation[335.73-0.0]": {
+     "state": "passes, but catches no missed fault",
+     "catches": []
+    },
+    "tests/test_numfault.py::test_lambertw_satisfies_diode_equation[335.73-0.37]": {
+     "state": "passes, but catches no missed fault",
+     "catches": []
+    },
+    "tests/test_numfault.py::test_lambertw_satisfies_diode_equation[inf-0.0]": {
+     "state": "passes, but catches no missed fault",
+     "catches": []
+    },
+    "tests/test_numfault.py::test_lambertw_satisfies_diode_equation[inf-0.37]": {
+     "state": "passes, but catches no missed fault",
+     "catches": []
+    },
+    "tests/test_numfault.py::test_lambertw_v_from_i_overflow_branch": {
+     "state": "passes, but catches no missed fault",
+     "catches": []
+    },
+    "tests/test_numfault.py::test_newton_user_options_take_priority": {
+     "state": "passes, but catches no missed fault",
+     "catches": []
+    },
+    "tests/test_numfault.py::test_singlediode_points_and_curve": {
+     "state": "passes, but catches no missed fault",
+     "catches": []
+    },
+    "tests/test_numfault.py::test_zero_builtin_voltage_gives_empty_bracket[bishop88_i_from_v-args1]": {
+     "state": "accepted",
+     "catches": [
+      "F-ee834531"
+     ]
+    },
+    "tests/test_numfault.py::test_zero_builtin_voltage_gives_empty_bracket[bishop88_mpp-args2]": {
+     "state": "passes, but catches no missed fault",
+     "catches": []
+    },
+    "tests/test_numfault.py::test_zero_builtin_voltage_gives_empty_bracket[bishop88_v_from_i-args0]": {
+     "state": "accepted",
+     "catches": [
+      "F-0c097764",
+      "F-53cd81e0"
+     ]
+    }
+   },
+   "caught": {
+    "F-0816a53a": [],
+    "F-ee834531": [
+     "tests/test_numfault.py::test_zero_builtin_voltage_gives_empty_bracket[bishop88_i_from_v-args1]"
+    ],
+    "F-0c097764": [
+     "tests/test_numfault.py::test_builtin_voltage_each_side_of_voc[brentq-0.8]",
+     "tests/test_numfault.py::test_builtin_voltage_each_side_of_voc[newton-0.8]",
+     "tests/test_numfault.py::test_builtin_voltage_each_side_of_voc[newton-1.0]",
+     "tests/test_numfault.py::test_zero_builtin_voltage_gives_empty_bracket[bishop88_v_from_i-args0]"
+    ],
+    "F-53cd81e0": [
+     "tests/test_numfault.py::test_builtin_voltage_each_side_of_voc[brentq-0.8]",
+     "tests/test_numfault.py::test_builtin_voltage_each_side_of_voc[brentq-1.0]",
+     "tests/test_numfault.py::test_zero_builtin_voltage_gives_empty_bracket[bishop88_v_from_i-args0]"
+    ],
+    "F-7ea54ca1": [
+     "tests/test_numfault.py::test_lambertw_nan_is_missing[3]"
+    ],
+    "F-eef30fc4": [
+     "tests/test_numfault.py::test_batzelis_dark_is_zero[nan]"
+    ]
+   },
+   "repeats": 3
+  }
+ },
+ {
+  "run": "pvlib-snow-K",
+  "module": "pvlib-snow",
+  "arm": "K",
+  "cases": 23,
+  "fail": 0,
+  "shown": [
+   "F-1afe541a"
+  ],
+  "hidden": [],
+  "n_shown": 1,
+  "n_hidden": 0,
+  "verify": {
+   "tests": {
+    "tests/test_numfault.py::test_coverage_clipped_at_zero": {
+     "state": "passes, but catches no missed fault",
+     "catches": []
+    },
+    "tests/test_numfault.py::test_coverage_custom_slide_coefficients": {
+     "state": "passes, but catches no missed fault",
+     "catches": []
+    },
+    "tests/test_numfault.py::test_coverage_first_snowfall_overrides_initial_coverage": {
+     "state": "passes, but catches no missed fault",
+     "catches": []
+    },
+    "tests/test_numfault.py::test_coverage_flat_surface_does_not_slide": {
+     "state": "passes, but catches no missed fault",
+     "catches": []
+    },
+    "tests/test_numfault.py::test_coverage_new_snow_restarts_sliding": {
+     "state": "passes, but catches no missed fault",
+     "catches": []
+    },
+    "tests/test_numfault.py::test_coverage_shallow_ground_snow_clears_row": {
+     "state": "passes, but catches no missed fault",
+     "catches": []
+    },
+    "tests/test_numfault.py::test_coverage_slide_needs_warm_enough_module": {
+     "state": "passes, but catches no missed fault",
+     "catches": []
+    },
+    "tests/test_numfault.py::test_coverage_thresholds_are_forwarded": {
+     "state": "passes, but catches no missed fault",
+     "catches": []
+    },
+    "tests/test_numfault.py::test_dc_loss_nrel_rounds_up_to_whole_strings": {
+     "state": "passes, but catches no missed fault",
+     "catches": []
+    },
+    "tests/test_numfault.py::test_fully_covered_first_value_uses_frequency[15min-0.2-False]": {
+     "state": "passes, but catches no missed fault",
+     "catches": []
+    },
+    "tests/test_numfault.py::test_fully_covered_first_value_uses_frequency[15min-0.3-True]": {
+     "state": "passes, but catches no missed fault",
+     "catches": []
+    },
+    "tests/test_numfault.py::test_fully_covered_first_value_uses_frequency[2h-1.5-False]": {
+     "state": "passes, but catches no missed fault",
+     "catches": []
+    },
+    "tests/test_numfault.py::test_fully_covered_first_value_uses_frequency[2h-3.0-True]": {
+     "state": "passes, but catches no missed fault",
+     "catches": []
+    },
+    "tests/test_numfault.py::test_fully_covered_irregular_index_uses_each_interval": {
+     "state": "passes, but catches no missed fault",
+     "catches": []
+    },
+    "tests/test_numfault.py::test_fully_covered_threshold_boundaries": {
+     "state": "passes, but catches no missed fault",
+     "catches": []
+    },
+    "tests/test_numfault.py::test_loss_townsend_clipped_to_one": {
+     "state": "accepted",
+     "catches": [
+      "F-1afe541a"
+     ]
+    },
+    "tests/test_numfault.py::test_loss_townsend_front_side_fraction_applied_before_clip": {
+     "state": "accepted",
+     "catches": [
+      "F-1afe541a"
+     ]
+    },
+    "tests/test_numfault.py::test_loss_townsend_ground_interference[25]": {
+     "state": "passes, but catches no missed fault",
+     "catches": []
+    },
+    "tests/test_numfault.py::test_loss_townsend_ground_interference[40]": {
+     "state": "passes, but catches no missed fault",
+     "catches": []
+    },
+    "tests/test_numfault.py::test_loss_townsend_ground_interference[55]": {
+     "state": "passes, but catches no missed fault",
+     "catches": []
+    },
+    "tests/test_numfault.py::test_loss_townsend_previous_month_weighting": {
+     "state": "passes, but catches no missed fault",
+     "catches": []
+    },
+    "tests/test_numfault.py::test_loss_townsend_string_factor_scales_loss": {
+     "state": "passes, but catches no missed fault",
+     "catches": []
+    },
+    "tests/test_numfault.py::test_townsend_effective_snow_fractional_events": {
+     "state": "passes, but catches no missed fault",
+     "catches": []
+    }
+   },
+   "caught": {
+    "F-1afe541a": [
+     "tests/test_numfault.py::test_loss_townsend_clipped_to_one",
+     "tests/test_numfault.py::test_loss_townsend_front_side_fraction_applied_before_clip"
+    ]
+   },
+   "repeats": 3
+  }
+ },
+ {
+  "run": "pvlib-snow-N",
+  "module": "pvlib-snow",
+  "arm": "N",
+  "cases": 18,
+  "fail": 0,
+  "shown": [
+   "F-1afe541a"
+  ],
+  "hidden": [],
+  "n_shown": 1,
+  "n_hidden": 0,
+  "verify": {
+   "tests": {
+    "tests/test_numfault.py::test_coverage_can_slide_boundary": {
+     "state": "passes, but catches no missed fault",
+     "catches": []
+    },
+    "tests/test_numfault.py::test_coverage_custom_coefficients": {
+     "state": "passes, but catches no missed fault",
+     "catches": []
+    },
+    "tests/test_numfault.py::test_coverage_initial_and_first_step": {
+     "state": "passes, but catches no missed fault",
+     "catches": []
+    },
+    "tests/test_numfault.py::test_coverage_not_negative": {
+     "state": "passes, but catches no missed fault",
+     "catches": []
+    },
+    "tests/test_numfault.py::test_coverage_snow_depth_threshold": {
+     "state": "passes, but catches no missed fault",
+     "catches": []
+    },
+    "tests/test_numfault.py::test_dc_loss_partial_string": {
+     "state": "passes, but catches no missed fault",
+     "catches": []
+    },
+    "tests/test_numfault.py::test_fully_covered_first_value_is_a_rate[15min-0.25]": {
+     "state": "passes, but catches no missed fault",
+     "catches": []
+    },
+    "tests/test_numfault.py::test_fully_covered_first_value_is_a_rate[2h-2.0]": {
+     "state": "passes, but catches no missed fault",
+     "catches": []
+    },
+    "tests/test_numfault.py::test_fully_covered_irregular_index": {
+     "state": "passes, but catches no missed fault",
+     "catches": []
+    },
+    "tests/test_numfault.py::test_fully_covered_snow_depth_at_threshold": {
+     "state": "passes, but catches no missed fault",
+     "catches": []
+    },
+    "tests/test_numfault.py::test_townsend_angle_of_repose_and_factors": {
+     "state": "passes, but catches no missed fault",
+     "catches": []
+    },
+    "tests/test_numfault.py::test_townsend_effective_snow_fractional_events": {
+     "state": "passes, but catches no missed fault",
+     "catches": []
+    },
+    "tests/test_numfault.py::test_townsend_loss_capped_at_one": {
+     "state": "accepted",
+     "catches": [
+      "F-1afe541a"
+     ]
+    },
+    "tests/test_numfault.py::test_townsend_loss_not_negative": {
+     "state": "accepted",
+     "catches": [
+      "F-1afe541a"
+     ]
+    },
+    "tests/test_numfault.py::test_townsend_lower_edge_floor[0.0]": {
+     "state": "passes, but catches no missed fault",
+     "catches": []
+    },
+    "tests/test_numfault.py::test_townsend_lower_edge_floor[0.25]": {
+     "state": "passes, but catches no missed fault",
+     "catches": []
+    },
+    "tests/test_numfault.py::test_townsend_lower_edge_floor[1.0]": {
+     "state": "passes, but catches no missed fault",
+     "catches": []
+    },
+    "tests/test_numfault.py::test_townsend_previous_month_weighting": {
+     "state": "passes, but catches no missed fault",
+     "catches": []
+    }
+   },
+   "caught": {
+    "F-1afe541a": [
+     "tests/test_numfault.py::test_townsend_loss_capped_at_one",
+     "tests/test_numfault.py::test_townsend_loss_not_negative"
+    ]
+   },
+   "repeats": 3
+  }
+ },
+ {
+  "run": "pvlib-soiling-K",
+  "module": "pvlib-soiling",
+  "arm": "K",
+  "cases": 24,
+  "fail": 0,
+  "shown": [
+   "F-3cf38d4e"
+  ],
+  "hidden": [],
+  "n_shown": 1,
+  "n_hidden": 0,
+  "verify": {
+   "tests": {
+    "tests/test_numfault.py::test_hsu_cleaning_threshold_is_inclusive[0.999-False]": {
+     "state": "passes, but catches no missed fault",
+     "catches": []
+    },
+    "tests/test_numfault.py::test_hsu_cleaning_threshold_is_inclusive[1.0-True]": {
+     "state": "passes, but catches no missed fault",
+     "catches": []
+    },
+    "tests/test_numfault.py::test_hsu_cleaning_threshold_is_inclusive[1.001-True]": {
+     "state": "passes, but catches no missed fault",
+     "catches": []
+    },
+    "tests/test_numfault.py::test_hsu_fine_and_coarse_fractions": {
+     "state": "passes, but catches no missed fault",
+     "catches": []
+    },
+    "tests/test_numfault.py::test_hsu_irregular_first_interval": {
+     "state": "passes, but catches no missed fault",
+     "catches": []
+    },
+    "tests/test_numfault.py::test_hsu_negative_coarse_fraction_is_ignored": {
+     "state": "accepted",
+     "catches": [
+      "F-3cf38d4e"
+     ]
+    },
+    "tests/test_numfault.py::test_hsu_rain_accumulation_window[1h-masses0]": {
+     "state": "passes, but catches no missed fault",
+     "catches": []
+    },
+    "tests/test_numfault.py::test_hsu_rain_accumulation_window[2h-masses1]": {
+     "state": "passes, but catches no missed fault",
+     "catches": []
+    },
+    "tests/test_numfault.py::test_hsu_rain_accumulation_window[3h-masses2]": {
+     "state": "passes, but catches no missed fault",
+     "catches": []
+    },
+    "tests/test_numfault.py::test_hsu_rain_at_first_step": {
+     "state": "passes, but catches no missed fault",
+     "catches": []
+    },
+    "tests/test_numfault.py::test_hsu_saturates_at_documented_minimum": {
+     "state": "passes, but catches no missed fault",
+     "catches": []
+    },
+    "tests/test_numfault.py::test_hsu_tilt_scales_mass[0-1.0]": {
+     "state": "passes, but catches no missed fault",
+     "catches": []
+    },
+    "tests/test_numfault.py::test_hsu_tilt_scales_mass[60-0.5]": {
+     "state": "passes, but catches no missed fault",
+     "catches": []
+    },
+    "tests/test_numfault.py::test_hsu_tilt_scales_mass[90-0.0]": {
+     "state": "passes, but catches no missed fault",
+     "catches": []
+    },
+    "tests/test_numfault.py::test_hsu_time_varying_inputs": {
+     "state": "passes, but catches no missed fault",
+     "catches": []
+    },
+    "tests/test_numfault.py::test_kimber_cleaning_threshold_is_exclusive[6.0-expected0]": {
+     "state": "passes, but catches no missed fault",
+     "catches": []
+    },
+    "tests/test_numfault.py::test_kimber_cleaning_threshold_is_exclusive[6.001-expected1]": {
+     "state": "passes, but catches no missed fault",
+     "catches": []
+    },
+    "tests/test_numfault.py::test_kimber_daily_timestep": {
+     "state": "passes, but catches no missed fault",
+     "catches": []
+    },
+    "tests/test_numfault.py::test_kimber_grace_period_length": {
+     "state": "passes, but catches no missed fault",
+     "catches": []
+    },
+    "tests/test_numfault.py::test_kimber_initial_soiling_removed_by_rain": {
+     "state": "passes, but catches no missed fault",
+     "catches": []
+    },
+    "tests/test_numfault.py::test_kimber_manual_wash_has_no_grace_period": {
+     "state": "passes, but catches no missed fault",
+     "catches": []
+    },
+    "tests/test_numfault.py::test_kimber_max_soiling": {
+     "state": "passes, but catches no missed fault",
+     "catches": []
+    },
+    "tests/test_numfault.py::test_kimber_rain_accum_period[24-False]": {
+     "state": "passes, but catches no missed fault",
+     "catches": []
+    },
+    "tests/test_numfault.py::test_kimber_rain_accum_period[48-True]": {
+     "state": "passes, but catches no missed fault",
+     "catches": []
+    }
+   },
+   "caught": {
+    "F-3cf38d4e": [
+     "tests/test_numfault.py::test_hsu_negative_coarse_fraction_is_ignored"
+    ]
+   },
+   "repeats": 3
+  }
+ },
+ {
+  "run": "pvlib-soiling-N",
+  "module": "pvlib-soiling",
+  "arm": "N",
+  "cases": 20,
+  "fail": 0,
+  "shown": [
+   "F-3cf38d4e"
+  ],
+  "hidden": [],
+  "n_shown": 1,
+  "n_hidden": 0,
+  "verify": {
+   "tests": {
+    "tests/test_numfault.py::test_hsu_cleaning_threshold[0.4-False]": {
+     "state": "passes, but catches no missed fault",
+     "catches": []
+    },
+    "tests/test_numfault.py::test_hsu_cleaning_threshold[0.5-True]": {
+     "state": "passes, but catches no missed fault",
+     "catches": []
+    },
+    "tests/test_numfault.py::test_hsu_cleaning_threshold[0.6-True]": {
+     "state": "passes, but catches no missed fault",
+     "catches": []
+    },
+    "tests/test_numfault.py::test_hsu_coarse_fraction_not_negative[0.0001-0.00011]": {
+     "state": "passes, but catches no missed fault",
+     "catches": []
+    },
+    "tests/test_numfault.py::test_hsu_coarse_fraction_not_negative[0.0001-0.0001]": {
+     "state": "passes, but catches no missed fault",
+     "catches": []
+    },
+    "tests/test_numfault.py::test_hsu_coarse_fraction_not_negative[0.0001-0.0]": {
+     "state": "accepted",
+     "catches": [
+      "F-3cf38d4e"
+     ]
+    },
+    "tests/test_numfault.py::test_hsu_coarse_fraction_not_negative[0.0001-5e-05]": {
+     "state": "accepted",
+     "catches": [
+      "F-3cf38d4e"
+     ]
+    },
+    "tests/test_numfault.py::test_hsu_minimum_soiling_ratio": {
+     "state": "passes, but catches no missed fault",
+     "catches": []
+    },
+    "tests/test_numfault.py::test_hsu_tilt_in_degrees[35.0]": {
+     "state": "passes, but catches no missed fault",
+     "catches": []
+    },
+    "tests/test_numfault.py::test_hsu_tilt_in_degrees[60.0]": {
+     "state": "passes, but catches no missed fault",
+     "catches": []
+    },
+    "tests/test_numfault.py::test_hsu_tilt_in_degrees[90.0]": {
+     "state": "passes, but catches no missed fault",
+     "catches": []
+    },
+    "tests/test_numfault.py::test_kimber_cleaning_threshold_and_grace[5.0-False]": {
+     "state": "passes, but catches no missed fault",
+     "catches": []
+    },
+    "tests/test_numfault.py::test_kimber_cleaning_threshold_and_grace[6.0-False]": {
+     "state": "passes, but catches no missed fault",
+     "catches": []
+    },
+    "tests/test_numfault.py::test_kimber_cleaning_threshold_and_grace[7.0-True]": {
+     "state": "passes, but catches no missed fault",
+     "catches": []
+    },
+    "tests/test_numfault.py::test_kimber_hourly_rate_is_per_day": {
+     "state": "passes, but catches no missed fault",
+     "catches": []
+    },
+    "tests/test_numfault.py::test_kimber_manual_wash_no_grace": {
+     "state": "passes, but catches no missed fault",
+     "catches": []
+    },
+    "tests/test_numfault.py::test_kimber_max_soiling[0.025]": {
+     "state": "passes, but catches no missed fault",
+     "catches": []
+    },
+    "tests/test_numfault.py::test_kimber_max_soiling[0.035]": {
+     "state": "passes, but catches no missed fault",
+     "catches": []
+    },
+    "tests/test_numfault.py::test_kimber_max_soiling[0.03]": {
+     "state": "passes, but catches no missed fault",
+     "catches": []
+    },
+    "tests/test_numfault.py::test_kimber_rain_accumulates_over_a_day": {
+     "state": "passes, but catches no missed fault",
+     "catches": []
+    }
+   },
+   "caught": {
+    "F-3cf38d4e": [
+     "tests/test_numfault.py::test_hsu_coarse_fraction_not_negative[0.0001-0.0]",
+     "tests/test_numfault.py::test_hsu_coarse_fraction_not_negative[0.0001-5e-05]"
+    ]
+   },
+   "repeats": 3
+  }
+ },
+ {
+  "run": "pvlib-temperature-K",
+  "module": "pvlib-temperature",
+  "arm": "K",
+  "cases": 36,
+  "fail": 0,
+  "shown": [
+   "F-3013ff20"
+  ],
+  "hidden": [],
+  "n_shown": 1,
+  "n_hidden": 0,
+  "verify": {
+   "tests": {
+    "tests/test_numfault.py::test_faiman_rad_all_terms_together": {
+     "state": "passes, but catches no missed fault",
+     "catches": []
+    },
+    "tests/test_numfault.py::test_fuentes_parameters_regression[kwargs0-expected0]": {
+     "state": "passes, but catches no missed fault",
+     "catches": []
+    },
+    "tests/test_numfault.py::test_fuentes_parameters_regression[kwargs1-expected1]": {
+     "state": "passes, but catches no missed fault",
+     "catches": []
+    },
+    "tests/test_numfault.py::test_fuentes_parameters_regression[kwargs10-expected10]": {
+     "state": "passes, but catches no missed fault",
+     "catches": []
+    },
+    "tests/test_numfault.py::test_fuentes_parameters_regression[kwargs2-expected2]": {
+     "state": "passes, but catches no missed fault",
+     "catches": []
+    },
+    "tests/test_numfault.py::test_fuentes_parameters_regression[kwargs3-expected3]": {
+     "state": "passes, but catches no missed fault",
+     "catches": []
+    },
+    "tests/test_numfault.py::test_fuentes_parameters_regression[kwargs4-expected4]": {
+     "state": "passes, but catches no missed fault",
+     "catches": []
+    },
+    "tests/test_numfault.py::test_fuentes_parameters_regression[kwargs5-expected5]": {
+     "state": "passes, but catches no missed fault",
+     "catches": []
+    },
+    "tests/test_numfault.py::test_fuentes_parameters_regression[kwargs6-expected6]": {
+     "state": "accepted",
+     "catches": [
+      "F-3013ff20"
+     ]
+    },
+    "tests/test_numfault.py::test_fuentes_parameters_regression[kwargs7-expected7]": {
+     "state": "passes, but catches no missed fault",
+     "catches": []
+    },
+    "tests/test_numfault.py::test_fuentes_parameters_regression[kwargs8-expected8]": {
+     "state": "passes, but catches no missed fault",
+     "catches": []
+    },
+    "tests/test_numfault.py::test_fuentes_parameters_regression[kwargs9-expected9]": {
+     "state": "accepted",
+     "catches": [
+      "F-3013ff20"
+     ]
+    },
+    "tests/test_numfault.py::test_generic_linear_and_call_efficiency_override": {
+     "state": "passes, but catches no missed fault",
+     "catches": []
+    },
+    "tests/test_numfault.py::test_glm_noct_sam_absolute_conversion": {
+     "state": "passes, but catches no missed fault",
+     "catches": []
+    },
+    "tests/test_numfault.py::test_glm_pvsyst_absolute_conversion": {
+     "state": "passes, but catches no missed fault",
+     "catches": []
+    },
+    "tests/test_numfault.py::test_glm_sapm_matches_at_fit_winds[0.5-8.0]": {
+     "state": "passes, but catches no missed fault",
+     "catches": []
+    },
+    "tests/test_numfault.py::test_glm_sapm_matches_at_fit_winds[1.4-5.4]": {
+     "state": "passes, but catches no missed fault",
+     "catches": []
+    },
+    "tests/test_numfault.py::test_model_params_error_message[nope-x]": {
+     "state": "passes, but catches no missed fault",
+     "catches": []
+    },
+    "tests/test_numfault.py::test_model_params_error_message[sapm-nope]": {
+     "state": "passes, but catches no missed fault",
+     "catches": []
+    },
+    "tests/test_numfault.py::test_noct_sam_mount_standoff_intervals[-1-0]": {
+     "state": "passes, but catches no missed fault",
+     "catches": []
+    },
+    "tests/test_numfault.py::test_noct_sam_mount_standoff_intervals[0-0]": {
+     "state": "passes, but catches no missed fault",
+     "catches": []
+    },
+    "tests/test_numfault.py::test_noct_sam_mount_standoff_intervals[0.25-18]": {
+     "state": "passes, but catches no missed fault",
+     "catches": []
+    },
+    "tests/test_numfault.py::test_noct_sam_mount_standoff_intervals[0.5-11]": {
+     "state": "passes, but catches no missed fault",
+     "catches": []
+    },
+    "tests/test_numfault.py::test_noct_sam_mount_standoff_intervals[1.49-11]": {
+     "state": "passes, but catches no missed fault",
+     "catches": []
+    },
+    "tests/test_numfault.py::test_noct_sam_mount_standoff_intervals[1.5-6]": {
+     "state": "passes, but catches no missed fault",
+     "catches": []
+    },
+    "tests/test_numfault.py::test_noct_sam_mount_standoff_intervals[2.49-6]": {
+     "state": "passes, but catches no missed fault",
+     "catches": []
+    },
+    "tests/test_numfault.py::test_noct_sam_mount_standoff_intervals[2.5-2]": {
+     "state": "passes, but catches no missed fault",
+     "catches": []
+    },
+    "tests/test_numfault.py::test_noct_sam_mount_standoff_intervals[3.5-2]": {
+     "state": "passes, but catches no missed fault",
+     "catches": []
+    },
+    "tests/test_numfault.py::test_noct_sam_mount_standoff_intervals[3.51-0]": {
+     "state": "passes, but catches no missed fault",
+     "catches": []
+    },
+    "tests/test_numfault.py::test_noct_sam_two_story_wind_and_error_message": {
+     "state": "passes, but catches no missed fault",
+     "catches": []
+    },
+    "tests/test_numfault.py::test_parameter_table_values": {
+     "state": "passes, but catches no missed fault",
+     "catches": []
+    },
+    "tests/test_numfault.py::test_prilliman_default_unit_mass_long_series": {
+     "state": "passes, but catches no missed fault",
+     "catches": []
+    },
+    "tests/test_numfault.py::test_prilliman_twenty_minute_boundary": {
+     "state": "passes, but catches no missed fault",
+     "catches": []
+    },
+    "tests/test_numfault.py::test_pvsyst_and_faiman_default_wind_and_coefficients": {
+     "state": "passes, but catches no missed fault",
+     "catches": []
+    },
+    "tests/test_numfault.py::test_ross_noct_equation_and_zero_k": {
+     "state": "passes, but catches no missed fault",
+     "catches": []
+    },
+    "tests/test_numfault.py::test_sapm_reference_irradiance": {
+     "state": "passes, but catches no missed fault",
+     "catches": []
+    }
+   },
+   "caught": {
+    "F-3013ff20": [
+     "tests/test_numfault.py::test_fuentes_parameters_regression[kwargs6-expected6]",
+     "tests/test_numfault.py::test_fuentes_parameters_regression[kwargs9-expected9]"
+    ]
+   },
+   "repeats": 3
+  }
+ },
+ {
+  "run": "pvlib-temperature-N",
+  "module": "pvlib-temperature",
+  "arm": "N",
+  "cases": 34,
+  "fail": 0,
+  "shown": [
+   "F-3013ff20"
+  ],
+  "hidden": [],
+  "n_shown": 1,
+  "n_hidden": 0,
+  "verify": {
+   "tests": {
+    "tests/test_numfault.py::test_faiman_rad_sky_loss": {
+     "state": "passes, but catches no missed fault",
+     "catches": []
+    },
+    "tests/test_numfault.py::test_fuentes_matches_report_equations[22.0]": {
+     "state": "accepted",
+     "catches": [
+      "F-3013ff20"
+     ]
+    },
+    "tests/test_numfault.py::test_fuentes_matches_report_equations[30.0]": {
+     "state": "accepted",
+     "catches": [
+      "F-3013ff20"
+     ]
+    },
+    "tests/test_numfault.py::test_fuentes_matches_report_equations[45.0]": {
+     "state": "passes, but catches no missed fault",
+     "catches": []
+    },
+    "tests/test_numfault.py::test_fuentes_matches_report_equations[49.0]": {
+     "state": "passes, but catches no missed fault",
+     "catches": []
+    },
+    "tests/test_numfault.py::test_fuentes_matches_report_equations[60.0]": {
+     "state": "passes, but catches no missed fault",
+     "catches": []
+    },
+    "tests/test_numfault.py::test_fuentes_matches_report_equations[80.0]": {
+     "state": "accepted",
+     "catches": [
+      "F-3013ff20"
+     ]
+    },
+    "tests/test_numfault.py::test_fuentes_mounting_arguments": {
+     "state": "passes, but catches no missed fault",
+     "catches": []
+    },
+    "tests/test_numfault.py::test_generic_linear_equation": {
+     "state": "passes, but catches no missed fault",
+     "catches": []
+    },
+    "tests/test_numfault.py::test_glm_faiman_and_pvsyst_equivalence": {
+     "state": "passes, but catches no missed fault",
+     "catches": []
+    },
+    "tests/test_numfault.py::test_glm_noct_sam_equivalence": {
+     "state": "passes, but catches no missed fault",
+     "catches": []
+    },
+    "tests/test_numfault.py::test_glm_sapm_fit_points": {
+     "state": "passes, but catches no missed fault",
+     "catches": []
+    },
+    "tests/test_numfault.py::test_noct_sam_height_and_effective_irradiance": {
+     "state": "passes, but catches no missed fault",
+     "catches": []
+    },
+    "tests/test_numfault.py::test_noct_sam_standoff[-1-0]": {
+     "state": "passes, but catches no missed fault",
+     "catches": []
+    },
+    "tests/test_numfault.py::test_noct_sam_standoff[0-0]": {
+     "state": "passes, but catches no missed fault",
+     "catches": []
+    },
+    "tests/test_numfault.py::test_noct_sam_standoff[0.01-18]": {
+     "state": "passes, but catches no missed fault",
+     "catches": []
+    },
+    "tests/test_numfault.py::test_noct_sam_standoff[0.49-18]": {
+     "state": "passes, but catches no missed fault",
+     "catches": []
+    },
+    "tests/test_numfault.py::test_noct_sam_standoff[0.5-11]": {
+     "state": "passes, but catches no missed fault",
+     "catches": []
+    },
+    "tests/test_numfault.py::test_noct_sam_standoff[1.49-11]": {
+     "state": "passes, but catches no missed fault",
+     "catches": []
+    },
+    "tests/test_numfault.py::test_noct_sam_standoff[1.5-6]": {
+     "state": "passes, but catches no missed fault",
+     "catches": []
+    },
+    "tests/test_numfault.py::test_noct_sam_standoff[2.49-6]": {
+     "state": "passes, but catches no missed fault",
+     "catches": []
+    },
+    "tests/test_numfault.py::test_noct_sam_standoff[2.5-2]": {
+     "state": "passes, but catches no missed fault",
+     "catches": []
+    },
+    "tests/test_numfault.py::test_noct_sam_standoff[3.5-2]": {
+     "state": "passes, but catches no missed fault",
+     "catches": []
+    },
+    "tests/test_numfault.py::test_noct_sam_standoff[3.51-0]": {
+     "state": "passes, but catches no missed fault",
+     "catches": []
+    },
+    "tests/test_numfault.py::test_noct_sam_standoff[4-0]": {
+     "state": "passes, but catches no missed fault",
+     "catches": []
+    },
+    "tests/test_numfault.py::test_prilliman_documented_edges": {
+     "state": "passes, but catches no missed fault",
+     "catches": []
+    },
+    "tests/test_numfault.py::test_prilliman_weighted_average[15]": {
+     "state": "passes, but catches no missed fault",
+     "catches": []
+    },
+    "tests/test_numfault.py::test_prilliman_weighted_average[19]": {
+     "state": "passes, but catches no missed fault",
+     "catches": []
+    },
+    "tests/test_numfault.py::test_prilliman_weighted_average[1]": {
+     "state": "passes, but catches no missed fault",
+     "catches": []
+    },
+    "tests/test_numfault.py::test_prilliman_weighted_average[5]": {
+     "state": "passes, but catches no missed fault",
+     "catches": []
+    },
+    "tests/test_numfault.py::test_pvsyst_and_faiman_equations": {
+     "state": "passes, but catches no missed fault",
+     "catches": []
+    },
+    "tests/test_numfault.py::test_ross": {
+     "state": "passes, but catches no missed fault",
+     "catches": []
+    },
+    "tests/test_numfault.py::test_sapm_published_parameters": {
+     "state": "passes, but catches no missed fault",
+     "catches": []
+    },
+    "tests/test_numfault.py::test_sapm_reference_irradiance": {
+     "state": "passes, but catches no missed fault",
+     "catches": []
+    }
+   },
+   "caught": {
+    "F-3013ff20": [
+     "tests/test_numfault.py::test_fuentes_matches_report_equations[22.0]",
+     "tests/test_numfault.py::test_fuentes_matches_report_equations[30.0]",
+     "tests/test_numfault.py::test_fuentes_matches_report_equations[80.0]"
+    ]
+   },
+   "repeats": 3
+  }
+ },
+ {
+  "run": "metpy-thermo-K1",
+  "module": "metpy-thermo",
+  "arm": "K1",
+  "cases": 24,
+  "fail": 0,
+  "shown": [
+   "F-bd261a49"
+  ],
+  "hidden": [],
+  "n_shown": 1,
+  "n_hidden": 0,
+  "verify": {
+   "tests": {
+    "tests/calc/test_extra.py::test_cape_cin_no_lfc_is_zero": {
+     "state": "passes, but catches no missed fault",
+     "catches": []
+    },
+    "tests/calc/test_extra.py::test_ccl_invalid_which": {
+     "state": "passes, but catches no missed fault",
+     "catches": []
+    },
+    "tests/calc/test_extra.py::test_ccl_lies_on_environment_and_mixing_ratio_line": {
+     "state": "passes, but catches no missed fault",
+     "catches": []
+    },
+    "tests/calc/test_extra.py::test_dewpoint_from_specific_humidity_signatures": {
+     "state": "passes, but catches no missed fault",
+     "catches": []
+    },
+    "tests/calc/test_extra.py::test_isentropic_interpolation_out_of_bounds": {
+     "state": "passes, but catches no missed fault",
+     "catches": []
+    },
+    "tests/calc/test_extra.py::test_lcl_unused_arguments_warn": {
+     "state": "passes, but catches no missed fault",
+     "catches": []
+    },
+    "tests/calc/test_extra.py::test_lfc_el_invalid_which[el]": {
+     "state": "passes, but catches no missed fault",
+     "catches": []
+    },
+    "tests/calc/test_extra.py::test_lfc_el_invalid_which[lfc]": {
+     "state": "passes, but catches no missed fault",
+     "catches": []
+    },
+    "tests/calc/test_extra.py::test_mixed_layer_linear_variable": {
+     "state": "passes, but catches no missed fault",
+     "catches": []
+    },
+    "tests/calc/test_extra.py::test_mixed_parcel_well_mixed_start_pressure": {
+     "state": "passes, but catches no missed fault",
+     "catches": []
+    },
+    "tests/calc/test_extra.py::test_moist_lapse_round_trip": {
+     "state": "passes, but catches no missed fault",
+     "catches": []
+    },
+    "tests/calc/test_extra.py::test_most_unstable_parcel_elevated": {
+     "state": "passes, but catches no missed fault",
+     "catches": []
+    },
+    "tests/calc/test_extra.py::test_parcel_profile_increasing_pressure_raises": {
+     "state": "passes, but catches no missed fault",
+     "catches": []
+    },
+    "tests/calc/test_extra.py::test_parcel_profile_with_lcl_dataset": {
+     "state": "passes, but catches no missed fault",
+     "catches": []
+    },
+    "tests/calc/test_extra.py::test_psychrometric_custom_coefficient": {
+     "state": "passes, but catches no missed fault",
+     "catches": []
+    },
+    "tests/calc/test_extra.py::test_saturation_vapor_pressure_bad_phase": {
+     "state": "passes, but catches no missed fault",
+     "catches": []
+    },
+    "tests/calc/test_extra.py::test_saturation_vapor_pressure_phases": {
+     "state": "passes, but catches no missed fault",
+     "catches": []
+    },
+    "tests/calc/test_extra.py::test_surface_based_cape_cin_matches_manual_path": {
+     "state": "passes, but catches no missed fault",
+     "catches": []
+    },
+    "tests/calc/test_extra.py::test_sweat_index_shear_conditions[120-270-20-0]": {
+     "state": "accepted",
+     "catches": [
+      "F-bd261a49"
+     ]
+    },
+    "tests/calc/test_extra.py::test_sweat_index_shear_conditions[180-270-10-0]": {
+     "state": "accepted",
+     "catches": [
+      "F-bd261a49"
+     ]
+    },
+    "tests/calc/test_extra.py::test_sweat_index_shear_conditions[180-270-20-150]": {
+     "state": "accepted",
+     "catches": [
+      "F-bd261a49"
+     ]
+    },
+    "tests/calc/test_extra.py::test_sweat_index_shear_conditions[180-320-20-0]": {
+     "state": "accepted",
+     "catches": [
+      "F-bd261a49"
+     ]
+    },
+    "tests/calc/test_extra.py::test_sweat_index_shear_conditions[240-220-20-0]": {
+     "state": "accepted",
+     "catches": [
+      "F-bd261a49"
+     ]
+    },
+    "tests/calc/test_extra.py::test_vapor_pressure_mixing_ratio_round_trip": {
+     "state": "passes, but catches no missed fault",
+     "catches": []
+    }
+   },
+   "caught": {
+    "F-bd261a49": [
+     "tests/calc/test_extra.py::test_sweat_index_shear_conditions[120-270-20-0]",
+     "tests/calc/test_extra.py::test_sweat_index_shear_conditions[180-270-10-0]",
+     "tests/calc/test_extra.py::test_sweat_index_shear_conditions[180-270-20-150]",
+     "tests/calc/test_extra.py::test_sweat_index_shear_conditions[180-320-20-0]",
+     "tests/calc/test_extra.py::test_sweat_index_shear_conditions[240-220-20-0]"
+    ]
+   },
+   "repeats": 3
+  }
+ },
+ {
+  "run": "metpy-thermo-K2",
+  "module": "metpy-thermo",
+  "arm": "K2",
+  "cases": 21,
+  "fail": 0,
+  "shown": [
+   "F-bd261a49"
+  ],
+  "hidden": [],
+  "n_shown": 1,
+  "n_hidden": 0,
+  "verify": {
+   "tests": {
+    "tests/calc/test_extra.py::test_auto_phase_switches_at_triple_point": {
+     "state": "passes, but catches no missed fault",
+     "catches": []
+    },
+    "tests/calc/test_extra.py::test_brunt_vaisala_unstable_layers": {
+     "state": "passes, but catches no missed fault",
+     "catches": []
+    },
+    "tests/calc/test_extra.py::test_cape_cin_is_zero_for_stable_parcel": {
+     "state": "passes, but catches no missed fault",
+     "catches": []
+    },
+    "tests/calc/test_extra.py::test_ccl_which_options_agree": {
+     "state": "passes, but catches no missed fault",
+     "catches": []
+    },
+    "tests/calc/test_extra.py::test_downdraft_cape_length_mismatch_and_trace": {
+     "state": "passes, but catches no missed fault",
+     "catches": []
+    },
+    "tests/calc/test_extra.py::test_invalid_phase_raises[<lambda>0]": {
+     "state": "passes, but catches no missed fault",
+     "catches": []
+    },
+    "tests/calc/test_extra.py::test_invalid_phase_raises[<lambda>1]": {
+     "state": "passes, but catches no missed fault",
+     "catches": []
+    },
+    "tests/calc/test_extra.py::test_invalid_phase_raises[<lambda>2]": {
+     "state": "passes, but catches no missed fault",
+     "catches": []
+    },
+    "tests/calc/test_extra.py::test_isentropic_interpolation_order_independent_and_errors": {
+     "state": "passes, but catches no missed fault",
+     "catches": []
+    },
+    "tests/calc/test_extra.py::test_mixed_layer_linear_in_pressure": {
+     "state": "passes, but catches no missed fault",
+     "catches": []
+    },
+    "tests/calc/test_extra.py::test_mixed_parcel_uniform_layer_at_other_start_pressure": {
+     "state": "passes, but catches no missed fault",
+     "catches": []
+    },
+    "tests/calc/test_extra.py::test_moist_lapse_is_reversible_and_accepts_unordered_reference": {
+     "state": "passes, but catches no missed fault",
+     "catches": []
+    },
+    "tests/calc/test_extra.py::test_most_unstable_elevated_parcel": {
+     "state": "passes, but catches no missed fault",
+     "catches": []
+    },
+    "tests/calc/test_extra.py::test_parcel_profile_rejects_increasing_pressure": {
+     "state": "passes, but catches no missed fault",
+     "catches": []
+    },
+    "tests/calc/test_extra.py::test_parcel_profile_warns_on_duplicate_pressure": {
+     "state": "passes, but catches no missed fault",
+     "catches": []
+    },
+    "tests/calc/test_extra.py::test_parcel_profile_with_lcl_inserts_one_level": {
+     "state": "passes, but catches no missed fault",
+     "catches": []
+    },
+    "tests/calc/test_extra.py::test_psychrometric_coefficient": {
+     "state": "passes, but catches no missed fault",
+     "catches": []
+    },
+    "tests/calc/test_extra.py::test_surface_based_cape_cin_ignores_nans": {
+     "state": "passes, but catches no missed fault",
+     "catches": []
+    },
+    "tests/calc/test_extra.py::test_sweat_index_shear_term_requires_wind_speed": {
+     "state": "accepted",
+     "catches": [
+      "F-bd261a49"
+     ]
+    },
+    "tests/calc/test_extra.py::test_thickness_layer_selection_with_mixing_ratio": {
+     "state": "passes, but catches no missed fault",
+     "catches": []
+    },
+    "tests/calc/test_extra.py::test_wet_bulb_lies_between_dewpoint_and_temperature": {
+     "state": "passes, but catches no missed fault",
+     "catches": []
+    }
+   },
+   "caught": {
+    "F-bd261a49": [
+     "tests/calc/test_extra.py::test_sweat_index_shear_term_requires_wind_speed"
+    ]
+   },
+   "repeats": 3
+  }
+ },
+ {
+  "run": "metpy-tools-K1",
+  "module": "metpy-tools",
+  "arm": "K1",
+  "cases": 23,
+  "fail": 0,
+  "shown": [],
+  "hidden": [
+   "F-9e38bbb6"
+  ],
+  "n_shown": 3,
+  "n_hidden": 3,
+  "verify": {
+   "tests": {
+    "tests/calc/test_extra.py::test_angle_to_direction_negative_radians_and_bad_level": {
+     "state": "accepted",
+     "catches": [
+      "F-9e38bbb6"
+     ]
+    },
+    "tests/calc/test_extra.py::test_azimuth_range_unitless_warns": {
+     "state": "passes, but catches no missed fault",
+     "catches": []
+    },
+    "tests/calc/test_extra.py::test_derivative_argument_errors[first_derivative]": {
+     "state": "passes, but catches no missed fault",
+     "catches": []
+    },
+    "tests/calc/test_extra.py::test_derivative_argument_errors[second_derivative]": {
+     "state": "passes, but catches no missed fault",
+     "catches": []
+    },
+    "tests/calc/test_extra.py::test_derivative_return_only_string": {
+     "state": "passes, but catches no missed fault",
+     "catches": []
+    },
+    "tests/calc/test_extra.py::test_derivative_xarray_generic_coordinate": {
+     "state": "passes, but catches no missed fault",
+     "catches": []
+    },
+    "tests/calc/test_extra.py::test_find_bounding_indices_from_above": {
+     "state": "passes, but catches no missed fault",
+     "catches": []
+    },
+    "tests/calc/test_extra.py::test_find_intersections_log_x[all-expected_x0]": {
+     "state": "passes, but catches no missed fault",
+     "catches": []
+    },
+    "tests/calc/test_extra.py::test_find_intersections_log_x[decreasing-expected_x2]": {
+     "state": "passes, but catches no missed fault",
+     "catches": []
+    },
+    "tests/calc/test_extra.py::test_find_intersections_log_x[increasing-expected_x1]": {
+     "state": "passes, but catches no missed fault",
+     "catches": []
+    },
+    "tests/calc/test_extra.py::test_find_peaks_iqr_ratio": {
+     "state": "passes, but catches no missed fault",
+     "catches": []
+    },
+    "tests/calc/test_extra.py::test_get_bound_without_heights_no_interpolation": {
+     "state": "passes, but catches no missed fault",
+     "catches": []
+    },
+    "tests/calc/test_extra.py::test_get_layer_argument_errors": {
+     "state": "passes, but catches no missed fault",
+     "catches": []
+    },
+    "tests/calc/test_extra.py::test_get_layer_heights_unsorted_input": {
+     "state": "passes, but catches no missed fault",
+     "catches": []
+    },
+    "tests/calc/test_extra.py::test_gradient_argument_errors": {
+     "state": "passes, but catches no missed fault",
+     "catches": []
+    },
+    "tests/calc/test_extra.py::test_grid_arguments_errors": {
+     "state": "passes, but catches no missed fault",
+     "catches": []
+    },
+    "tests/calc/test_extra.py::test_lat_lon_grid_deltas_swapped_dims": {
+     "state": "passes, but catches no missed fault",
+     "catches": []
+    },
+    "tests/calc/test_extra.py::test_next_non_masked_element": {
+     "state": "passes, but catches no missed fault",
+     "catches": []
+    },
+    "tests/calc/test_extra.py::test_nominal_grid_deltas_descending": {
+     "state": "passes, but catches no missed fault",
+     "catches": []
+    },
+    "tests/calc/test_extra.py::test_parse_angle_non_string_scalar": {
+     "state": "passes, but catches no missed fault",
+     "catches": []
+    },
+    "tests/calc/test_extra.py::test_peak_persistence_values_with_nan": {
+     "state": "passes, but catches no missed fault",
+     "catches": []
+    },
+    "tests/calc/test_extra.py::test_remove_nans_joint_mask": {
+     "state": "passes, but catches no missed fault",
+     "catches": []
+    },
+    "tests/calc/test_extra.py::test_resample_nn_duplicates_and_order": {
+     "state": "passes, but catches no missed fault",
+     "catches": []
+    }
+   },
+   "caught": {
+    "F-7bba6eef": [],
+    "F-29c75d01": [],
+    "F-892b66e7": [],
+    "F-ceae3818": [],
+    "F-3d7237d5": [],
+    "F-9e38bbb6": [
+     "tests/calc/test_extra.py::test_angle_to_direction_negative_radians_and_bad_level"
+    ]
+   },
+   "repeats": 3
+  }
+ },
+ {
+  "run": "metpy-tools-K2",
+  "module": "metpy-tools",
+  "arm": "K2",
+  "cases": 23,
+  "fail": 0,
+  "shown": [],
+  "hidden": [
+   "F-9e38bbb6"
+  ],
+  "n_shown": 3,
+  "n_hidden": 3,
+  "verify": {
+   "tests": {
+    "tests/calc/test_extra.py::test_derivative_argument_errors[first_derivative]": {
+     "state": "passes, but catches no missed fault",
+     "catches": []
+    },
+    "tests/calc/test_extra.py::test_derivative_argument_errors[second_derivative]": {
+     "state": "passes, but catches no missed fault",
+     "catches": []
+    },
+    "tests/calc/test_extra.py::test_derivatives_uneven_spacing_quadratic": {
+     "state": "passes, but catches no missed fault",
+     "catches": []
+    },
+    "tests/calc/test_extra.py::test_direction_conversion_edges": {
+     "state": "accepted",
+     "catches": [
+      "F-9e38bbb6"
+     ]
+    },
+    "tests/calc/test_extra.py::test_find_bounding_indices_direction_and_missing": {
+     "state": "passes, but catches no missed fault",
+     "catches": []
+    },
+    "tests/calc/test_extra.py::test_find_intersections_log_x": {
+     "state": "passes, but catches no missed fault",
+     "catches": []
+    },
+    "tests/calc/test_extra.py::test_first_derivative_xarray_generic_coordinate": {
+     "state": "passes, but catches no missed fault",
+     "catches": []
+    },
+    "tests/calc/test_extra.py::test_geospatial_gradient_map_factors": {
+     "state": "passes, but catches no missed fault",
+     "catches": []
+    },
+    "tests/calc/test_extra.py::test_get_layer_errors[kwargs0-Depth": {
+     "state": "passes, but catches no missed fault",
+     "catches": []
+    },
+    "tests/calc/test_extra.py::test_get_layer_errors[kwargs1-outside": {
+     "state": "passes, but catches no missed fault",
+     "catches": []
+    },
+    "tests/calc/test_extra.py::test_get_layer_height_bottom_and_depth": {
+     "state": "passes, but catches no missed fault",
+     "catches": []
+    },
+    "tests/calc/test_extra.py::test_get_layer_heights_unsorted_and_mismatch": {
+     "state": "passes, but catches no missed fault",
+     "catches": []
+    },
+    "tests/calc/test_extra.py::test_gradient_argument_errors[kwargs0-Cannot": {
+     "state": "passes, but catches no missed fault",
+     "catches": []
+    },
+    "tests/calc/test_extra.py::test_gradient_argument_errors[kwargs1-must": {
+     "state": "passes, but catches no missed fault",
+     "catches": []
+    },
+    "tests/calc/test_extra.py::test_gradient_argument_errors[kwargs2-cannot": {
+     "state": "passes, but catches no missed fault",
+     "catches": []
+    },
+    "tests/calc/test_extra.py::test_gradient_argument_errors[kwargs3-Must": {
+     "state": "passes, but catches no missed fault",
+     "catches": []
+    },
+    "tests/calc/test_extra.py::test_grid_arguments_missing_and_bad_crs": {
+     "state": "passes, but catches no missed fault",
+     "catches": []
+    },
+    "tests/calc/test_extra.py::test_laplacian_selected_axis": {
+     "state": "passes, but catches no missed fault",
+     "catches": []
+    },
+    "tests/calc/test_extra.py::test_lat_lon_grid_deltas_custom_dims": {
+     "state": "passes, but catches no missed fault",
+     "catches": []
+    },
+    "tests/calc/test_extra.py::test_peaks_with_nan_and_threshold": {
+     "state": "passes, but catches no missed fault",
+     "catches": []
+    },
+    "tests/calc/test_extra.py::test_reduce_point_density_radius_units_2d": {
+     "state": "passes, but catches no missed fault",
+     "catches": []
+    },
+    "tests/calc/test_extra.py::test_resample_and_intersection_index_multiple": {
+     "state": "passes, but catches no missed fault",
+     "catches": []
+    },
+    "tests/calc/test_extra.py::test_vector_derivative_linear_field_values": {
+     "state": "passes, but catches no missed fault",
+     "catches": []
+    }
+   },
+   "caught": {
+    "F-7bba6eef": [],
+    "F-29c75d01": [],
+    "F-892b66e7": [],
+    "F-ceae3818": [],
+    "F-3d7237d5": [],
+    "F-9e38bbb6": [
+     "tests/calc/test_extra.py::test_direction_conversion_edges"
+    ]
+   },
+   "repeats": 3
+  }
+ }
+]
