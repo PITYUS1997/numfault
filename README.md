@@ -82,8 +82,13 @@ Four likely errors in the unmodified packages were reported to their maintainers
 
 The prototype and the pilots were made with the help of AI tools. They have not been repeated by hand yet.
 
+## Next steps
+
+- [`catalogue/`](catalogue/): three draft entries of the planned fault catalogue, each from a real bug that has been fixed. Not yet reviewed by a scientist.
+- [`PROTOCOL-DRAFT.md`](PROTOCOL-DRAFT.md): the draft plan for the final comparison, with the numbers that decide whether the guidance counts as useful
+
 ## Licence
 
 Apache-2.0
 
-The reports, guides and patches in `trial/` quote short parts of pvlib and MetPy (both BSD 3-Clause); see [`third_party/`](third_party/).
+The reports, guides and patches in `trial/` and the entries in `catalogue/` quote short parts of pvlib and MetPy (both BSD 3-Clause); see [`third_party/`](third_party/).

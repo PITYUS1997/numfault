@@ -1,0 +1,5 @@
+[
+  {"id": "energy-square-root", "package": "metpy", "fixed_in": "ca236e5cd87855ac14a1bd33bb56fcac3949a9cf", "code_folder": "src", "own_tests": "tests/calc/test_turbulence.py", "check": "test_energy_square_root.py"},
+  {"id": "temperature-term-sign", "package": "pvlib", "fixed_in": "acebbc68e2d0da64d3017dfeaa08a1cb8a46f124", "code_folder": ".", "own_tests": "tests/ivtools/sdm/test_desoto.py", "check": "test_temperature_term_sign.py"},
+  {"id": "no-light-missing-power", "package": "pvlib", "fixed_in": "14b735b65e983ee84bc649d50a35a76c06905eb7", "code_folder": ".", "own_tests": "tests/test_pvsystem.py", "check": "test_no_light_no_power.py"}
+]

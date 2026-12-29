@@ -28,6 +28,12 @@ On Linux and macOS write `bin` instead of `Scripts`; this has been tried on Wind
 
 This repeats the scoring, not the agent runs: an agent would write different tests each time.
 
+## Skipped pvlib tests
+
+The pilot ran pvlib without some optional packages (statsmodels, numba, PySAM, solarfactors), so 62 of its tests were skipped. That could have made pvlib's tests look weaker than they are. On 30 December 2026 the affected test files were run again with those packages on each of the 37 missed faults: none was caught, so the counts stay the same. Five tests that need separately downloaded C code were still skipped. The MetPy calculation tests had no skipped tests.
+
+`skipped_tests.py` repeats this; it takes about five minutes.
+
 ## Files
 
 - `PLAN.md`, `PLAN2.md`: the plans, written before the guided runs; `PLAN.sha256` holds their checksums
@@ -40,4 +46,6 @@ This repeats the scoring, not the agent runs: an agent would write different tes
 - `raw/`: unprocessed output: the unused early score, summaries of the scans, and the checks of the suggested corrections
 - Folder names of the author's computer were removed from the raw output
 - `rescore.py`, `requirements-*.txt`: repeat the scoring, see above
+- `skipped_tests.py`: see above
+- `margin_simulation.py`: the simulation behind the numbers in [`PROTOCOL-DRAFT.md`](../PROTOCOL-DRAFT.md)
 - The other `*.py` files are the scripts as they were run. They contain local paths and need editing to run elsewhere
