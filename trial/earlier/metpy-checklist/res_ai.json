@@ -1,0 +1,474 @@
+[
+ {
+  "run": "basic-A1",
+  "tests": 19,
+  "clean_rc": 0,
+  "clean_failed": [],
+  "clean_tail": ".....................                                                    [100%]\n21 passed in 0.12s\n",
+  "hits": [
+   {
+    "line": 1319,
+    "kind": "special value: NaN handling dropped",
+    "hit": false,
+    "rc": 0,
+    "by": []
+   }
+  ]
+ },
+ {
+  "run": "basic-A2",
+  "tests": 19,
+  "clean_rc": 0,
+  "clean_failed": [],
+  "clean_tail": ".....................                                                    [100%]\n21 passed in 0.13s\n",
+  "hits": [
+   {
+    "line": 1319,
+    "kind": "special value: NaN handling dropped",
+    "hit": false,
+    "rc": 0,
+    "by": []
+   }
+  ]
+ },
+ {
+  "run": "basic-B1",
+  "tests": 18,
+  "clean_rc": 0,
+  "clean_failed": [],
+  "clean_tail": ".....................                                                    [100%]\n21 passed in 0.11s\n",
+  "hits": [
+   {
+    "line": 1319,
+    "kind": "special value: NaN handling dropped",
+    "hit": false,
+    "rc": 0,
+    "by": []
+   }
+  ]
+ },
+ {
+  "run": "basic-B2",
+  "tests": 18,
+  "clean_rc": 0,
+  "clean_failed": [],
+  "clean_tail": "..................                                                       [100%]\n18 passed in 0.11s\n",
+  "hits": [
+   {
+    "line": 1319,
+    "kind": "special value: NaN handling dropped",
+    "hit": false,
+    "rc": 0,
+    "by": []
+   }
+  ]
+ },
+ {
+  "run": "indices-A1",
+  "tests": 17,
+  "clean_rc": 0,
+  "clean_failed": [],
+  "clean_tail": ".....................                                                    [100%]\n21 passed in 0.23s\n",
+  "hits": [
+   {
+    "line": 76,
+    "kind": "special value: NaN handling dropped",
+    "hit": false,
+    "rc": 0,
+    "by": []
+   },
+   {
+    "line": 77,
+    "kind": "special value: NaN handling dropped",
+    "hit": false,
+    "rc": 0,
+    "by": []
+   }
+  ]
+ },
+ {
+  "run": "indices-A2",
+  "tests": 17,
+  "clean_rc": 0,
+  "clean_failed": [],
+  "clean_tail": "................................                                         [100%]\n32 passed in 0.34s\n",
+  "hits": [
+   {
+    "line": 76,
+    "kind": "special value: NaN handling dropped",
+    "hit": false,
+    "rc": 0,
+    "by": []
+   },
+   {
+    "line": 77,
+    "kind": "special value: NaN handling dropped",
+    "hit": false,
+    "rc": 0,
+    "by": []
+   }
+  ]
+ },
+ {
+  "run": "indices-B1",
+  "tests": 14,
+  "clean_rc": 0,
+  "clean_failed": [],
+  "clean_tail": "...............                                                          [100%]\n15 passed in 0.20s\n",
+  "hits": [
+   {
+    "line": 76,
+    "kind": "special value: NaN handling dropped",
+    "hit": false,
+    "rc": 0,
+    "by": []
+   },
+   {
+    "line": 77,
+    "kind": "special value: NaN handling dropped",
+    "hit": false,
+    "rc": 0,
+    "by": []
+   }
+  ]
+ },
+ {
+  "run": "indices-B2",
+  "tests": 14,
+  "clean_rc": 0,
+  "clean_failed": [],
+  "clean_tail": "..................                                                       [100%]\n18 passed in 0.20s\n",
+  "hits": [
+   {
+    "line": 76,
+    "kind": "special value: NaN handling dropped",
+    "hit": false,
+    "rc": 0,
+    "by": []
+   },
+   {
+    "line": 77,
+    "kind": "special value: NaN handling dropped",
+    "hit": false,
+    "rc": 0,
+    "by": []
+   }
+  ]
+ },
+ {
+  "run": "thermo-A1",
+  "tests": 19,
+  "clean_rc": 0,
+  "clean_failed": [],
+  "clean_tail": "........................                                                 [100%]\n24 passed in 0.27s\n",
+  "hits": [
+   {
+    "line": 1454,
+    "kind": "special value: NaN handling dropped",
+    "hit": false,
+    "rc": 0,
+    "by": []
+   },
+   {
+    "line": 5527,
+    "kind": "limit: physical bound removed",
+    "hit": true,
+    "rc": 1,
+    "by": [
+     "tests/calc/test_extra.py::test_sweat_index_shear_conditions[120-270-20-0]",
+     "tests/calc/test_extra.py::test_sweat_index_shear_conditions[180-270-10-0]",
+     "tests/calc/test_extra.py::test_sweat_index_shear_conditions[180-270-20-150]",
+     "tests/calc/test_extra.py::test_sweat_index_shear_conditions[180-320-20-0]",
+     "tests/calc/test_extra.py::test_sweat_index_shear_conditions[240-220-20-0]"
+    ]
+   }
+  ]
+ },
+ {
+  "run": "thermo-A2",
+  "tests": 19,
+  "clean_rc": 0,
+  "clean_failed": [],
+  "clean_tail": ".....................                                                    [100%]\n21 passed in 0.24s\n",
+  "hits": [
+   {
+    "line": 1454,
+    "kind": "special value: NaN handling dropped",
+    "hit": false,
+    "rc": 0,
+    "by": []
+   },
+   {
+    "line": 5527,
+    "kind": "limit: physical bound removed",
+    "hit": true,
+    "rc": 1,
+    "by": [
+     "tests/calc/test_extra.py::test_sweat_index_shear_term_requires_wind_speed"
+    ]
+   }
+  ]
+ },
+ {
+  "run": "thermo-B1",
+  "tests": 17,
+  "clean_rc": 0,
+  "clean_failed": [],
+  "clean_tail": ".................................                                        [100%]\n33 passed in 0.25s\n",
+  "hits": [
+   {
+    "line": 1454,
+    "kind": "special value: NaN handling dropped",
+    "hit": false,
+    "rc": 0,
+    "by": []
+   },
+   {
+    "line": 5527,
+    "kind": "limit: physical bound removed",
+    "hit": true,
+    "rc": 1,
+    "by": [
+     "tests/calc/test_extra.py::test_sweat_terms_and_negative_clipping[-4.0--20.0]"
+    ]
+   }
+  ]
+ },
+ {
+  "run": "thermo-B2",
+  "tests": 16,
+  "clean_rc": 0,
+  "clean_failed": [],
+  "clean_tail": "...............................                                          [100%]\n31 passed in 0.23s\n",
+  "hits": [
+   {
+    "line": 1454,
+    "kind": "special value: NaN handling dropped",
+    "hit": false,
+    "rc": 0,
+    "by": []
+   },
+   {
+    "line": 5527,
+    "kind": "limit: physical bound removed",
+    "hit": true,
+    "rc": 1,
+    "by": [
+     "tests/calc/test_extra.py::test_sweat_negative_terms_set_to_zero"
+    ]
+   }
+  ]
+ },
+ {
+  "run": "tools-A1",
+  "tests": 20,
+  "clean_rc": 0,
+  "clean_failed": [],
+  "clean_tail": ".......................                                                  [100%]\n23 passed in 0.12s\n",
+  "hits": [
+   {
+    "line": 1867,
+    "kind": "special value: NaN becomes 0",
+    "hit": true,
+    "rc": 1,
+    "by": [
+     "tests/calc/test_extra.py::test_angle_to_direction_negative_radians_and_bad_level"
+    ]
+   },
+   {
+    "line": 591,
+    "kind": "special value: NaN handling dropped",
+    "hit": false,
+    "rc": 0,
+    "by": []
+   },
+   {
+    "line": 427,
+    "kind": "special value: NaN handling dropped",
+    "hit": false,
+    "rc": 0,
+    "by": []
+   },
+   {
+    "line": 428,
+    "kind": "special value: NaN handling dropped",
+    "hit": false,
+    "rc": 0,
+    "by": []
+   },
+   {
+    "line": 430,
+    "kind": "special value: NaN handling dropped",
+    "hit": false,
+    "rc": 0,
+    "by": []
+   },
+   {
+    "line": 431,
+    "kind": "special value: NaN handling dropped",
+    "hit": false,
+    "rc": 0,
+    "by": []
+   }
+  ]
+ },
+ {
+  "run": "tools-A2",
+  "tests": 18,
+  "clean_rc": 0,
+  "clean_failed": [],
+  "clean_tail": ".......................                                                  [100%]\n23 passed in 0.13s\n",
+  "hits": [
+   {
+    "line": 1867,
+    "kind": "special value: NaN becomes 0",
+    "hit": true,
+    "rc": 1,
+    "by": [
+     "tests/calc/test_extra.py::test_direction_conversion_edges"
+    ]
+   },
+   {
+    "line": 591,
+    "kind": "special value: NaN handling dropped",
+    "hit": false,
+    "rc": 0,
+    "by": []
+   },
+   {
+    "line": 427,
+    "kind": "special value: NaN handling dropped",
+    "hit": false,
+    "rc": 0,
+    "by": []
+   },
+   {
+    "line": 428,
+    "kind": "special value: NaN handling dropped",
+    "hit": false,
+    "rc": 0,
+    "by": []
+   },
+   {
+    "line": 430,
+    "kind": "special value: NaN handling dropped",
+    "hit": false,
+    "rc": 0,
+    "by": []
+   },
+   {
+    "line": 431,
+    "kind": "special value: NaN handling dropped",
+    "hit": false,
+    "rc": 0,
+    "by": []
+   }
+  ]
+ },
+ {
+  "run": "tools-B1",
+  "tests": 18,
+  "clean_rc": 0,
+  "clean_failed": [],
+  "clean_tail": ".......................                                                  [100%]\n23 passed in 0.14s\n",
+  "hits": [
+   {
+    "line": 1867,
+    "kind": "special value: NaN becomes 0",
+    "hit": true,
+    "rc": 1,
+    "by": [
+     "tests/calc/test_extra.py::test_angle_to_direction_sector_boundaries"
+    ]
+   },
+   {
+    "line": 591,
+    "kind": "special value: NaN handling dropped",
+    "hit": false,
+    "rc": 0,
+    "by": []
+   },
+   {
+    "line": 427,
+    "kind": "special value: NaN handling dropped",
+    "hit": false,
+    "rc": 0,
+    "by": []
+   },
+   {
+    "line": 428,
+    "kind": "special value: NaN handling dropped",
+    "hit": false,
+    "rc": 0,
+    "by": []
+   },
+   {
+    "line": 430,
+    "kind": "special value: NaN handling dropped",
+    "hit": false,
+    "rc": 0,
+    "by": []
+   },
+   {
+    "line": 431,
+    "kind": "special value: NaN handling dropped",
+    "hit": false,
+    "rc": 0,
+    "by": []
+   }
+  ]
+ },
+ {
+  "run": "tools-B2",
+  "tests": 15,
+  "clean_rc": 0,
+  "clean_failed": [],
+  "clean_tail": "...............                                                          [100%]\n15 passed in 0.09s\n",
+  "hits": [
+   {
+    "line": 1867,
+    "kind": "special value: NaN becomes 0",
+    "hit": true,
+    "rc": 1,
+    "by": [
+     "tests/calc/test_extra.py::test_angle_to_direction_sector_boundaries"
+    ]
+   },
+   {
+    "line": 591,
+    "kind": "special value: NaN handling dropped",
+    "hit": false,
+    "rc": 0,
+    "by": []
+   },
+   {
+    "line": 427,
+    "kind": "special value: NaN handling dropped",
+    "hit": false,
+    "rc": 0,
+    "by": []
+   },
+   {
+    "line": 428,
+    "kind": "special value: NaN handling dropped",
+    "hit": false,
+    "rc": 0,
+    "by": []
+   },
+   {
+    "line": 430,
+    "kind": "special value: NaN handling dropped",
+    "hit": false,
+    "rc": 0,
+    "by": []
+   },
+   {
+    "line": 431,
+    "kind": "special value: NaN handling dropped",
+    "hit": false,
+    "rc": 0,
+    "by": []
+   }
+  ]
+ }
+]

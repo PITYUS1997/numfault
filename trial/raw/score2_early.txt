@@ -1,0 +1,22 @@
+metpy-thermo-N           cases 23 bad 0 shown 1/1 hidden 0/0
+metpy-tools-N            cases 19 bad 0 shown 3/3 hidden 3/3
+pvlib-clearsky-K         cases 26 bad 0 shown 0/1 hidden 0/1
+pvlib-clearsky-N         cases 22 bad 0 shown 1/1 hidden 1/1
+pvlib-irradiance-K       cases 26 bad 0 shown 2/6 hidden 1/5
+pvlib-irradiance-N       cases 17 bad 0 shown 4/6 hidden 2/5
+pvlib-singlediode-K      cases 25 bad 0 shown 0/3 hidden 0/3
+pvlib-singlediode-N      cases 45 bad 0 shown 3/3 hidden 2/3
+pvlib-snow-K             cases 23 bad 0 shown 1/1 hidden 0/0
+pvlib-snow-N             cases 18 bad 0 shown 1/1 hidden 0/0
+pvlib-soiling-K          cases 24 bad 0 shown 1/1 hidden 0/0
+pvlib-soiling-N          cases 20 bad 0 shown 1/1 hidden 0/0
+pvlib-temperature-K      cases 36 bad 0 shown 1/1 hidden 0/0
+pvlib-temperature-N      cases 34 bad 0 shown 1/1 hidden 0/0
+metpy-thermo-K1          cases 24 bad 0 shown 1/1 hidden 0/0
+metpy-thermo-K2          cases 21 bad 0 shown 1/1 hidden 0/0
+metpy-tools-K1           cases 23 bad 0 shown 0/3 hidden 1/3
+metpy-tools-K2           cases 23 bad 0 shown 0/3 hidden 1/3
+pvlib K shown 5 / 13 hidden 1 / 9
+pvlib N shown 11 / 13 hidden 5 / 9
+metpy K shown 2 / 8 hidden 2 / 6
+metpy N shown 4 / 4 hidden 3 / 3

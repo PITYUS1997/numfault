@@ -1,0 +1,2082 @@
+[
+ {
+  "kind": "special value: guard removed",
+  "line": 1073,
+  "span": [
+   43331,
+   43356
+  ],
+  "old": "np.where(Iph > 0, isc, 0)",
+  "new": "(isc)",
+  "mod": "singlediode",
+  "rc": 0,
+  "tail": "pilot\\venv\\Lib\\site-packages\\scipy\\optimize\\_chandrupatla.py:437: RuntimeWarning: invalid value encountered in divide\n    C = A / (A + B)\n\n-- Docs: https://docs.pytest.org/en/stable/how-to/capture-warnings.html\n67 passed, 1 warning in 3.84s\n"
+ },
+ {
+  "kind": "special value: guard removed",
+  "line": 159,
+  "span": [
+   5866,
+   5955
+  ],
+  "old": "np.where(solar_elevation < 0, 0,\n                                        solar_elevation)",
+  "new": "(0)",
+  "mod": "albedo",
+  "rc": 1,
+  "tail": "\ntests\\test_albedo.py:14: AssertionError\n=========================== short test summary info ===========================\nFAILED tests/test_albedo.py::test_inland_water_dvoracek_default - AssertionEr...\n!!!!!!!!!!!!!!!!!!!!!!!!!! stopping after 1 failures !!!!!!!!!!!!!!!!!!!!!!!!!!\n1 failed in 0.49s\n"
+ },
+ {
+  "kind": "unit: degrees read as radians",
+  "line": 198,
+  "span": [
+   7642,
+   7666
+  ],
+  "old": "tools.sind(surface_tilt)",
+  "new": "np.sin(surface_tilt)",
+  "mod": "irradiance",
+  "rc": 1,
+  "tail": "nce.py:224: AssertionError\n=========================== short test summary info ===========================\nFAILED tests/test_irradiance.py::test_klucher_series - AssertionError: \n!!!!!!!!!!!!!!!!!!!!!!!!!! stopping after 1 failures !!!!!!!!!!!!!!!!!!!!!!!!!!\n1 failed, 40 passed, 10 skipped in 0.82s\n"
+ },
+ {
+  "kind": "sign: angle convention flipped",
+  "line": 734,
+  "span": [
+   28623,
+   28633
+  ],
+  "old": "sind(tilt)",
+  "new": "(-sind(tilt))",
+  "mod": "temperature",
+  "rc": 1,
+  "tail": "capture-warnings.html\n=========================== short test summary info ===========================\nFAILED tests/test_temperature.py::test_fuentes[pvwatts_8760_rackmount.csv-45]\n!!!!!!!!!!!!!!!!!!!!!!!!!! stopping after 1 failures !!!!!!!!!!!!!!!!!!!!!!!!!!\n1 failed, 19 passed, 1 warning in 0.74s\n"
+ },
+ {
+  "kind": "special value: guard removed",
+  "line": 807,
+  "span": [
+   30110,
+   30137
+  ],
+  "old": "np.where(np.isnan(F), 0, F)",
+  "new": "(0)",
+  "mod": "irradiance",
+  "rc": 1,
+  "tail": ":206: AssertionError\n=========================== short test summary info ===========================\nFAILED tests/test_irradiance.py::test_klucher_series_float - AssertionError: \n!!!!!!!!!!!!!!!!!!!!!!!!!! stopping after 1 failures !!!!!!!!!!!!!!!!!!!!!!!!!!\n1 failed, 38 passed, 10 skipped in 0.84s\n"
+ },
+ {
+  "kind": "special value: guard removed",
+  "line": 523,
+  "span": [
+   22225,
+   22267
+  ],
+  "old": "np.where(voc_bound < NsVbi, voc_bound, xp)",
+  "new": "(voc_bound)",
+  "mod": "singlediode",
+  "rc": 0,
+  "tail": "pilot\\venv\\Lib\\site-packages\\scipy\\optimize\\_chandrupatla.py:437: RuntimeWarning: invalid value encountered in divide\n    C = A / (A + B)\n\n-- Docs: https://docs.pytest.org/en/stable/how-to/capture-warnings.html\n67 passed, 1 warning in 3.83s\n"
+ },
+ {
+  "kind": "unit: degrees read as radians",
+  "line": 169,
+  "span": [
+   5611,
+   5620
+  ],
+  "old": "cosd(aoi)",
+  "new": "np.cos(aoi)",
+  "mod": "iam",
+  "rc": 1,
+  "tail": "  ,      nan])\n\ntests\\test_iam.py:46: AssertionError\n=========================== short test summary info ===========================\nFAILED tests/test_iam.py::test_physical - AssertionError: \n!!!!!!!!!!!!!!!!!!!!!!!!!! stopping after 1 failures !!!!!!!!!!!!!!!!!!!!!!!!!!\n1 failed, 2 passed in 0.58s\n"
+ },
+ {
+  "kind": "limit: physical bound removed",
+  "line": 927,
+  "span": [
+   35026,
+   35063
+  ],
+  "old": "np.maximum(cos_solar_zenith, 0.01745)",
+  "new": "(cos_solar_zenith)",
+  "mod": "irradiance",
+  "rc": 1,
+  "tail": "28: AssertionError\n=========================== short test summary info ===========================\nFAILED tests/test_irradiance.py::test_sky_diffuse_zenith_close_to_90[haydavies]\n!!!!!!!!!!!!!!!!!!!!!!!!!! stopping after 1 failures !!!!!!!!!!!!!!!!!!!!!!!!!!\n1 failed, 59 passed, 10 skipped in 0.90s\n"
+ },
+ {
+  "kind": "special value: NaN becomes 0",
+  "line": 747,
+  "span": [
+   31633,
+   31639
+  ],
+  "old": "np.nan",
+  "new": "0.0",
+  "mod": "singlediode",
+  "rc": 1,
+  "tail": "-warnings.html\n=========================== short test summary info ===========================\nFAILED tests/test_singlediode.py::test_bishop88_brentq_full_output_nan[i_from_v-nan]\n!!!!!!!!!!!!!!!!!!!!!!!!!! stopping after 1 failures !!!!!!!!!!!!!!!!!!!!!!!!!!\n1 failed, 49 passed, 1 warning in 4.13s\n"
+ },
+ {
+  "kind": "limit: physical bound removed",
+  "line": 105,
+  "span": [
+   3673,
+   3715
+  ],
+  "old": "np.maximum(tools.cosd(apparent_zenith), 0)",
+  "new": "(tools.cosd(apparent_zenith))",
+  "mod": "clearsky",
+  "rc": 0,
+  "tail": "....................................................                     [100%]\n52 passed in 0.81s\n"
+ },
+ {
+  "kind": "unit: degrees read as radians",
+  "line": 248,
+  "span": [
+   10723,
+   10739
+  ],
+  "old": "cosd(-axis_tilt)",
+  "new": "np.cos(-axis_tilt)",
+  "mod": "tracking",
+  "rc": 1,
+  "tail": "\ntests\\test_tracking.py:202: AssertionError\n=========================== short test summary info ===========================\nFAILED tests/test_tracking.py::test__unit_normal - AssertionError: \n!!!!!!!!!!!!!!!!!!!!!!!!!! stopping after 1 failures !!!!!!!!!!!!!!!!!!!!!!!!!!\n1 failed, 9 passed in 0.57s\n"
+ },
+ {
+  "kind": "unit: degrees read as radians",
+  "line": 4019,
+  "span": [
+   152761,
+   152791
+  ],
+  "old": "tools.cosd(daily_solar_zenith)",
+  "new": "np.cos(daily_solar_zenith)",
+  "mod": "irradiance",
+  "rc": 1,
+  "tail": "719: AssertionError\n=========================== short test summary info ===========================\nFAILED tests/test_irradiance.py::test_diffuse_par_spitters - AssertionError: \n!!!!!!!!!!!!!!!!!!!!!!!!!! stopping after 1 failures !!!!!!!!!!!!!!!!!!!!!!!!!!\n1 failed, 132 passed, 10 skipped in 2.77s\n"
+ },
+ {
+  "kind": "limit: physical bound removed",
+  "line": 1323,
+  "span": [
+   49846,
+   49875
+  ],
+  "old": "np.maximum(B, tools.cosd(85))",
+  "new": "(B)",
+  "mod": "irradiance",
+  "rc": 1,
+  "tail": "py:528: AssertionError\n=========================== short test summary info ===========================\nFAILED tests/test_irradiance.py::test_sky_diffuse_zenith_close_to_90[perez]\n!!!!!!!!!!!!!!!!!!!!!!!!!! stopping after 1 failures !!!!!!!!!!!!!!!!!!!!!!!!!!\n1 failed, 61 passed, 10 skipped in 1.03s\n"
+ },
+ {
+  "kind": "sign: angle convention flipped",
+  "line": 237,
+  "span": [
+   7783,
+   7864
+  ],
+  "old": "np.sin(np.radians(90 - z +\n              244.0 / (165 + 47.0 * (90 - z) ** 1.1)))",
+  "new": "(-np.sin(np.radians(90 - z +\n              244.0 / (165 + 47.0 * (90 - z) ** 1.1))))",
+  "mod": "atmosphere",
+  "rc": 1,
+  "tail": "mosphere.py:43: AssertionError\n=========================== short test summary info ===========================\nFAILED tests/test_atmosphere.py::test_airmass[pickering2002-expected6] - Asse...\n!!!!!!!!!!!!!!!!!!!!!!!!!! stopping after 1 failures !!!!!!!!!!!!!!!!!!!!!!!!!!\n1 failed, 8 passed in 0.63s\n"
+ },
+ {
+  "kind": "sign: angle convention flipped",
+  "line": 414,
+  "span": [
+   14106,
+   14115
+  ],
+  "old": "sin(beta)",
+  "new": "(-sin(beta))",
+  "mod": "iam",
+  "rc": 1,
+  "tail": "4)\n\ntests\\test_iam.py:142: AssertionError\n=========================== short test summary info ===========================\nFAILED tests/test_iam.py::test_martin_ruiz_diffuse - AssertionError: \n!!!!!!!!!!!!!!!!!!!!!!!!!! stopping after 1 failures !!!!!!!!!!!!!!!!!!!!!!!!!!\n1 failed, 9 passed in 0.66s\n"
+ },
+ {
+  "kind": "unit: degrees read as radians",
+  "line": 3802,
+  "span": [
+   144745,
+   144763
+  ],
+  "old": "tools.cosd(zenith)",
+  "new": "np.cos(zenith)",
+  "mod": "irradiance",
+  "rc": 1,
+  "tail": ": AssertionError\n=========================== short test summary info ===========================\nFAILED tests/test_irradiance.py::test_dni - AssertionError: Series are different\n!!!!!!!!!!!!!!!!!!!!!!!!!! stopping after 1 failures !!!!!!!!!!!!!!!!!!!!!!!!!!\n1 failed, 117 passed, 10 skipped in 2.72s\n"
+ },
+ {
+  "kind": "unit: degrees read as radians",
+  "line": 364,
+  "span": [
+   14620,
+   14636
+  ],
+  "old": "tand(slope_tilt)",
+  "new": "np.tan(slope_tilt)",
+  "mod": "tracking",
+  "rc": 1,
+  "tail": "sts\\test_tracking.py:396: AssertionError\n=========================== short test summary info ===========================\nFAILED tests/test_tracking.py::test_calc_axis_tilt - assert np.False_\n!!!!!!!!!!!!!!!!!!!!!!!!!! stopping after 1 failures !!!!!!!!!!!!!!!!!!!!!!!!!!\n1 failed, 15 passed in 0.82s\n"
+ },
+ {
+  "kind": "special value: guard removed",
+  "line": 1796,
+  "span": [
+   66080,
+   66126
+  ],
+  "old": "np.where(input_is_nan, np.nan, clearsky_index)",
+  "new": "(np.nan)",
+  "mod": "irradiance",
+  "rc": 1,
+  "tail": "e.py:1490: AssertionError\n=========================== short test summary info ===========================\nFAILED tests/test_irradiance.py::test_clearsky_index - AssertionError: \n!!!!!!!!!!!!!!!!!!!!!!!!!! stopping after 1 failures !!!!!!!!!!!!!!!!!!!!!!!!!!\n1 failed, 125 passed, 10 skipped in 2.71s\n"
+ },
+ {
+  "kind": "special value: guard removed",
+  "line": 2043,
+  "span": [
+   74232,
+   74336
+  ],
+  "old": "np.where(\n        is_cloudy,\n        0.37 + 0.962*kt,\n        41.4 + kt*(-118.5 + kt*(66.05 + 31.9*kt)))",
+  "new": "(0.37 + 0.962*kt)",
+  "mod": "irradiance",
+  "rc": 1,
+  "tail": "7: AssertionError\n=========================== short test summary info ===========================\nFAILED tests/test_irradiance.py::test_disc_value[93193-expected0] - Assertion...\n!!!!!!!!!!!!!!!!!!!!!!!!!! stopping after 1 failures !!!!!!!!!!!!!!!!!!!!!!!!!!\n1 failed, 89 passed, 10 skipped in 1.24s\n"
+ },
+ {
+  "kind": "special value: guard removed",
+  "line": 252,
+  "span": [
+   9812,
+   9856
+  ],
+  "old": "np.where(snow_events > 0, effective_snow, 0)",
+  "new": "(effective_snow)",
+  "mod": "snow",
+  "rc": 1,
+  "tail": "ts\\test_snow.py:146: AssertionError\n=========================== short test summary info ===========================\nFAILED tests/test_snow.py::test__townsend_effective_snow - AssertionError: \n!!!!!!!!!!!!!!!!!!!!!!!!!! stopping after 1 failures !!!!!!!!!!!!!!!!!!!!!!!!!!\n1 failed, 8 passed in 0.60s\n"
+ },
+ {
+  "kind": "unit: kelvin offset dropped",
+  "line": 929,
+  "span": [
+   36506,
+   36512
+  ],
+  "old": "273.15",
+  "new": "0.0",
+  "mod": "temperature",
+  "rc": 1,
+  "tail": "/testing.pyx:227: AssertionError\n=========================== short test summary info ===========================\nFAILED tests/test_temperature.py::test_fuentes[pvwatts_8760_rackmount.csv-45]\n!!!!!!!!!!!!!!!!!!!!!!!!!! stopping after 1 failures !!!!!!!!!!!!!!!!!!!!!!!!!!\n1 failed, 19 passed in 0.75s\n"
+ },
+ {
+  "kind": "special value: guard removed",
+  "line": 856,
+  "span": [
+   29025,
+   29064
+  ],
+  "old": "np.where(np.abs(aoi) >= 90.0, 0.0, iam)",
+  "new": "(0.0)",
+  "mod": "iam",
+  "rc": 1,
+  "tail": "ib\\iam.py:860: AttributeError\n=========================== short test summary info ===========================\nFAILED tests/test_iam.py::test_schlick - AttributeError: 'float' object has n...\n!!!!!!!!!!!!!!!!!!!!!!!!!! stopping after 1 failures !!!!!!!!!!!!!!!!!!!!!!!!!!\n1 failed, 36 passed in 0.99s\n"
+ },
+ {
+  "kind": "unit: degrees read as radians",
+  "line": 197,
+  "span": [
+   7580,
+   7604
+  ],
+  "old": "tools.cosd(surface_tilt)",
+  "new": "np.cos(surface_tilt)",
+  "mod": "irradiance",
+  "rc": 1,
+  "tail": "nce.py:224: AssertionError\n=========================== short test summary info ===========================\nFAILED tests/test_irradiance.py::test_klucher_series - AssertionError: \n!!!!!!!!!!!!!!!!!!!!!!!!!! stopping after 1 failures !!!!!!!!!!!!!!!!!!!!!!!!!!\n1 failed, 40 passed, 10 skipped in 0.89s\n"
+ },
+ {
+  "kind": "sign: angle convention flipped",
+  "line": 174,
+  "span": [
+   5802,
+   5814
+  ],
+  "old": "np.sin(beta)",
+  "new": "(-np.sin(beta))",
+  "mod": "shading",
+  "rc": 1,
+  "tail": "esting.pyx:227: AssertionError\n=========================== short test summary info ===========================\nFAILED tests/test_shading.py::test_masking_angle_passias_series - AssertionEr...\n!!!!!!!!!!!!!!!!!!!!!!!!!! stopping after 1 failures !!!!!!!!!!!!!!!!!!!!!!!!!!\n1 failed, 5 passed in 0.65s\n"
+ },
+ {
+  "kind": "unit: degrees read as radians",
+  "line": 237,
+  "span": [
+   8194,
+   8215
+  ],
+  "old": "cosd(masking_angle/2)",
+  "new": "np.cos(masking_angle/2)",
+  "mod": "shading",
+  "rc": 1,
+  "tail": "esting.pyx:227: AssertionError\n=========================== short test summary info ===========================\nFAILED tests/test_shading.py::test_sky_diffuse_passias_series - AssertionErro...\n!!!!!!!!!!!!!!!!!!!!!!!!!! stopping after 1 failures !!!!!!!!!!!!!!!!!!!!!!!!!!\n1 failed, 9 passed in 0.65s\n"
+ },
+ {
+  "kind": "special value: guard removed",
+  "line": 1305,
+  "span": [
+   44601,
+   44672
+  ],
+  "old": "np.where(np.isclose(cos_azi, -1.0, rtol=0.0, atol=1e-8), -1.0, cos_azi)",
+  "new": "(-1.0)",
+  "mod": "solarposition",
+  "rc": 1,
+  "tail": "8: AssertionError\n=========================== short test summary info ===========================\nFAILED tests/test_solarposition.py::test_analytical_azimuth - AssertionError:...\n!!!!!!!!!!!!!!!!!!!!!!!!!! stopping after 1 failures !!!!!!!!!!!!!!!!!!!!!!!!!!\n1 failed, 29 passed, 10 skipped in 1.62s\n"
+ },
+ {
+  "kind": "unit: conversion dropped",
+  "line": 304,
+  "span": [
+   12790,
+   12863
+  ],
+  "old": "np.degrees(\n        np.arctan2(unit_normal[..., 0], unit_normal[..., 1]))",
+  "new": "(np.arctan2(unit_normal[..., 0], unit_normal[..., 1]))",
+  "mod": "tracking",
+  "rc": 1,
+  "tail": "esting.pyx:227: AssertionError\n=========================== short test summary info ===========================\nFAILED tests/test_tracking.py::test_azimuth_north_south - AssertionError: Dat...\n!!!!!!!!!!!!!!!!!!!!!!!!!! stopping after 1 failures !!!!!!!!!!!!!!!!!!!!!!!!!!\n1 failed, 5 passed in 0.61s\n"
+ },
+ {
+  "kind": "sign: angle convention flipped",
+  "line": 248,
+  "span": [
+   10741,
+   10757
+  ],
+  "old": "sind(-axis_tilt)",
+  "new": "(-sind(-axis_tilt))",
+  "mod": "tracking",
+  "rc": 1,
+  "tail": "\ntests\\test_tracking.py:202: AssertionError\n=========================== short test summary info ===========================\nFAILED tests/test_tracking.py::test__unit_normal - AssertionError: \n!!!!!!!!!!!!!!!!!!!!!!!!!! stopping after 1 failures !!!!!!!!!!!!!!!!!!!!!!!!!!\n1 failed, 9 passed in 0.61s\n"
+ },
+ {
+  "kind": "special value: guard removed",
+  "line": 2825,
+  "span": [
+   103714,
+   103743
+  ],
+  "old": "np.where(kt > 0.8, 0.165, df)",
+  "new": "(0.165)",
+  "mod": "irradiance",
+  "rc": 1,
+  "tail": ": AssertionError\n=========================== short test summary info ===========================\nFAILED tests/test_irradiance.py::test_erbs - AssertionError: DataFrame.iloc[:...\n!!!!!!!!!!!!!!!!!!!!!!!!!! stopping after 1 failures !!!!!!!!!!!!!!!!!!!!!!!!!!\n1 failed, 107 passed, 10 skipped in 2.25s\n"
+ },
+ {
+  "kind": "unit: degrees read as radians",
+  "line": 318,
+  "span": [
+   10820,
+   10838
+  ],
+  "old": "tools.cosd(zenith)",
+  "new": "np.cos(zenith)",
+  "mod": "clearsky",
+  "rc": 1,
+  "tail": "sting.pyx:227: AssertionError\n=========================== short test summary info ===========================\nFAILED tests/test_clearsky.py::test_haurwitz - AssertionError: DataFrame.iloc...\n!!!!!!!!!!!!!!!!!!!!!!!!!! stopping after 1 failures !!!!!!!!!!!!!!!!!!!!!!!!!!\n1 failed, 13 passed in 0.72s\n"
+ },
+ {
+  "kind": "unit: degrees read as radians",
+  "line": 163,
+  "span": [
+   6038,
+   6068
+  ],
+  "old": "sind(solar_elevation_positive)",
+  "new": "np.sin(solar_elevation_positive)",
+  "mod": "albedo",
+  "rc": 1,
+  "tail": "\ntests\\test_albedo.py:14: AssertionError\n=========================== short test summary info ===========================\nFAILED tests/test_albedo.py::test_inland_water_dvoracek_default - AssertionEr...\n!!!!!!!!!!!!!!!!!!!!!!!!!! stopping after 1 failures !!!!!!!!!!!!!!!!!!!!!!!!!!\n1 failed in 0.48s\n"
+ },
+ {
+  "kind": "limit: physical bound removed",
+  "line": 851,
+  "span": [
+   33098,
+   33130
+  ],
+  "old": "np.clip(tground, 293.15, tinoct)",
+  "new": "(tground)",
+  "mod": "temperature",
+  "rc": 0,
+  "tail": ".................................                                        [100%]\n33 passed in 0.41s\n"
+ },
+ {
+  "kind": "sign: angle convention flipped",
+  "line": 417,
+  "span": [
+   15812,
+   15820
+  ],
+  "old": "sind(dg)",
+  "new": "(-sind(dg))",
+  "mod": "tracking",
+  "rc": 1,
+  "tail": "sts\\test_tracking.py:400: AssertionError\n=========================== short test summary info ===========================\nFAILED tests/test_tracking.py::test_calc_axis_tilt - assert np.False_\n!!!!!!!!!!!!!!!!!!!!!!!!!! stopping after 1 failures !!!!!!!!!!!!!!!!!!!!!!!!!!\n1 failed, 15 passed in 0.72s\n"
+ },
+ {
+  "kind": "unit: conversion dropped",
+  "line": 406,
+  "span": [
+   13842,
+   13866
+  ],
+  "old": "np.radians(surface_tilt)",
+  "new": "(surface_tilt)",
+  "mod": "iam",
+  "rc": 1,
+  "tail": "4)\n\ntests\\test_iam.py:142: AssertionError\n=========================== short test summary info ===========================\nFAILED tests/test_iam.py::test_martin_ruiz_diffuse - AssertionError: \n!!!!!!!!!!!!!!!!!!!!!!!!!! stopping after 1 failures !!!!!!!!!!!!!!!!!!!!!!!!!!\n1 failed, 9 passed in 0.58s\n"
+ },
+ {
+  "kind": "unit: degrees read as radians",
+  "line": 332,
+  "span": [
+   12049,
+   12064
+  ],
+  "old": "sind(axis_tilt)",
+  "new": "np.sin(axis_tilt)",
+  "mod": "shading",
+  "rc": 1,
+  "tail": "hading.py:195: AssertionError\n=========================== short test summary info ===========================\nFAILED tests/test_shading.py::test_projected_solar_zenith_angle_numeric - Ass...\n!!!!!!!!!!!!!!!!!!!!!!!!!! stopping after 1 failures !!!!!!!!!!!!!!!!!!!!!!!!!!\n1 failed, 11 passed in 0.56s\n"
+ },
+ {
+  "kind": "unit: kelvin offset dropped",
+  "line": 332,
+  "span": [
+   11143,
+   11149
+  ],
+  "old": "273.15",
+  "new": "0.0",
+  "mod": "atmosphere",
+  "rc": 1,
+  "tail": "ow-to/capture-warnings.html\n=========================== short test summary info ===========================\nFAILED tests/test_atmosphere.py::test_gueymard94_pw - AssertionError: \n!!!!!!!!!!!!!!!!!!!!!!!!!! stopping after 1 failures !!!!!!!!!!!!!!!!!!!!!!!!!!\n1 failed, 13 passed, 2 warnings in 0.59s\n"
+ },
+ {
+  "kind": "limit: physical bound removed",
+  "line": 89,
+  "span": [
+   2933,
+   2951
+  ],
+  "old": "np.maximum(0, iam)",
+  "new": "(0)",
+  "mod": "iam",
+  "rc": 1,
+  "tail": "    , 0.      ,      nan])\n\ntests\\test_iam.py:24: AssertionError\n=========================== short test summary info ===========================\nFAILED tests/test_iam.py::test_ashrae - AssertionError: \n!!!!!!!!!!!!!!!!!!!!!!!!!! stopping after 1 failures !!!!!!!!!!!!!!!!!!!!!!!!!!\n1 failed in 0.53s\n"
+ },
+ {
+  "kind": "special value: guard removed",
+  "line": 2000,
+  "span": [
+   73184,
+   73212
+  ],
+  "old": "np.where(bad_values, 0, dni)",
+  "new": "(0)",
+  "mod": "irradiance",
+  "rc": 1,
+  "tail": "8: AssertionError\n=========================== short test summary info ===========================\nFAILED tests/test_irradiance.py::test_disc_value[93193-expected0] - Assertion...\n!!!!!!!!!!!!!!!!!!!!!!!!!! stopping after 1 failures !!!!!!!!!!!!!!!!!!!!!!!!!!\n1 failed, 89 passed, 10 skipped in 1.21s\n"
+ },
+ {
+  "kind": "unit: conversion dropped",
+  "line": 476,
+  "span": [
+   17989,
+   18007
+  ],
+  "old": "np.degrees(beta_c)",
+  "new": "(beta_c)",
+  "mod": "tracking",
+  "rc": 1,
+  "tail": "sts\\test_tracking.py:400: AssertionError\n=========================== short test summary info ===========================\nFAILED tests/test_tracking.py::test_calc_axis_tilt - assert np.False_\n!!!!!!!!!!!!!!!!!!!!!!!!!! stopping after 1 failures !!!!!!!!!!!!!!!!!!!!!!!!!!\n1 failed, 15 passed in 0.79s\n"
+ },
+ {
+  "kind": "special value: guard removed",
+  "line": 399,
+  "span": [
+   13604,
+   13654
+  ],
+  "old": "np.where(surface_tilt == 0, zeroang, surface_tilt)",
+  "new": "(zeroang)",
+  "mod": "iam",
+  "rc": 1,
+  "tail": "4)\n\ntests\\test_iam.py:142: AssertionError\n=========================== short test summary info ===========================\nFAILED tests/test_iam.py::test_martin_ruiz_diffuse - AssertionError: \n!!!!!!!!!!!!!!!!!!!!!!!!!! stopping after 1 failures !!!!!!!!!!!!!!!!!!!!!!!!!!\n1 failed, 9 passed in 0.62s\n"
+ },
+ {
+  "kind": "special value: guard removed",
+  "line": 256,
+  "span": [
+   8823,
+   8860
+  ],
+  "old": "np.where(isleap, lt_leap, lt_no_leap)",
+  "new": "(lt_leap)",
+  "mod": "clearsky",
+  "rc": 1,
+  "tail": "esting.pyx:227: AssertionError\n=========================== short test summary info ===========================\nFAILED tests/test_clearsky.py::test_lookup_linke_turbidity - AssertionError: ...\n!!!!!!!!!!!!!!!!!!!!!!!!!! stopping after 1 failures !!!!!!!!!!!!!!!!!!!!!!!!!!\n1 failed, 7 passed in 0.68s\n"
+ },
+ {
+  "kind": "special value: NaN becomes 0",
+  "line": 1309,
+  "span": [
+   49428,
+   49434
+  ],
+  "old": "np.nan",
+  "new": "0.0",
+  "mod": "irradiance",
+  "rc": 0,
+  "tail": "...........................sssssssss.s.................................. [ 50%]\n.......................................................................  [100%]\n133 passed, 10 skipped in 2.27s\n"
+ },
+ {
+  "kind": "unit: degrees read as radians",
+  "line": 417,
+  "span": [
+   15824,
+   15832
+  ],
+  "old": "sind(ba)",
+  "new": "np.sin(ba)",
+  "mod": "tracking",
+  "rc": 1,
+  "tail": "sts\\test_tracking.py:400: AssertionError\n=========================== short test summary info ===========================\nFAILED tests/test_tracking.py::test_calc_axis_tilt - assert np.False_\n!!!!!!!!!!!!!!!!!!!!!!!!!! stopping after 1 failures !!!!!!!!!!!!!!!!!!!!!!!!!!\n1 failed, 15 passed in 0.74s\n"
+ },
+ {
+  "kind": "unit: conversion dropped",
+  "line": 834,
+  "span": [
+   29893,
+   30009
+  ],
+  "old": "np.degrees(np.arcsin(\n        np.cos(LatR) * np.cos(DecR) * np.cos(HrAngleR) +\n        np.sin(LatR) * np.sin(DecR)))",
+  "new": "(np.arcsin(\n        np.cos(LatR) * np.cos(DecR) * np.cos(HrAngleR) +\n        np.sin(LatR) * np.sin(DecR)))",
+  "mod": "solarposition",
+  "rc": 1,
+  "tail": "227: AssertionError\n=========================== short test summary info ===========================\nFAILED tests/test_solarposition.py::test_ephemeris_physical - AssertionError:...\n!!!!!!!!!!!!!!!!!!!!!!!!!! stopping after 1 failures !!!!!!!!!!!!!!!!!!!!!!!!!!\n1 failed, 6 passed, 9 skipped in 0.86s\n"
+ },
+ {
+  "kind": "special value: guard removed",
+  "line": 3068,
+  "span": [
+   111668,
+   111698
+  ],
+  "old": "np.where(bad_values, ghi, dhi)",
+  "new": "(ghi)",
+  "mod": "irradiance",
+  "rc": 1,
+  "tail": "ance.py:1241: AssertionError\n=========================== short test summary info ===========================\nFAILED tests/test_irradiance.py::test_orgill_hollands - assert False\n!!!!!!!!!!!!!!!!!!!!!!!!!! stopping after 1 failures !!!!!!!!!!!!!!!!!!!!!!!!!!\n1 failed, 110 passed, 10 skipped in 2.39s\n"
+ },
+ {
+  "kind": "sign: angle convention flipped",
+  "line": 251,
+  "span": [
+   10791,
+   10802
+  ],
+  "old": "sind(theta)",
+  "new": "(-sind(theta))",
+  "mod": "tracking",
+  "rc": 1,
+  "tail": "esting.pyx:227: AssertionError\n=========================== short test summary info ===========================\nFAILED tests/test_tracking.py::test_azimuth_north_south - AssertionError: Dat...\n!!!!!!!!!!!!!!!!!!!!!!!!!! stopping after 1 failures !!!!!!!!!!!!!!!!!!!!!!!!!!\n1 failed, 5 passed in 0.59s\n"
+ },
+ {
+  "kind": "unit: conversion dropped",
+  "line": 194,
+  "span": [
+   6681,
+   6700
+  ],
+  "old": "np.degrees(psi_avg)",
+  "new": "(psi_avg)",
+  "mod": "shading",
+  "rc": 1,
+  "tail": "esting.pyx:227: AssertionError\n=========================== short test summary info ===========================\nFAILED tests/test_shading.py::test_masking_angle_passias_series - AssertionEr...\n!!!!!!!!!!!!!!!!!!!!!!!!!! stopping after 1 failures !!!!!!!!!!!!!!!!!!!!!!!!!!\n1 failed, 5 passed in 0.59s\n"
+ },
+ {
+  "kind": "unit: conversion dropped",
+  "line": 817,
+  "span": [
+   29244,
+   29265
+  ],
+  "old": "np.radians(EccenAnom)",
+  "new": "(EccenAnom)",
+  "mod": "solarposition",
+  "rc": 1,
+  "tail": "227: AssertionError\n=========================== short test summary info ===========================\nFAILED tests/test_solarposition.py::test_ephemeris_physical - AssertionError:...\n!!!!!!!!!!!!!!!!!!!!!!!!!! stopping after 1 failures !!!!!!!!!!!!!!!!!!!!!!!!!!\n1 failed, 6 passed, 9 skipped in 0.93s\n"
+ },
+ {
+  "kind": "unit: degrees read as radians",
+  "line": 167,
+  "span": [
+   7790,
+   7811
+  ],
+  "old": "cosd(cross_axis_tilt)",
+  "new": "np.cos(cross_axis_tilt)",
+  "mod": "tracking",
+  "rc": 1,
+  "tail": "sts\\test_tracking.py:404: AssertionError\n=========================== short test summary info ===========================\nFAILED tests/test_tracking.py::test_calc_axis_tilt - AssertionError: \n!!!!!!!!!!!!!!!!!!!!!!!!!! stopping after 1 failures !!!!!!!!!!!!!!!!!!!!!!!!!!\n1 failed, 15 passed in 0.79s\n"
+ },
+ {
+  "kind": "unit: conversion dropped",
+  "line": 790,
+  "span": [
+   26599,
+   26614
+  ],
+  "old": "np.degrees(aoi)",
+  "new": "(aoi)",
+  "mod": "iam",
+  "rc": 1,
+  "tail": "\n\ntests\\test_iam.py:334: AssertionError\n=========================== short test summary info ===========================\nFAILED tests/test_iam.py::test_marion_diffuse_model - AssertionError: \n!!!!!!!!!!!!!!!!!!!!!!!!!! stopping after 1 failures !!!!!!!!!!!!!!!!!!!!!!!!!!\n1 failed, 22 passed in 0.70s\n"
+ },
+ {
+  "kind": "unit: degrees read as radians",
+  "line": 390,
+  "span": [
+   15204,
+   15212
+  ],
+  "old": "sind(dg)",
+  "new": "np.sin(dg)",
+  "mod": "tracking",
+  "rc": 1,
+  "tail": "sts\\test_tracking.py:400: AssertionError\n=========================== short test summary info ===========================\nFAILED tests/test_tracking.py::test_calc_axis_tilt - assert np.False_\n!!!!!!!!!!!!!!!!!!!!!!!!!! stopping after 1 failures !!!!!!!!!!!!!!!!!!!!!!!!!!\n1 failed, 15 passed in 0.76s\n"
+ },
+ {
+  "kind": "unit: degrees read as radians",
+  "line": 297,
+  "span": [
+   12502,
+   12517
+  ],
+  "old": "cosd(axis_tilt)",
+  "new": "np.cos(axis_tilt)",
+  "mod": "tracking",
+  "rc": 1,
+  "tail": "sting.pyx:227: AssertionError\n=========================== short test summary info ===========================\nFAILED tests/test_tracking.py::test_axis_tilt - AssertionError: DataFrame.ilo...\n!!!!!!!!!!!!!!!!!!!!!!!!!! stopping after 1 failures !!!!!!!!!!!!!!!!!!!!!!!!!!\n1 failed, 10 passed in 0.58s\n"
+ },
+ {
+  "kind": "sign: angle convention flipped",
+  "line": 820,
+  "span": [
+   29390,
+   29408
+  ],
+  "old": "np.sin(ObliquityR)",
+  "new": "(-np.sin(ObliquityR))",
+  "mod": "solarposition",
+  "rc": 1,
+  "tail": "227: AssertionError\n=========================== short test summary info ===========================\nFAILED tests/test_solarposition.py::test_ephemeris_physical - AssertionError:...\n!!!!!!!!!!!!!!!!!!!!!!!!!! stopping after 1 failures !!!!!!!!!!!!!!!!!!!!!!!!!!\n1 failed, 6 passed, 9 skipped in 0.86s\n"
+ },
+ {
+  "kind": "sign: angle convention flipped",
+  "line": 1555,
+  "span": [
+   58094,
+   58118
+  ],
+  "old": "tools.sind(surface_tilt)",
+  "new": "(-tools.sind(surface_tilt))",
+  "mod": "irradiance",
+  "rc": 1,
+  "tail": "7: AssertionError\n=========================== short test summary info ===========================\nFAILED tests/test_irradiance.py::test_perez_driesse - AssertionError: Series ...\n!!!!!!!!!!!!!!!!!!!!!!!!!! stopping after 1 failures !!!!!!!!!!!!!!!!!!!!!!!!!!\n1 failed, 47 passed, 10 skipped in 0.97s\n"
+ },
+ {
+  "kind": "unit: conversion dropped",
+  "line": 173,
+  "span": [
+   5755,
+   5789
+  ],
+  "old": "np.radians(np.array(surface_tilt))",
+  "new": "(np.array(surface_tilt))",
+  "mod": "shading",
+  "rc": 1,
+  "tail": "esting.pyx:227: AssertionError\n=========================== short test summary info ===========================\nFAILED tests/test_shading.py::test_masking_angle_passias_series - AssertionEr...\n!!!!!!!!!!!!!!!!!!!!!!!!!! stopping after 1 failures !!!!!!!!!!!!!!!!!!!!!!!!!!\n1 failed, 5 passed in 0.58s\n"
+ },
+ {
+  "kind": "unit: degrees read as radians",
+  "line": 46,
+  "span": [
+   1321,
+   1339
+  ],
+  "old": "sind(surface_tilt)",
+  "new": "np.sin(surface_tilt)",
+  "mod": "shading",
+  "rc": 1,
+  "tail": "> = np.allclose\n\ntests\\test_shading.py:31: AssertionError\n=========================== short test summary info ===========================\nFAILED tests/test_shading.py::test__ground_angle - assert False\n!!!!!!!!!!!!!!!!!!!!!!!!!! stopping after 1 failures !!!!!!!!!!!!!!!!!!!!!!!!!!\n1 failed in 0.56s\n"
+ },
+ {
+  "kind": "special value: NaN becomes 0",
+  "line": 2526,
+  "span": [
+   92644,
+   92650
+  ],
+  "old": "np.nan",
+  "new": "0.0",
+  "mod": "irradiance",
+  "rc": 1,
+  "tail": ": AssertionError\n=========================== short test summary info ===========================\nFAILED tests/test_irradiance.py::test_gti_dirint - AssertionError: DataFrame....\n!!!!!!!!!!!!!!!!!!!!!!!!!! stopping after 1 failures !!!!!!!!!!!!!!!!!!!!!!!!!!\n1 failed, 105 passed, 10 skipped in 1.84s\n"
+ },
+ {
+  "kind": "unit: conversion dropped",
+  "line": 801,
+  "span": [
+   28567,
+   28656
+  ],
+  "old": "np.radians(\n        23.452294 - 0.0130125 * T1 - 1.64e-06 * T1 ** 2 + 5.03e-07 * T1 ** 3)",
+  "new": "(23.452294 - 0.0130125 * T1 - 1.64e-06 * T1 ** 2 + 5.03e-07 * T1 ** 3)",
+  "mod": "solarposition",
+  "rc": 1,
+  "tail": "227: AssertionError\n=========================== short test summary info ===========================\nFAILED tests/test_solarposition.py::test_ephemeris_physical - AssertionError:...\n!!!!!!!!!!!!!!!!!!!!!!!!!! stopping after 1 failures !!!!!!!!!!!!!!!!!!!!!!!!!!\n1 failed, 6 passed, 9 skipped in 0.95s\n"
+ },
+ {
+  "kind": "special value: guard removed",
+  "line": 2959,
+  "span": [
+   107951,
+   107994
+  ],
+  "old": "np.where(kt > 0.216, np.polyval(p, kt), df)",
+  "new": "(np.polyval(p, kt))",
+  "mod": "irradiance",
+  "rc": 1,
+  "tail": "016: AssertionError\n=========================== short test summary info ===========================\nFAILED tests/test_irradiance.py::test_ghi_from_poa_driesse - AssertionError: \n!!!!!!!!!!!!!!!!!!!!!!!!!! stopping after 1 failures !!!!!!!!!!!!!!!!!!!!!!!!!!\n1 failed, 103 passed, 10 skipped in 1.56s\n"
+ },
+ {
+  "kind": "unit: degrees read as radians",
+  "line": 1152,
+  "span": [
+   43346,
+   43370
+  ],
+  "old": "tools.cosd(surface_tilt)",
+  "new": "np.cos(surface_tilt)",
+  "mod": "irradiance",
+  "rc": 1,
+  "tail": "st_irradiance.py:325: AssertionError\n=========================== short test summary info ===========================\nFAILED tests/test_irradiance.py::test_king - AssertionError: \n!!!!!!!!!!!!!!!!!!!!!!!!!! stopping after 1 failures !!!!!!!!!!!!!!!!!!!!!!!!!!\n1 failed, 45 passed, 10 skipped in 0.96s\n"
+ },
+ {
+  "kind": "unit: degrees read as radians",
+  "line": 1328,
+  "span": [
+   50019,
+   50043
+  ],
+  "old": "tools.sind(surface_tilt)",
+  "new": "np.sin(surface_tilt)",
+  "mod": "irradiance",
+  "rc": 1,
+  "tail": "7: AssertionError\n=========================== short test summary info ===========================\nFAILED tests/test_irradiance.py::test_perez - AssertionError: Series are diff...\n!!!!!!!!!!!!!!!!!!!!!!!!!! stopping after 1 failures !!!!!!!!!!!!!!!!!!!!!!!!!!\n1 failed, 46 passed, 10 skipped in 0.91s\n"
+ },
+ {
+  "kind": "special value: guard removed",
+  "line": 181,
+  "span": [
+   8410,
+   8482
+  ],
+  "old": "np.where(\n                temp < 1, omega_correction,\n                0)",
+  "new": "(omega_correction)",
+  "mod": "tracking",
+  "rc": 1,
+  "tail": "as/_libs/testing.pyx:227: AssertionError\n=========================== short test summary info ===========================\nFAILED tests/test_tracking.py::test_solar_noon - AssertionError: DataFrame.il...\n!!!!!!!!!!!!!!!!!!!!!!!!!! stopping after 1 failures !!!!!!!!!!!!!!!!!!!!!!!!!!\n1 failed in 0.59s\n"
+ },
+ {
+  "kind": "special value: guard removed",
+  "line": 3948,
+  "span": [
+   150109,
+   150139
+  ],
+  "old": "np.where(bad_values, ghi, dhi)",
+  "new": "(ghi)",
+  "mod": "irradiance",
+  "rc": 1,
+  "tail": ": AssertionError\n=========================== short test summary info ===========================\nFAILED tests/test_irradiance.py::test_louche - AssertionError: Attributes of ...\n!!!!!!!!!!!!!!!!!!!!!!!!!! stopping after 1 failures !!!!!!!!!!!!!!!!!!!!!!!!!!\n1 failed, 129 passed, 10 skipped in 2.72s\n"
+ },
+ {
+  "kind": "unit: conversion dropped",
+  "line": 238,
+  "span": [
+   8809,
+   8842
+  ],
+  "old": "np.rad2deg(np.arccos(projection))",
+  "new": "(np.arccos(projection))",
+  "mod": "irradiance",
+  "rc": 1,
+  "tail": "7: AssertionError\n=========================== short test summary info ===========================\nFAILED tests/test_irradiance.py::test_poa_components - AssertionError: DataFr...\n!!!!!!!!!!!!!!!!!!!!!!!!!! stopping after 1 failures !!!!!!!!!!!!!!!!!!!!!!!!!!\n1 failed, 86 passed, 10 skipped in 1.19s\n"
+ },
+ {
+  "kind": "limit: physical bound removed",
+  "line": 2615,
+  "span": [
+   96006,
+   96024
+  ],
+  "old": "np.maximum(dhi, 0)",
+  "new": "(dhi)",
+  "mod": "irradiance",
+  "rc": 0,
+  "tail": "...........................sssssssss.s.................................. [ 50%]\n.......................................................................  [100%]\n133 passed, 10 skipped in 2.21s\n"
+ },
+ {
+  "kind": "unit: degrees read as radians",
+  "line": 308,
+  "span": [
+   10341,
+   10350
+  ],
+  "old": "cosd(aoi)",
+  "new": "np.cos(aoi)",
+  "mod": "iam",
+  "rc": 1,
+  "tail": "y(0.98987)\n\ntests\\test_iam.py:102: AssertionError\n=========================== short test summary info ===========================\nFAILED tests/test_iam.py::test_martin_ruiz - AssertionError: \n!!!!!!!!!!!!!!!!!!!!!!!!!! stopping after 1 failures !!!!!!!!!!!!!!!!!!!!!!!!!!\n1 failed, 7 passed in 0.61s\n"
+ },
+ {
+  "kind": "unit: conversion dropped",
+  "line": 237,
+  "span": [
+   7790,
+   7863
+  ],
+  "old": "np.radians(90 - z +\n              244.0 / (165 + 47.0 * (90 - z) ** 1.1))",
+  "new": "(90 - z +\n              244.0 / (165 + 47.0 * (90 - z) ** 1.1))",
+  "mod": "atmosphere",
+  "rc": 1,
+  "tail": "mosphere.py:43: AssertionError\n=========================== short test summary info ===========================\nFAILED tests/test_atmosphere.py::test_airmass[pickering2002-expected6] - Asse...\n!!!!!!!!!!!!!!!!!!!!!!!!!! stopping after 1 failures !!!!!!!!!!!!!!!!!!!!!!!!!!\n1 failed, 8 passed in 0.54s\n"
+ },
+ {
+  "kind": "limit: physical bound removed",
+  "line": 578,
+  "span": [
+   19437,
+   19459
+  ],
+  "old": "np.clip(iam, 0, upper)",
+  "new": "(iam)",
+  "mod": "iam",
+  "rc": 1,
+  "tail": "\n\ntests\\test_iam.py:296: AssertionError\n=========================== short test summary info ===========================\nFAILED tests/test_iam.py::test_sapm[aoi1-expected1] - AssertionError: \n!!!!!!!!!!!!!!!!!!!!!!!!!! stopping after 1 failures !!!!!!!!!!!!!!!!!!!!!!!!!!\n1 failed, 19 passed in 0.62s\n"
+ },
+ {
+  "kind": "unit: degrees read as radians",
+  "line": 250,
+  "span": [
+   10769,
+   10780
+  ],
+  "old": "cosd(theta)",
+  "new": "np.cos(theta)",
+  "mod": "tracking",
+  "rc": 1,
+  "tail": "\ntests\\test_tracking.py:202: AssertionError\n=========================== short test summary info ===========================\nFAILED tests/test_tracking.py::test__unit_normal - AssertionError: \n!!!!!!!!!!!!!!!!!!!!!!!!!! stopping after 1 failures !!!!!!!!!!!!!!!!!!!!!!!!!!\n1 failed, 9 passed in 0.59s\n"
+ },
+ {
+  "kind": "sign: angle convention flipped",
+  "line": 1328,
+  "span": [
+   50019,
+   50043
+  ],
+  "old": "tools.sind(surface_tilt)",
+  "new": "(-tools.sind(surface_tilt))",
+  "mod": "irradiance",
+  "rc": 1,
+  "tail": "7: AssertionError\n=========================== short test summary info ===========================\nFAILED tests/test_irradiance.py::test_perez - AssertionError: Series are diff...\n!!!!!!!!!!!!!!!!!!!!!!!!!! stopping after 1 failures !!!!!!!!!!!!!!!!!!!!!!!!!!\n1 failed, 46 passed, 10 skipped in 0.88s\n"
+ },
+ {
+  "kind": "sign: angle convention flipped",
+  "line": 817,
+  "span": [
+   29237,
+   29271
+  ],
+  "old": "np.tan(np.radians(EccenAnom) / 2.)",
+  "new": "(-np.tan(np.radians(EccenAnom) / 2.))",
+  "mod": "solarposition",
+  "rc": 1,
+  "tail": "227: AssertionError\n=========================== short test summary info ===========================\nFAILED tests/test_solarposition.py::test_ephemeris_physical - AssertionError:...\n!!!!!!!!!!!!!!!!!!!!!!!!!! stopping after 1 failures !!!!!!!!!!!!!!!!!!!!!!!!!!\n1 failed, 6 passed, 9 skipped in 0.85s\n"
+ },
+ {
+  "kind": "special value: NaN becomes 0",
+  "line": 1179,
+  "span": [
+   46476,
+   46482
+  ],
+  "old": "np.nan",
+  "new": "0.0",
+  "mod": "temperature",
+  "rc": 0,
+  "tail": " pilot\\w3\\pvlib\\temperature.py:1186: RuntimeWarning: invalid value encountered in divide\n    smoothed = numerator / denominator\n\n-- Docs: https://docs.pytest.org/en/stable/how-to/capture-warnings.html\n33 passed, 2 warnings in 0.40s\n"
+ },
+ {
+  "kind": "limit: physical bound removed",
+  "line": 1075,
+  "span": [
+   40992,
+   41029
+  ],
+  "old": "np.maximum(cos_solar_zenith, 0.01745)",
+  "new": "(cos_solar_zenith)",
+  "mod": "irradiance",
+  "rc": 1,
+  "tail": "y:528: AssertionError\n=========================== short test summary info ===========================\nFAILED tests/test_irradiance.py::test_sky_diffuse_zenith_close_to_90[reindl]\n!!!!!!!!!!!!!!!!!!!!!!!!!! stopping after 1 failures !!!!!!!!!!!!!!!!!!!!!!!!!!\n1 failed, 60 passed, 10 skipped in 0.94s\n"
+ },
+ {
+  "kind": "limit: physical bound removed",
+  "line": 1798,
+  "span": [
+   66149,
+   66178
+  ],
+  "old": "np.maximum(clearsky_index, 0)",
+  "new": "(clearsky_index)",
+  "mod": "irradiance",
+  "rc": 1,
+  "tail": "e.py:1490: AssertionError\n=========================== short test summary info ===========================\nFAILED tests/test_irradiance.py::test_clearsky_index - AssertionError: \n!!!!!!!!!!!!!!!!!!!!!!!!!! stopping after 1 failures !!!!!!!!!!!!!!!!!!!!!!!!!!\n1 failed, 125 passed, 10 skipped in 2.76s\n"
+ },
+ {
+  "kind": "unit: degrees read as radians",
+  "line": 392,
+  "span": [
+   15274,
+   15282
+  ],
+  "old": "cosd(dg)",
+  "new": "np.cos(dg)",
+  "mod": "tracking",
+  "rc": 1,
+  "tail": "sts\\test_tracking.py:400: AssertionError\n=========================== short test summary info ===========================\nFAILED tests/test_tracking.py::test_calc_axis_tilt - assert np.False_\n!!!!!!!!!!!!!!!!!!!!!!!!!! stopping after 1 failures !!!!!!!!!!!!!!!!!!!!!!!!!!\n1 failed, 15 passed in 0.75s\n"
+ },
+ {
+  "kind": "special value: NaN becomes 0",
+  "line": 212,
+  "span": [
+   9638,
+   9644
+  ],
+  "old": "np.nan",
+  "new": "0.0",
+  "mod": "tracking",
+  "rc": 1,
+  "tail": "sting.pyx:227: AssertionError\n=========================== short test summary info ===========================\nFAILED tests/test_tracking.py::test_horizon_flat - AssertionError: DataFrame....\n!!!!!!!!!!!!!!!!!!!!!!!!!! stopping after 1 failures !!!!!!!!!!!!!!!!!!!!!!!!!!\n1 failed, 12 passed in 0.66s\n"
+ },
+ {
+  "kind": "unit: degrees read as radians",
+  "line": 1150,
+  "span": [
+   43255,
+   43279
+  ],
+  "old": "tools.cosd(surface_tilt)",
+  "new": "np.cos(surface_tilt)",
+  "mod": "irradiance",
+  "rc": 1,
+  "tail": "st_irradiance.py:325: AssertionError\n=========================== short test summary info ===========================\nFAILED tests/test_irradiance.py::test_king - AssertionError: \n!!!!!!!!!!!!!!!!!!!!!!!!!! stopping after 1 failures !!!!!!!!!!!!!!!!!!!!!!!!!!\n1 failed, 45 passed, 10 skipped in 0.93s\n"
+ },
+ {
+  "kind": "unit: degrees read as radians",
+  "line": 1048,
+  "span": [
+   36178,
+   36193
+  ],
+  "old": "sind(intercept)",
+  "new": "np.sin(intercept)",
+  "mod": "iam",
+  "rc": 1,
+  "tail": "st_iam.py:503: AssertionError\n=========================== short test summary info ===========================\nFAILED tests/test_iam.py::test_convert[ashrae-source_params2-physical-expected2]\n!!!!!!!!!!!!!!!!!!!!!!!!!! stopping after 1 failures !!!!!!!!!!!!!!!!!!!!!!!!!!\n1 failed, 41 passed in 0.98s\n"
+ },
+ {
+  "kind": "unit: degrees read as radians",
+  "line": 554,
+  "span": [
+   21026,
+   21048
+  ],
+  "old": "cosd(cross_axis_slope)",
+  "new": "np.cos(cross_axis_slope)",
+  "mod": "shading",
+  "rc": 1,
+  "tail": "ts\\test_shading.py:322: AssertionError\n=========================== short test summary info ===========================\nFAILED tests/test_shading.py::test_shaded_fraction1d - AssertionError: \n!!!!!!!!!!!!!!!!!!!!!!!!!! stopping after 1 failures !!!!!!!!!!!!!!!!!!!!!!!!!!\n1 failed, 15 passed in 0.65s\n"
+ },
+ {
+  "kind": "limit: physical bound removed",
+  "line": 136,
+  "span": [
+   4745,
+   4769
+  ],
+  "old": "np.minimum(bnci, bnci_2)",
+  "new": "(bnci)",
+  "mod": "clearsky",
+  "rc": 1,
+  "tail": "tests\\test_clearsky.py:114: AssertionError\n=========================== short test summary info ===========================\nFAILED tests/test_clearsky.py::test_ineichen_nans - AssertionError: \n!!!!!!!!!!!!!!!!!!!!!!!!!! stopping after 1 failures !!!!!!!!!!!!!!!!!!!!!!!!!!\n1 failed, 3 passed in 0.65s\n"
+ },
+ {
+  "kind": "sign: angle convention flipped",
+  "line": 329,
+  "span": [
+   11923,
+   11941
+  ],
+  "old": "sind(solar_zenith)",
+  "new": "(-sind(solar_zenith))",
+  "mod": "shading",
+  "rc": 1,
+  "tail": "hading.py:195: AssertionError\n=========================== short test summary info ===========================\nFAILED tests/test_shading.py::test_projected_solar_zenith_angle_numeric - Ass...\n!!!!!!!!!!!!!!!!!!!!!!!!!! stopping after 1 failures !!!!!!!!!!!!!!!!!!!!!!!!!!\n1 failed, 11 passed in 0.60s\n"
+ },
+ {
+  "kind": "special value: guard removed",
+  "line": 2833,
+  "span": [
+   103973,
+   104003
+  ],
+  "old": "np.where(bad_values, ghi, dhi)",
+  "new": "(ghi)",
+  "mod": "irradiance",
+  "rc": 1,
+  "tail": ": AssertionError\n=========================== short test summary info ===========================\nFAILED tests/test_irradiance.py::test_erbs - AssertionError: Attributes of Da...\n!!!!!!!!!!!!!!!!!!!!!!!!!! stopping after 1 failures !!!!!!!!!!!!!!!!!!!!!!!!!!\n1 failed, 107 passed, 10 skipped in 2.36s\n"
+ },
+ {
+  "kind": "unit: kelvin offset dropped",
+  "line": 353,
+  "span": [
+   13904,
+   13910
+  ],
+  "old": "273.15",
+  "new": "0.0",
+  "mod": "snow",
+  "rc": 1,
+  "tail": "table/how-to/capture-warnings.html\n=========================== short test summary info ===========================\nFAILED tests/test_snow.py::test_loss_townsend - AssertionError: \n!!!!!!!!!!!!!!!!!!!!!!!!!! stopping after 1 failures !!!!!!!!!!!!!!!!!!!!!!!!!!\n1 failed, 9 passed, 2 warnings in 0.60s\n"
+ },
+ {
+  "kind": "limit: physical bound removed",
+  "line": 1557,
+  "span": [
+   58142,
+   58186
+  ],
+  "old": "np.maximum(dhi * (term1 + term2 + term3), 0)",
+  "new": "(dhi * (term1 + term2 + term3))",
+  "mod": "irradiance",
+  "rc": 0,
+  "tail": "...........................sssssssss.s.................................. [ 50%]\n.......................................................................  [100%]\n133 passed, 10 skipped in 2.13s\n"
+ },
+ {
+  "kind": "unit: degrees read as radians",
+  "line": 3064,
+  "span": [
+   111484,
+   111502
+  ],
+  "old": "tools.cosd(zenith)",
+  "new": "np.cos(zenith)",
+  "mod": "irradiance",
+  "rc": 1,
+  "tail": "ance.py:1241: AssertionError\n=========================== short test summary info ===========================\nFAILED tests/test_irradiance.py::test_orgill_hollands - assert False\n!!!!!!!!!!!!!!!!!!!!!!!!!! stopping after 1 failures !!!!!!!!!!!!!!!!!!!!!!!!!!\n1 failed, 110 passed, 10 skipped in 2.30s\n"
+ },
+ {
+  "kind": "special value: guard removed",
+  "line": 3179,
+  "span": [
+   115406,
+   115436
+  ],
+  "old": "np.where(bad_values, ghi, dhi)",
+  "new": "(ghi)",
+  "mod": "irradiance",
+  "rc": 1,
+  "tail": "st_irradiance.py:1225: AssertionError\n=========================== short test summary info ===========================\nFAILED tests/test_irradiance.py::test_boland - assert False\n!!!!!!!!!!!!!!!!!!!!!!!!!! stopping after 1 failures !!!!!!!!!!!!!!!!!!!!!!!!!!\n1 failed, 109 passed, 10 skipped in 2.19s\n"
+ },
+ {
+  "kind": "special value: NaN becomes 0",
+  "line": 777,
+  "span": [
+   27646,
+   27652
+  ],
+  "old": "np.nan",
+  "new": "0.0",
+  "mod": "atmosphere",
+  "rc": 1,
+  "tail": "sphere.py:313: AssertionError\n=========================== short test summary info ===========================\nFAILED tests/test_atmosphere.py::test_windspeed_powerlaw_ndarray - AssertionE...\n!!!!!!!!!!!!!!!!!!!!!!!!!! stopping after 1 failures !!!!!!!!!!!!!!!!!!!!!!!!!!\n1 failed, 21 passed in 0.60s\n"
+ },
+ {
+  "kind": "unit: degrees read as radians",
+  "line": 926,
+  "span": [
+   34979,
+   35003
+  ],
+  "old": "tools.cosd(solar_zenith)",
+  "new": "np.cos(solar_zenith)",
+  "mod": "irradiance",
+  "rc": 1,
+  "tail": "radiance.py:238: AssertionError\n=========================== short test summary info ===========================\nFAILED tests/test_irradiance.py::test_haydavies - AssertionError: \n!!!!!!!!!!!!!!!!!!!!!!!!!! stopping after 1 failures !!!!!!!!!!!!!!!!!!!!!!!!!!\n1 failed, 41 passed, 10 skipped in 0.81s\n"
+ },
+ {
+  "kind": "limit: physical bound removed",
+  "line": 1154,
+  "span": [
+   43404,
+   43434
+  ],
+  "old": "np.maximum(poa_sky_diffuse, 0)",
+  "new": "(poa_sky_diffuse)",
+  "mod": "irradiance",
+  "rc": 0,
+  "tail": "...........................sssssssss.s.................................. [ 50%]\n.......................................................................  [100%]\n133 passed, 10 skipped in 2.06s\n"
+ },
+ {
+  "kind": "special value: guard removed",
+  "line": 884,
+  "span": [
+   30108,
+   30163
+  ],
+  "old": "np.where(np.abs(180 - surface_tilt) < 0.3, series, cuk)",
+  "new": "(series)",
+  "mod": "iam",
+  "rc": 1,
+  "tail": "875])\n\ntests\\test_iam.py:448: AssertionError\n=========================== short test summary info ===========================\nFAILED tests/test_iam.py::test_schlick_diffuse - AssertionError: \n!!!!!!!!!!!!!!!!!!!!!!!!!! stopping after 1 failures !!!!!!!!!!!!!!!!!!!!!!!!!!\n1 failed, 37 passed in 0.86s\n"
+ },
+ {
+  "kind": "unit: degrees read as radians",
+  "line": 1326,
+  "span": [
+   49953,
+   49977
+  ],
+  "old": "tools.cosd(surface_tilt)",
+  "new": "np.cos(surface_tilt)",
+  "mod": "irradiance",
+  "rc": 1,
+  "tail": "7: AssertionError\n=========================== short test summary info ===========================\nFAILED tests/test_irradiance.py::test_perez - AssertionError: Series are diff...\n!!!!!!!!!!!!!!!!!!!!!!!!!! stopping after 1 failures !!!!!!!!!!!!!!!!!!!!!!!!!!\n1 failed, 46 passed, 10 skipped in 0.88s\n"
+ },
+ {
+  "kind": "unit: degrees read as radians",
+  "line": 3943,
+  "span": [
+   149912,
+   149936
+  ],
+  "old": "tools.cosd(solar_zenith)",
+  "new": "np.cos(solar_zenith)",
+  "mod": "irradiance",
+  "rc": 1,
+  "tail": ": AssertionError\n=========================== short test summary info ===========================\nFAILED tests/test_irradiance.py::test_louche - AssertionError: DataFrame.iloc...\n!!!!!!!!!!!!!!!!!!!!!!!!!! stopping after 1 failures !!!!!!!!!!!!!!!!!!!!!!!!!!\n1 failed, 129 passed, 10 skipped in 2.75s\n"
+ },
+ {
+  "kind": "sign: angle convention flipped",
+  "line": 390,
+  "span": [
+   15204,
+   15212
+  ],
+  "old": "sind(dg)",
+  "new": "(-sind(dg))",
+  "mod": "tracking",
+  "rc": 1,
+  "tail": "sts\\test_tracking.py:400: AssertionError\n=========================== short test summary info ===========================\nFAILED tests/test_tracking.py::test_calc_axis_tilt - assert np.False_\n!!!!!!!!!!!!!!!!!!!!!!!!!! stopping after 1 failures !!!!!!!!!!!!!!!!!!!!!!!!!!\n1 failed, 15 passed in 0.74s\n"
+ },
+ {
+  "kind": "unit: degrees read as radians",
+  "line": 1088,
+  "span": [
+   41381,
+   41409
+  ],
+  "old": "tools.sind(surface_tilt / 2)",
+  "new": "np.sin(surface_tilt / 2)",
+  "mod": "irradiance",
+  "rc": 1,
+  "tail": "_irradiance.py:279: AssertionError\n=========================== short test summary info ===========================\nFAILED tests/test_irradiance.py::test_reindl - AssertionError: \n!!!!!!!!!!!!!!!!!!!!!!!!!! stopping after 1 failures !!!!!!!!!!!!!!!!!!!!!!!!!!\n1 failed, 43 passed, 10 skipped in 0.89s\n"
+ },
+ {
+  "kind": "limit: physical bound removed",
+  "line": 1330,
+  "span": [
+   50067,
+   50111
+  ],
+  "old": "np.maximum(dhi * (term1 + term2 + term3), 0)",
+  "new": "(dhi * (term1 + term2 + term3))",
+  "mod": "irradiance",
+  "rc": 0,
+  "tail": "...........................sssssssss.s.................................. [ 50%]\n.......................................................................  [100%]\n133 passed, 10 skipped in 2.18s\n"
+ },
+ {
+  "kind": "special value: guard removed",
+  "line": 312,
+  "span": [
+   13061,
+   13157
+  ],
+  "old": "np.where(surface_tilt == 0., axis_azimuth - 90.,\n                               surface_azimuth)",
+  "new": "(axis_azimuth - 90.)",
+  "mod": "tracking",
+  "rc": 1,
+  "tail": ",  nan])\n\ntests\\test_tracking.py:75: AssertionError\n=========================== short test summary info ===========================\nFAILED tests/test_tracking.py::test_nans - AssertionError: \n!!!!!!!!!!!!!!!!!!!!!!!!!! stopping after 1 failures !!!!!!!!!!!!!!!!!!!!!!!!!!\n1 failed, 3 passed in 0.59s\n"
+ },
+ {
+  "kind": "special value: guard removed",
+  "line": 3060,
+  "span": [
+   111408,
+   111438
+  ],
+  "old": "np.where(kt > 0.75, 0.177, df)",
+  "new": "(0.177)",
+  "mod": "irradiance",
+  "rc": 1,
+  "tail": "ance.py:1241: AssertionError\n=========================== short test summary info ===========================\nFAILED tests/test_irradiance.py::test_orgill_hollands - assert False\n!!!!!!!!!!!!!!!!!!!!!!!!!! stopping after 1 failures !!!!!!!!!!!!!!!!!!!!!!!!!!\n1 failed, 110 passed, 10 skipped in 2.30s\n"
+ },
+ {
+  "kind": "unit: degrees read as radians",
+  "line": 248,
+  "span": [
+   10741,
+   10757
+  ],
+  "old": "sind(-axis_tilt)",
+  "new": "np.sin(-axis_tilt)",
+  "mod": "tracking",
+  "rc": 1,
+  "tail": "\ntests\\test_tracking.py:202: AssertionError\n=========================== short test summary info ===========================\nFAILED tests/test_tracking.py::test__unit_normal - AssertionError: \n!!!!!!!!!!!!!!!!!!!!!!!!!! stopping after 1 failures !!!!!!!!!!!!!!!!!!!!!!!!!!\n1 failed, 9 passed in 0.58s\n"
+ },
+ {
+  "kind": "sign: angle convention flipped",
+  "line": 392,
+  "span": [
+   15256,
+   15264
+  ],
+  "old": "sind(ba)",
+  "new": "(-sind(ba))",
+  "mod": "tracking",
+  "rc": 1,
+  "tail": "sts\\test_tracking.py:400: AssertionError\n=========================== short test summary info ===========================\nFAILED tests/test_tracking.py::test_calc_axis_tilt - assert np.False_\n!!!!!!!!!!!!!!!!!!!!!!!!!! stopping after 1 failures !!!!!!!!!!!!!!!!!!!!!!!!!!\n1 failed, 15 passed in 0.69s\n"
+ },
+ {
+  "kind": "special value: guard removed",
+  "line": 3946,
+  "span": [
+   150017,
+   150045
+  ],
+  "old": "np.where(bad_values, 0, dni)",
+  "new": "(0)",
+  "mod": "irradiance",
+  "rc": 1,
+  "tail": ": AssertionError\n=========================== short test summary info ===========================\nFAILED tests/test_irradiance.py::test_louche - AssertionError: Attributes of ...\n!!!!!!!!!!!!!!!!!!!!!!!!!! stopping after 1 failures !!!!!!!!!!!!!!!!!!!!!!!!!!\n1 failed, 129 passed, 10 skipped in 2.67s\n"
+ },
+ {
+  "kind": "unit: degrees read as radians",
+  "line": 251,
+  "span": [
+   10791,
+   10802
+  ],
+  "old": "sind(theta)",
+  "new": "np.sin(theta)",
+  "mod": "tracking",
+  "rc": 1,
+  "tail": "esting.pyx:227: AssertionError\n=========================== short test summary info ===========================\nFAILED tests/test_tracking.py::test_azimuth_north_south - AssertionError: Dat...\n!!!!!!!!!!!!!!!!!!!!!!!!!! stopping after 1 failures !!!!!!!!!!!!!!!!!!!!!!!!!!\n1 failed, 5 passed in 0.58s\n"
+ },
+ {
+  "kind": "special value: guard removed",
+  "line": 1072,
+  "span": [
+   43295,
+   43320
+  ],
+  "old": "np.where(Iph > 0, imp, 0)",
+  "new": "(imp)",
+  "mod": "singlediode",
+  "rc": 1,
+  "tail": "/capture-warnings.html\n=========================== short test summary info ===========================\nFAILED tests/test_singlediode.py::test_batzelis_night - AssertionError: p_mp\n!!!!!!!!!!!!!!!!!!!!!!!!!! stopping after 1 failures !!!!!!!!!!!!!!!!!!!!!!!!!!\n1 failed, 66 passed, 1 warning in 4.35s\n"
+ },
+ {
+  "kind": "special value: NaN becomes 0",
+  "line": 214,
+  "span": [
+   9693,
+   9699
+  ],
+  "old": "np.nan",
+  "new": "0.0",
+  "mod": "tracking",
+  "rc": 0,
+  "tail": "..........................                                               [100%]\n26 passed in 0.29s\n"
+ },
+ {
+  "kind": "special value: NaN becomes 0",
+  "line": 1642,
+  "span": [
+   60967,
+   60973
+  ],
+  "old": "np.nan",
+  "new": "0.0",
+  "mod": "irradiance",
+  "rc": 1,
+  "tail": "035: AssertionError\n=========================== short test summary info ===========================\nFAILED tests/test_irradiance.py::test_ghi_from_poa_driesse - AssertionError: \n!!!!!!!!!!!!!!!!!!!!!!!!!! stopping after 1 failures !!!!!!!!!!!!!!!!!!!!!!!!!!\n1 failed, 103 passed, 10 skipped in 1.46s\n"
+ },
+ {
+  "kind": "unit: degrees read as radians",
+  "line": 105,
+  "span": [
+   3684,
+   3711
+  ],
+  "old": "tools.cosd(apparent_zenith)",
+  "new": "np.cos(apparent_zenith)",
+  "mod": "clearsky",
+  "rc": 1,
+  "tail": "as/_libs/testing.pyx:227: AssertionError\n=========================== short test summary info ===========================\nFAILED tests/test_clearsky.py::test_ineichen_series - AssertionError: DataFra...\n!!!!!!!!!!!!!!!!!!!!!!!!!! stopping after 1 failures !!!!!!!!!!!!!!!!!!!!!!!!!!\n1 failed in 0.59s\n"
+ },
+ {
+  "kind": "sign: angle convention flipped",
+  "line": 156,
+  "span": [
+   6076,
+   6094
+  ],
+  "old": "sind(surface_tilt)",
+  "new": "(-sind(surface_tilt))",
+  "mod": "snow",
+  "rc": 1,
+  "tail": "esting.pyx:227: AssertionError\n=========================== short test summary info ===========================\nFAILED tests/test_snow.py::test_coverage_nrel_hourly - AssertionError: Series...\n!!!!!!!!!!!!!!!!!!!!!!!!!! stopping after 1 failures !!!!!!!!!!!!!!!!!!!!!!!!!!\n1 failed, 2 passed in 0.54s\n"
+ },
+ {
+  "kind": "limit: physical bound removed",
+  "line": 2601,
+  "span": [
+   95305,
+   95349
+  ],
+  "old": "np.maximum(_disc_kn(kt, airmass)[0] * I0, 0)",
+  "new": "(_disc_kn(kt, airmass)[0] * I0)",
+  "mod": "irradiance",
+  "rc": 1,
+  "tail": ": AssertionError\n=========================== short test summary info ===========================\nFAILED tests/test_irradiance.py::test_gti_dirint - AssertionError: DataFrame....\n!!!!!!!!!!!!!!!!!!!!!!!!!! stopping after 1 failures !!!!!!!!!!!!!!!!!!!!!!!!!!\n1 failed, 105 passed, 10 skipped in 1.66s\n"
+ },
+ {
+  "kind": "unit: degrees read as radians",
+  "line": 541,
+  "span": [
+   20590,
+   20611
+  ],
+  "old": "cosd(thetas_1_S_diff)",
+  "new": "np.cos(thetas_1_S_diff)",
+  "mod": "shading",
+  "rc": 1,
+  "tail": "ts\\test_shading.py:317: AssertionError\n=========================== short test summary info ===========================\nFAILED tests/test_shading.py::test_shaded_fraction1d - AssertionError: \n!!!!!!!!!!!!!!!!!!!!!!!!!! stopping after 1 failures !!!!!!!!!!!!!!!!!!!!!!!!!!\n1 failed, 15 passed in 0.62s\n"
+ },
+ {
+  "kind": "sign: angle convention flipped",
+  "line": 1288,
+  "span": [
+   43961,
+   43975
+  ],
+  "old": "np.sin(zenith)",
+  "new": "(-np.sin(zenith))",
+  "mod": "solarposition",
+  "rc": 1,
+  "tail": "8: AssertionError\n=========================== short test summary info ===========================\nFAILED tests/test_solarposition.py::test_analytical_azimuth - AssertionError:...\n!!!!!!!!!!!!!!!!!!!!!!!!!! stopping after 1 failures !!!!!!!!!!!!!!!!!!!!!!!!!!\n1 failed, 29 passed, 10 skipped in 1.58s\n"
+ },
+ {
+  "kind": "special value: NaN becomes 0",
+  "line": 1309,
+  "span": [
+   49436,
+   49442
+  ],
+  "old": "np.nan",
+  "new": "0.0",
+  "mod": "irradiance",
+  "rc": 0,
+  "tail": "...........................sssssssss.s.................................. [ 50%]\n.......................................................................  [100%]\n133 passed, 10 skipped in 2.17s\n"
+ },
+ {
+  "kind": "special value: guard removed",
+  "line": 2962,
+  "span": [
+   108061,
+   108092
+  ],
+  "old": "np.where(kt > 0.792, 0.165, df)",
+  "new": "(0.165)",
+  "mod": "irradiance",
+  "rc": 1,
+  "tail": "016: AssertionError\n=========================== short test summary info ===========================\nFAILED tests/test_irradiance.py::test_ghi_from_poa_driesse - AssertionError: \n!!!!!!!!!!!!!!!!!!!!!!!!!! stopping after 1 failures !!!!!!!!!!!!!!!!!!!!!!!!!!\n1 failed, 103 passed, 10 skipped in 1.48s\n"
+ },
+ {
+  "kind": "unit: conversion dropped",
+  "line": 174,
+  "span": [
+   8073,
+   8139
+  ],
+  "old": "np.degrees(\n                -np.sign(omega_ideal)*np.arccos(temp))",
+  "new": "(-np.sign(omega_ideal)*np.arccos(temp))",
+  "mod": "tracking",
+  "rc": 1,
+  "tail": "esting.pyx:227: AssertionError\n=========================== short test summary info ===========================\nFAILED tests/test_tracking.py::test_backtrack - AssertionError: DataFrame.ilo...\n!!!!!!!!!!!!!!!!!!!!!!!!!! stopping after 1 failures !!!!!!!!!!!!!!!!!!!!!!!!!!\n1 failed, 8 passed in 0.60s\n"
+ },
+ {
+  "kind": "unit: degrees read as radians",
+  "line": 2688,
+  "span": [
+   99048,
+   99072
+  ],
+  "old": "tools.cosd(solar_zenith)",
+  "new": "np.cos(solar_zenith)",
+  "mod": "irradiance",
+  "rc": 0,
+  "tail": "...........................sssssssss.s.................................. [ 50%]\n.......................................................................  [100%]\n133 passed, 10 skipped in 2.18s\n"
+ },
+ {
+  "kind": "sign: angle convention flipped",
+  "line": 1114,
+  "span": [
+   38960,
+   38983
+  ],
+  "old": "np.sin(2.0 * day_angle)",
+  "new": "(-np.sin(2.0 * day_angle))",
+  "mod": "solarposition",
+  "rc": 1,
+  "tail": "8: AssertionError\n=========================== short test summary info ===========================\nFAILED tests/test_solarposition.py::test_equation_of_time - AssertionError: a...\n!!!!!!!!!!!!!!!!!!!!!!!!!! stopping after 1 failures !!!!!!!!!!!!!!!!!!!!!!!!!!\n1 failed, 26 passed, 10 skipped in 1.19s\n"
+ },
+ {
+  "kind": "unit: degrees read as radians",
+  "line": 536,
+  "span": [
+   20496,
+   20517
+  ],
+  "old": "cosd(thetas_2_S_diff)",
+  "new": "np.cos(thetas_2_S_diff)",
+  "mod": "shading",
+  "rc": 1,
+  "tail": "ts\\test_shading.py:322: AssertionError\n=========================== short test summary info ===========================\nFAILED tests/test_shading.py::test_shaded_fraction1d - AssertionError: \n!!!!!!!!!!!!!!!!!!!!!!!!!! stopping after 1 failures !!!!!!!!!!!!!!!!!!!!!!!!!!\n1 failed, 15 passed in 0.61s\n"
+ },
+ {
+  "kind": "special value: NaN becomes 0",
+  "line": 2526,
+  "span": [
+   92660,
+   92666
+  ],
+  "old": "np.nan",
+  "new": "0.0",
+  "mod": "irradiance",
+  "rc": 1,
+  "tail": ": AssertionError\n=========================== short test summary info ===========================\nFAILED tests/test_irradiance.py::test_gti_dirint - AssertionError: DataFrame....\n!!!!!!!!!!!!!!!!!!!!!!!!!! stopping after 1 failures !!!!!!!!!!!!!!!!!!!!!!!!!!\n1 failed, 105 passed, 10 skipped in 1.84s\n"
+ },
+ {
+  "kind": "unit: degrees read as radians",
+  "line": 417,
+  "span": [
+   15840,
+   15848
+  ],
+  "old": "cosd(ba)",
+  "new": "np.cos(ba)",
+  "mod": "tracking",
+  "rc": 1,
+  "tail": "sts\\test_tracking.py:400: AssertionError\n=========================== short test summary info ===========================\nFAILED tests/test_tracking.py::test_calc_axis_tilt - assert np.False_\n!!!!!!!!!!!!!!!!!!!!!!!!!! stopping after 1 failures !!!!!!!!!!!!!!!!!!!!!!!!!!\n1 failed, 15 passed in 0.77s\n"
+ },
+ {
+  "kind": "sign: angle convention flipped",
+  "line": 198,
+  "span": [
+   7669,
+   7693
+  ],
+  "old": "tools.sind(solar_zenith)",
+  "new": "(-tools.sind(solar_zenith))",
+  "mod": "irradiance",
+  "rc": 1,
+  "tail": "nce.py:224: AssertionError\n=========================== short test summary info ===========================\nFAILED tests/test_irradiance.py::test_klucher_series - AssertionError: \n!!!!!!!!!!!!!!!!!!!!!!!!!! stopping after 1 failures !!!!!!!!!!!!!!!!!!!!!!!!!!\n1 failed, 40 passed, 10 skipped in 0.88s\n"
+ },
+ {
+  "kind": "unit: conversion dropped",
+  "line": 561,
+  "span": [
+   21607,
+   21622
+  ],
+  "old": "np.radians(aoi)",
+  "new": "(aoi)",
+  "mod": "irradiance",
+  "rc": 1,
+  "tail": "7: AssertionError\n=========================== short test summary info ===========================\nFAILED tests/test_irradiance.py::test_poa_components - AssertionError: DataFr...\n!!!!!!!!!!!!!!!!!!!!!!!!!! stopping after 1 failures !!!!!!!!!!!!!!!!!!!!!!!!!!\n1 failed, 86 passed, 10 skipped in 1.20s\n"
+ },
+ {
+  "kind": "special value: guard removed",
+  "line": 230,
+  "span": [
+   7801,
+   7828
+  ],
+  "old": "np.where(aoi >= 90, 0, iam)",
+  "new": "(0)",
+  "mod": "iam",
+  "rc": 1,
+  "tail": "., nan])\n\ntests\\test_iam.py:59: AssertionError\n=========================== short test summary info ===========================\nFAILED tests/test_iam.py::test_physical_n1_L0 - AssertionError: \n!!!!!!!!!!!!!!!!!!!!!!!!!! stopping after 1 failures !!!!!!!!!!!!!!!!!!!!!!!!!!\n1 failed, 3 passed in 0.57s\n"
+ },
+ {
+  "kind": "sign: angle convention flipped",
+  "line": 830,
+  "span": [
+   29771,
+   29783
+  ],
+  "old": "np.tan(DecR)",
+  "new": "(-np.tan(DecR))",
+  "mod": "solarposition",
+  "rc": 1,
+  "tail": "227: AssertionError\n=========================== short test summary info ===========================\nFAILED tests/test_solarposition.py::test_ephemeris_physical - AssertionError:...\n!!!!!!!!!!!!!!!!!!!!!!!!!! stopping after 1 failures !!!!!!!!!!!!!!!!!!!!!!!!!!\n1 failed, 6 passed, 9 skipped in 0.92s\n"
+ },
+ {
+  "kind": "unit: degrees read as radians",
+  "line": 547,
+  "span": [
+   20841,
+   20862
+  ],
+  "old": "sind(thetas_1_S_diff)",
+  "new": "np.sin(thetas_1_S_diff)",
+  "mod": "shading",
+  "rc": 1,
+  "tail": "ts\\test_shading.py:322: AssertionError\n=========================== short test summary info ===========================\nFAILED tests/test_shading.py::test_shaded_fraction1d - AssertionError: \n!!!!!!!!!!!!!!!!!!!!!!!!!! stopping after 1 failures !!!!!!!!!!!!!!!!!!!!!!!!!!\n1 failed, 15 passed in 0.60s\n"
+ },
+ {
+  "kind": "sign: angle convention flipped",
+  "line": 547,
+  "span": [
+   20817,
+   20838
+  ],
+  "old": "sind(thetas_2_S_diff)",
+  "new": "(-sind(thetas_2_S_diff))",
+  "mod": "shading",
+  "rc": 1,
+  "tail": "ts\\test_shading.py:322: AssertionError\n=========================== short test summary info ===========================\nFAILED tests/test_shading.py::test_shaded_fraction1d - AssertionError: \n!!!!!!!!!!!!!!!!!!!!!!!!!! stopping after 1 failures !!!!!!!!!!!!!!!!!!!!!!!!!!\n1 failed, 15 passed in 0.62s\n"
+ },
+ {
+  "kind": "unit: degrees read as radians",
+  "line": 364,
+  "span": [
+   14600,
+   14617
+  ],
+  "old": "cosd(delta_gamma)",
+  "new": "np.cos(delta_gamma)",
+  "mod": "tracking",
+  "rc": 1,
+  "tail": "sts\\test_tracking.py:396: AssertionError\n=========================== short test summary info ===========================\nFAILED tests/test_tracking.py::test_calc_axis_tilt - assert np.False_\n!!!!!!!!!!!!!!!!!!!!!!!!!! stopping after 1 failures !!!!!!!!!!!!!!!!!!!!!!!!!!\n1 failed, 15 passed in 0.76s\n"
+ },
+ {
+  "kind": "limit: physical bound removed",
+  "line": 558,
+  "span": [
+   21077,
+   21102
+  ],
+  "old": "np.clip(t_asterisk, 0, 1)",
+  "new": "(t_asterisk)",
+  "mod": "shading",
+  "rc": 1,
+  "tail": "ts\\test_shading.py:317: AssertionError\n=========================== short test summary info ===========================\nFAILED tests/test_shading.py::test_shaded_fraction1d - AssertionError: \n!!!!!!!!!!!!!!!!!!!!!!!!!! stopping after 1 failures !!!!!!!!!!!!!!!!!!!!!!!!!!\n1 failed, 15 passed in 0.59s\n"
+ },
+ {
+  "kind": "sign: angle convention flipped",
+  "line": 96,
+  "span": [
+   3159,
+   3177
+  ],
+  "old": "sind(surface_tilt)",
+  "new": "(-sind(surface_tilt))",
+  "mod": "shading",
+  "rc": 1,
+  "tail": "esting.pyx:227: AssertionError\n=========================== short test summary info ===========================\nFAILED tests/test_shading.py::test_masking_angle_series - AssertionError: Ser...\n!!!!!!!!!!!!!!!!!!!!!!!!!! stopping after 1 failures !!!!!!!!!!!!!!!!!!!!!!!!!!\n1 failed, 2 passed in 0.55s\n"
+ },
+ {
+  "kind": "special value: guard removed",
+  "line": 3177,
+  "span": [
+   115314,
+   115342
+  ],
+  "old": "np.where(bad_values, 0, dni)",
+  "new": "(0)",
+  "mod": "irradiance",
+  "rc": 1,
+  "tail": "st_irradiance.py:1225: AssertionError\n=========================== short test summary info ===========================\nFAILED tests/test_irradiance.py::test_boland - assert False\n!!!!!!!!!!!!!!!!!!!!!!!!!! stopping after 1 failures !!!!!!!!!!!!!!!!!!!!!!!!!!\n1 failed, 109 passed, 10 skipped in 2.37s\n"
+ },
+ {
+  "kind": "unit: conversion dropped",
+  "line": 689,
+  "span": [
+   24569,
+   24591
+  ],
+  "old": "np.rad2deg(sun_coords)",
+  "new": "(sun_coords)",
+  "mod": "solarposition",
+  "rc": 0,
+  "tail": "ss......sssssss.................s............................sssssssss.. [ 88%]\n.......ss                                                                [100%]\n60 passed, 21 skipped in 1.38s\n"
+ },
+ {
+  "kind": "unit: degrees read as radians",
+  "line": 869,
+  "span": [
+   29325,
+   29343
+  ],
+  "old": "cosd(surface_tilt)",
+  "new": "np.cos(surface_tilt)",
+  "mod": "iam",
+  "rc": 1,
+  "tail": "141])\n\ntests\\test_iam.py:448: AssertionError\n=========================== short test summary info ===========================\nFAILED tests/test_iam.py::test_schlick_diffuse - AssertionError: \n!!!!!!!!!!!!!!!!!!!!!!!!!! stopping after 1 failures !!!!!!!!!!!!!!!!!!!!!!!!!!\n1 failed, 37 passed in 0.85s\n"
+ },
+ {
+  "kind": "special value: guard removed",
+  "line": 165,
+  "span": [
+   6464,
+   6521
+  ],
+  "old": "np.where(is_recomb, photocurrent * d2mutau / v_recomb, 0)",
+  "new": "(photocurrent * d2mutau / v_recomb)",
+  "mod": "singlediode",
+  "rc": 0,
+  "tail": "pilot\\venv\\Lib\\site-packages\\scipy\\optimize\\_chandrupatla.py:437: RuntimeWarning: invalid value encountered in divide\n    C = A / (A + B)\n\n-- Docs: https://docs.pytest.org/en/stable/how-to/capture-warnings.html\n67 passed, 1 warning in 3.35s\n"
+ },
+ {
+  "kind": "special value: guard removed",
+  "line": 672,
+  "span": [
+   28536,
+   28584
+  ],
+  "old": "np.where(voc_est < NsVbi, voc_est, 0.9999*NsVbi)",
+  "new": "(voc_est)",
+  "mod": "singlediode",
+  "rc": 1,
+  "tail": "re-warnings.html\n=========================== short test summary info ===========================\nFAILED tests/test_singlediode.py::test_bishop88_init_cond[newton] - assert no...\n!!!!!!!!!!!!!!!!!!!!!!!!!! stopping after 1 failures !!!!!!!!!!!!!!!!!!!!!!!!!!\n1 failed, 59 passed, 12 warnings in 4.37s\n"
+ },
+ {
+  "kind": "sign: angle convention flipped",
+  "line": 1088,
+  "span": [
+   41381,
+   41409
+  ],
+  "old": "tools.sind(surface_tilt / 2)",
+  "new": "(-tools.sind(surface_tilt / 2))",
+  "mod": "irradiance",
+  "rc": 1,
+  "tail": "_irradiance.py:279: AssertionError\n=========================== short test summary info ===========================\nFAILED tests/test_irradiance.py::test_reindl - AssertionError: \n!!!!!!!!!!!!!!!!!!!!!!!!!! stopping after 1 failures !!!!!!!!!!!!!!!!!!!!!!!!!!\n1 failed, 43 passed, 10 skipped in 0.83s\n"
+ },
+ {
+  "kind": "unit: degrees read as radians",
+  "line": 389,
+  "span": [
+   15182,
+   15190
+  ],
+  "old": "sind(bg)",
+  "new": "np.sin(bg)",
+  "mod": "tracking",
+  "rc": 1,
+  "tail": "sts\\test_tracking.py:400: AssertionError\n=========================== short test summary info ===========================\nFAILED tests/test_tracking.py::test_calc_axis_tilt - assert np.False_\n!!!!!!!!!!!!!!!!!!!!!!!!!! stopping after 1 failures !!!!!!!!!!!!!!!!!!!!!!!!!!\n1 failed, 15 passed in 0.70s\n"
+ },
+ {
+  "kind": "unit: degrees read as radians",
+  "line": 329,
+  "span": [
+   11923,
+   11941
+  ],
+  "old": "sind(solar_zenith)",
+  "new": "np.sin(solar_zenith)",
+  "mod": "shading",
+  "rc": 1,
+  "tail": "hading.py:195: AssertionError\n=========================== short test summary info ===========================\nFAILED tests/test_shading.py::test_projected_solar_zenith_angle_numeric - Ass...\n!!!!!!!!!!!!!!!!!!!!!!!!!! stopping after 1 failures !!!!!!!!!!!!!!!!!!!!!!!!!!\n1 failed, 11 passed in 0.55s\n"
+ },
+ {
+  "kind": "limit: physical bound removed",
+  "line": 386,
+  "span": [
+   13139,
+   13157
+  ],
+  "old": "np.maximum(w, 0.2)",
+  "new": "(w)",
+  "mod": "clearsky",
+  "rc": 1,
+  "tail": "ture-warnings.html\n=========================== short test summary info ===========================\nFAILED tests/test_clearsky.py::test_simplified_solis_precipitable_water - Ass...\n!!!!!!!!!!!!!!!!!!!!!!!!!! stopping after 1 failures !!!!!!!!!!!!!!!!!!!!!!!!!!\n1 failed, 21 passed, 1 warning in 0.73s\n"
+ },
+ {
+  "kind": "unit: kelvin offset dropped",
+  "line": 834,
+  "span": [
+   32418,
+   32424
+  ],
+  "old": "273.15",
+  "new": "0.0",
+  "mod": "temperature",
+  "rc": 1,
+  "tail": "capture-warnings.html\n=========================== short test summary info ===========================\nFAILED tests/test_temperature.py::test_fuentes[pvwatts_8760_rackmount.csv-45]\n!!!!!!!!!!!!!!!!!!!!!!!!!! stopping after 1 failures !!!!!!!!!!!!!!!!!!!!!!!!!!\n1 failed, 19 passed, 1 warning in 0.72s\n"
+ },
+ {
+  "kind": "sign: angle convention flipped",
+  "line": 1113,
+  "span": [
+   38884,
+   38901
+  ],
+  "old": "np.sin(day_angle)",
+  "new": "(-np.sin(day_angle))",
+  "mod": "solarposition",
+  "rc": 1,
+  "tail": "8: AssertionError\n=========================== short test summary info ===========================\nFAILED tests/test_solarposition.py::test_equation_of_time - AssertionError: a...\n!!!!!!!!!!!!!!!!!!!!!!!!!! stopping after 1 failures !!!!!!!!!!!!!!!!!!!!!!!!!!\n1 failed, 26 passed, 10 skipped in 1.19s\n"
+ },
+ {
+  "kind": "unit: kelvin offset dropped",
+  "line": 875,
+  "span": [
+   34156,
+   34162
+  ],
+  "old": "273.15",
+  "new": "0.0",
+  "mod": "temperature",
+  "rc": 1,
+  "tail": "/testing.pyx:227: AssertionError\n=========================== short test summary info ===========================\nFAILED tests/test_temperature.py::test_fuentes[pvwatts_8760_rackmount.csv-45]\n!!!!!!!!!!!!!!!!!!!!!!!!!! stopping after 1 failures !!!!!!!!!!!!!!!!!!!!!!!!!!\n1 failed, 19 passed in 0.75s\n"
+ },
+ {
+  "kind": "sign: angle convention flipped",
+  "line": 1240,
+  "span": [
+   42609,
+   42658
+  ],
+  "old": "np.sin(day_angle + (2.0 * np.pi / 365.0) * 285.0)",
+  "new": "(-np.sin(day_angle + (2.0 * np.pi / 365.0) * 285.0))",
+  "mod": "solarposition",
+  "rc": 1,
+  "tail": "6: AssertionError\n=========================== short test summary info ===========================\nFAILED tests/test_solarposition.py::test_declination - AssertionError: assert...\n!!!!!!!!!!!!!!!!!!!!!!!!!! stopping after 1 failures !!!!!!!!!!!!!!!!!!!!!!!!!!\n1 failed, 27 passed, 10 skipped in 1.30s\n"
+ },
+ {
+  "kind": "unit: degrees read as radians",
+  "line": 1072,
+  "span": [
+   40895,
+   40919
+  ],
+  "old": "tools.cosd(solar_zenith)",
+  "new": "np.cos(solar_zenith)",
+  "mod": "irradiance",
+  "rc": 1,
+  "tail": "_irradiance.py:279: AssertionError\n=========================== short test summary info ===========================\nFAILED tests/test_irradiance.py::test_reindl - AssertionError: \n!!!!!!!!!!!!!!!!!!!!!!!!!! stopping after 1 failures !!!!!!!!!!!!!!!!!!!!!!!!!!\n1 failed, 43 passed, 10 skipped in 0.84s\n"
+ },
+ {
+  "kind": "sign: angle convention flipped",
+  "line": 1193,
+  "span": [
+   41271,
+   41293
+  ],
+  "old": "np.sin(3. * day_angle)",
+  "new": "(-np.sin(3. * day_angle))",
+  "mod": "solarposition",
+  "rc": 1,
+  "tail": "8: AssertionError\n=========================== short test summary info ===========================\nFAILED tests/test_solarposition.py::test_analytical_azimuth - AssertionError:...\n!!!!!!!!!!!!!!!!!!!!!!!!!! stopping after 1 failures !!!!!!!!!!!!!!!!!!!!!!!!!!\n1 failed, 29 passed, 10 skipped in 1.57s\n"
+ },
+ {
+  "kind": "special value: guard removed",
+  "line": 2242,
+  "span": [
+   81469,
+   81642
+  ],
+  "old": "np.where((kt_prime_bin == 0) | (zenith_bin == 0) |\n                             (w_bin == 0) | (delta_kt_prime_bin == 0),\n                             np.nan, dirint_coeffs)",
+  "new": "(np.nan)",
+  "mod": "irradiance",
+  "rc": 1,
+  "tail": "iance.py:885: AssertionError\n=========================== short test summary info ===========================\nFAILED tests/test_irradiance.py::test_dirint_value - AssertionError: \n!!!!!!!!!!!!!!!!!!!!!!!!!! stopping after 1 failures !!!!!!!!!!!!!!!!!!!!!!!!!!\n1 failed, 94 passed, 10 skipped in 1.26s\n"
+ },
+ {
+  "kind": "unit: degrees read as radians",
+  "line": 156,
+  "span": [
+   6076,
+   6094
+  ],
+  "old": "sind(surface_tilt)",
+  "new": "np.sin(surface_tilt)",
+  "mod": "snow",
+  "rc": 1,
+  "tail": "esting.pyx:227: AssertionError\n=========================== short test summary info ===========================\nFAILED tests/test_snow.py::test_coverage_nrel_hourly - AssertionError: Series...\n!!!!!!!!!!!!!!!!!!!!!!!!!! stopping after 1 failures !!!!!!!!!!!!!!!!!!!!!!!!!!\n1 failed, 2 passed in 0.56s\n"
+ },
+ {
+  "kind": "limit: physical bound removed",
+  "line": 2614,
+  "span": [
+   95973,
+   95991
+  ],
+  "old": "np.maximum(ghi, 0)",
+  "new": "(ghi)",
+  "mod": "irradiance",
+  "rc": 0,
+  "tail": "...........................sssssssss.s.................................. [ 50%]\n.......................................................................  [100%]\n133 passed, 10 skipped in 2.28s\n"
+ },
+ {
+  "kind": "special value: NaN handling dropped",
+  "line": 1184,
+  "span": [
+   46700,
+   46709
+  ],
+  "old": "np.nansum",
+  "new": "np.sum",
+  "mod": "temperature",
+  "rc": 1,
+  "tail": "sting.pyx:227: AssertionError\n=========================== short test summary info ===========================\nFAILED tests/test_temperature.py::test_prilliman - AssertionError: Series are...\n!!!!!!!!!!!!!!!!!!!!!!!!!! stopping after 1 failures !!!!!!!!!!!!!!!!!!!!!!!!!!\n1 failed, 27 passed in 0.92s\n"
+ },
+ {
+  "kind": "unit: degrees read as radians",
+  "line": 3881,
+  "span": [
+   147830,
+   147854
+  ],
+  "old": "tools.cosd(solar_zenith)",
+  "new": "np.cos(solar_zenith)",
+  "mod": "irradiance",
+  "rc": 1,
+  "tail": ": AssertionError\n=========================== short test summary info ===========================\nFAILED tests/test_irradiance.py::test_complete_irradiance - AssertionError: D...\n!!!!!!!!!!!!!!!!!!!!!!!!!! stopping after 1 failures !!!!!!!!!!!!!!!!!!!!!!!!!!\n1 failed, 128 passed, 10 skipped in 2.69s\n"
+ },
+ {
+  "kind": "special value: guard removed",
+  "line": 1070,
+  "span": [
+   43223,
+   43248
+  ],
+  "old": "np.where(Iph > 0, vmp, 0)",
+  "new": "(vmp)",
+  "mod": "singlediode",
+  "rc": 1,
+  "tail": "/capture-warnings.html\n=========================== short test summary info ===========================\nFAILED tests/test_singlediode.py::test_batzelis_night - AssertionError: p_mp\n!!!!!!!!!!!!!!!!!!!!!!!!!! stopping after 1 failures !!!!!!!!!!!!!!!!!!!!!!!!!!\n1 failed, 66 passed, 1 warning in 4.45s\n"
+ },
+ {
+  "kind": "sign: angle convention flipped",
+  "line": 331,
+  "span": [
+   12009,
+   12027
+  ],
+  "old": "sind(axis_azimuth)",
+  "new": "(-sind(axis_azimuth))",
+  "mod": "shading",
+  "rc": 1,
+  "tail": "hading.py:195: AssertionError\n=========================== short test summary info ===========================\nFAILED tests/test_shading.py::test_projected_solar_zenith_angle_numeric - Ass...\n!!!!!!!!!!!!!!!!!!!!!!!!!! stopping after 1 failures !!!!!!!!!!!!!!!!!!!!!!!!!!\n1 failed, 11 passed in 0.56s\n"
+ },
+ {
+  "kind": "limit: physical bound removed",
+  "line": 2035,
+  "span": [
+   73953,
+   73980
+  ],
+  "old": "np.minimum(am, max_airmass)",
+  "new": "(am)",
+  "mod": "irradiance",
+  "rc": 1,
+  "tail": "7: AssertionError\n=========================== short test summary info ===========================\nFAILED tests/test_irradiance.py::test_disc_min_cos_zenith_max_zenith - Assert...\n!!!!!!!!!!!!!!!!!!!!!!!!!! stopping after 1 failures !!!!!!!!!!!!!!!!!!!!!!!!!!\n1 failed, 93 passed, 10 skipped in 1.26s\n"
+ },
+ {
+  "kind": "unit: degrees read as radians",
+  "line": 198,
+  "span": [
+   7669,
+   7693
+  ],
+  "old": "tools.sind(solar_zenith)",
+  "new": "np.sin(solar_zenith)",
+  "mod": "irradiance",
+  "rc": 1,
+  "tail": "nce.py:224: AssertionError\n=========================== short test summary info ===========================\nFAILED tests/test_irradiance.py::test_klucher_series - AssertionError: \n!!!!!!!!!!!!!!!!!!!!!!!!!! stopping after 1 failures !!!!!!!!!!!!!!!!!!!!!!!!!!\n1 failed, 40 passed, 10 skipped in 0.90s\n"
+ },
+ {
+  "kind": "limit: physical bound removed",
+  "line": 2653,
+  "span": [
+   97458,
+   97502
+  ],
+  "old": "np.maximum(1.0, poa_global_i - coeff * diff)",
+  "new": "(1.0)",
+  "mod": "irradiance",
+  "rc": 1,
+  "tail": ".html\n=========================== short test summary info ===========================\nFAILED tests/test_irradiance.py::test_gti_dirint - AssertionError: DataFrame....\n!!!!!!!!!!!!!!!!!!!!!!!!!! stopping after 1 failures !!!!!!!!!!!!!!!!!!!!!!!!!!\n1 failed, 105 passed, 10 skipped, 1 warning in 2.06s\n"
+ },
+ {
+  "kind": "limit: physical bound removed",
+  "line": 198,
+  "span": [
+   8971,
+   9015
+  ],
+  "old": "np.clip(tracker_theta, min_angle, max_angle)",
+  "new": "(tracker_theta)",
+  "mod": "tracking",
+  "rc": 1,
+  "tail": "esting.pyx:227: AssertionError\n=========================== short test summary info ===========================\nFAILED tests/test_tracking.py::test_max_angle - AssertionError: DataFrame.ilo...\n!!!!!!!!!!!!!!!!!!!!!!!!!! stopping after 1 failures !!!!!!!!!!!!!!!!!!!!!!!!!!\n1 failed, 6 passed in 0.56s\n"
+ },
+ {
+  "kind": "sign: angle convention flipped",
+  "line": 811,
+  "span": [
+   30283,
+   30307
+  ],
+  "old": "tools.sind(solar_zenith)",
+  "new": "(-tools.sind(solar_zenith))",
+  "mod": "irradiance",
+  "rc": 1,
+  "tail": "nce.py:224: AssertionError\n=========================== short test summary info ===========================\nFAILED tests/test_irradiance.py::test_klucher_series - AssertionError: \n!!!!!!!!!!!!!!!!!!!!!!!!!! stopping after 1 failures !!!!!!!!!!!!!!!!!!!!!!!!!!\n1 failed, 40 passed, 10 skipped in 0.78s\n"
+ },
+ {
+  "kind": "sign: angle convention flipped",
+  "line": 198,
+  "span": [
+   7642,
+   7666
+  ],
+  "old": "tools.sind(surface_tilt)",
+  "new": "(-tools.sind(surface_tilt))",
+  "mod": "irradiance",
+  "rc": 1,
+  "tail": "nce.py:224: AssertionError\n=========================== short test summary info ===========================\nFAILED tests/test_irradiance.py::test_klucher_series - AssertionError: \n!!!!!!!!!!!!!!!!!!!!!!!!!! stopping after 1 failures !!!!!!!!!!!!!!!!!!!!!!!!!!\n1 failed, 40 passed, 10 skipped in 0.83s\n"
+ },
+ {
+  "kind": "special value: guard removed",
+  "line": 1792,
+  "span": [
+   65864,
+   65951
+  ],
+  "old": "np.where(~np.isfinite(clearsky_index), 0,\n                              clearsky_index)",
+  "new": "(0)",
+  "mod": "irradiance",
+  "rc": 1,
+  "tail": "e.py:1490: AssertionError\n=========================== short test summary info ===========================\nFAILED tests/test_irradiance.py::test_clearsky_index - AssertionError: \n!!!!!!!!!!!!!!!!!!!!!!!!!! stopping after 1 failures !!!!!!!!!!!!!!!!!!!!!!!!!!\n1 failed, 125 passed, 10 skipped in 2.52s\n"
+ },
+ {
+  "kind": "limit: physical bound removed",
+  "line": 341,
+  "span": [
+   11405,
+   11424
+  ],
+  "old": "np.maximum(pw, 0.1)",
+  "new": "(pw)",
+  "mod": "atmosphere",
+  "rc": 1,
+  "tail": "s\\test_atmosphere.py:86: AssertionError\n=========================== short test summary info ===========================\nFAILED tests/test_atmosphere.py::test_gueymard94_pw - AssertionError: \n!!!!!!!!!!!!!!!!!!!!!!!!!! stopping after 1 failures !!!!!!!!!!!!!!!!!!!!!!!!!!\n1 failed, 13 passed in 0.56s\n"
+ },
+ {
+  "kind": "limit: physical bound removed",
+  "line": 1799,
+  "span": [
+   66200,
+   66246
+  ],
+  "old": "np.minimum(clearsky_index, max_clearsky_index)",
+  "new": "(clearsky_index)",
+  "mod": "irradiance",
+  "rc": 1,
+  "tail": "e.py:1490: AssertionError\n=========================== short test summary info ===========================\nFAILED tests/test_irradiance.py::test_clearsky_index - AssertionError: \n!!!!!!!!!!!!!!!!!!!!!!!!!! stopping after 1 failures !!!!!!!!!!!!!!!!!!!!!!!!!!\n1 failed, 125 passed, 10 skipped in 2.24s\n"
+ },
+ {
+  "kind": "unit: degrees read as radians",
+  "line": 2561,
+  "span": [
+   93843,
+   93867
+  ],
+  "old": "tools.cosd(solar_zenith)",
+  "new": "np.cos(solar_zenith)",
+  "mod": "irradiance",
+  "rc": 1,
+  "tail": ".html\n=========================== short test summary info ===========================\nFAILED tests/test_irradiance.py::test_gti_dirint - AssertionError: DataFrame....\n!!!!!!!!!!!!!!!!!!!!!!!!!! stopping after 1 failures !!!!!!!!!!!!!!!!!!!!!!!!!!\n1 failed, 105 passed, 10 skipped, 1 warning in 1.80s\n"
+ },
+ {
+  "kind": "special value: guard removed",
+  "line": 3056,
+  "span": [
+   111275,
+   111351
+  ],
+  "old": "np.where((kt >= 0.35) & (kt <= 0.75),\n                  1.557 - 1.84*kt, df)",
+  "new": "(1.557 - 1.84*kt)",
+  "mod": "irradiance",
+  "rc": 0,
+  "tail": "...........................sssssssss.s.................................. [ 50%]\n.......................................................................  [100%]\n133 passed, 10 skipped in 1.85s\n"
+ },
+ {
+  "kind": "special value: NaN becomes 0",
+  "line": 224,
+  "span": [
+   7345,
+   7351
+  ],
+  "old": "np.nan",
+  "new": "0.0",
+  "mod": "atmosphere",
+  "rc": 1,
+  "tail": "mosphere.py:43: AssertionError\n=========================== short test summary info ===========================\nFAILED tests/test_atmosphere.py::test_airmass[simple-expected0] - AssertionEr...\n!!!!!!!!!!!!!!!!!!!!!!!!!! stopping after 1 failures !!!!!!!!!!!!!!!!!!!!!!!!!!\n1 failed, 2 passed in 0.52s\n"
+ }
+]
