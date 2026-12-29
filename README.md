@@ -74,7 +74,9 @@ Two small pilots were run on 29 December 2026. Plans, scripts, agent tasks, agen
 
 An AI agent given NumFault's guide caught 8 of 12 hidden faults in each of two rounds. Simply asked for more tests, it caught 2 of 12.
 
-Limits: one AI model and two packages. Ten of the 12 hidden faults were of a kind shown in the same module, and five were in the same function as a shown fault or a near-copy of one. Without those five it is 3 of 7 against 2 of 7: promising, not proof.
+You can [repeat the scoring](trial/README.md#repeat-the-scoring) with one command, without AI.
+
+Limits: one AI model (Claude Sonnet 5.6) and two packages. Ten of the 12 hidden faults were of a kind shown in the same module, and five were in the same function as a shown fault or a near-copy of one. Without those five it is 3 of 7 against 2 of 7: promising, not proof.
 
 Four likely errors in the unmodified packages were reported to their maintainers, who have not confirmed them yet: pvlib [3070](https://github.com/pvlib/pvlib-python/issues/3070) and [3071](https://github.com/pvlib/pvlib-python/issues/3071), MetPy [4261](https://github.com/Unidata/MetPy/issues/4261) and [4262](https://github.com/Unidata/MetPy/issues/4262).
 
