@@ -78,7 +78,7 @@ You can [repeat the scoring](trial/README.md#repeat-the-scoring) with one comman
 
 Limits: one AI model (Claude Sonnet 5.6) and two packages. Ten of the 12 hidden faults were of a kind shown in the same module, and five were in the same function as a shown fault or a near-copy of one. Without those five it is 3 of 7 against 2 of 7: promising, not proof.
 
-Four likely errors in the unmodified packages were reported to their maintainers, who have not confirmed them yet: pvlib [3070](https://github.com/pvlib/pvlib-python/issues/3070) and [3071](https://github.com/pvlib/pvlib-python/issues/3071), MetPy [4261](https://github.com/Unidata/MetPy/issues/4261) and [4262](https://github.com/Unidata/MetPy/issues/4262).
+Four likely errors in the unmodified packages were reported to their maintainers. A pvlib maintainer has confirmed 3071 as a bug and approved the fix, pull request [3072](https://github.com/pvlib/pvlib-python/pull/3072). Maintainers have not confirmed the other three yet. All four: pvlib [3070](https://github.com/pvlib/pvlib-python/issues/3070) and [3071](https://github.com/pvlib/pvlib-python/issues/3071), MetPy [4261](https://github.com/Unidata/MetPy/issues/4261) and [4262](https://github.com/Unidata/MetPy/issues/4262).
 
 The prototype and the pilots were made with the help of AI tools. They have not been repeated by hand yet.
 
